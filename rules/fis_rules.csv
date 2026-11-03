@@ -1,0 +1,16 @@
+rank,rule,strength,confidence,coverage
+1,IF f5 is mid AND f22 is low AND f15 is high AND f20 is low AND f21 is low THEN fake=0.06,7596.3,0.888,0.4133
+2,IF f5 is low AND f22 is low AND f15 is high AND f20 is low AND f21 is low THEN fake=0.18,4886.4,0.63,0.2658
+3,IF f5 is mid AND f22 is low AND f15 is high AND f20 is high AND f21 is high THEN fake=0.11,682.0,0.789,0.0371
+4,IF f5 is low AND f22 is low AND f15 is high AND f20 is high AND f21 is high THEN fake=0.27,534.8,0.452,0.0291
+5,IF f5 is mid AND f22 is low AND f15 is high AND f20 is high AND f21 is low THEN fake=0.11,381.9,0.773,0.0208
+6,IF f5 is low AND f22 is low AND f15 is high AND f20 is high AND f21 is low THEN fake=0.27,302.6,0.464,0.0165
+7,IF f5 is mid AND f22 is low AND f15 is high AND f20 is high AND f21 is mid THEN fake=0.10,265.6,0.793,0.0144
+8,IF f5 is mid AND f22 is low AND f15 is mid AND f20 is low AND f21 is high THEN fake=0.12,256.5,0.756,0.014
+9,IF f5 is low AND f22 is low AND f15 is high AND f20 is high AND f21 is mid THEN fake=0.26,198.4,0.49,0.0108
+10,IF f5 is low AND f22 is low AND f15 is mid AND f20 is low AND f21 is high THEN fake=0.30,187.6,0.393,0.0102
+11,IF f5 is mid AND f22 is low AND f15 is mid AND f20 is low AND f21 is low THEN fake=0.11,150.0,0.788,0.0082
+12,IF f5 is low AND f22 is low AND f15 is mid AND f20 is low AND f21 is low THEN fake=0.29,122.2,0.415,0.0066
+13,IF f5 is mid AND f22 is low AND f15 is high AND f20 is mid AND f21 is high THEN fake=0.11,73.9,0.776,0.004
+14,IF f5 is mid AND f22 is low AND f15 is mid AND f20 is high AND f21 is mid THEN fake=0.14,67.2,0.712,0.0037
+15,IF f5 is low AND f22 is low AND f15 is high AND f20 is mid AND f21 is high THEN fake=0.23,63.8,0.531,0.0035

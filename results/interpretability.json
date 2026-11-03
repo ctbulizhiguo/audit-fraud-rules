@@ -1,0 +1,767 @@
+{
+  "seed": 42,
+  "protocol": "YelpChi 40/20/40, k16, C=1.0, R=2000",
+  "test_AUC": 0.8364,
+  "k16_features": [
+    "RUR(x6)",
+    "RUR(x23)",
+    "RUR(x22)",
+    "RUR(x16)",
+    "deg_RUR",
+    "x6",
+    "x22",
+    "x16",
+    "x23",
+    "x21",
+    "x3",
+    "x9",
+    "x4",
+    "RSR(x6)",
+    "deg_RSR",
+    "RSR(x16)"
+  ],
+  "rule_profile": {
+    "n_rules_total": 2000,
+    "n_rules_used_w>0.01": 1980,
+    "n_confident_fraud_rules": 355,
+    "n_fraud_rules_with_high_graph_term": 283
+  },
+  "top_rules_by_importance": [
+    {
+      "idx": 22,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is mid AND deg_RSR is mid AND RSR(x16) is high THEN ML=0.01",
+      "rule_short": "IF RUR(x23) is low AND RSR(x6) is mid AND deg_RSR is mid THEN ML=0.01",
+      "consequent": 0.011,
+      "confidence": 0.978,
+      "strength": 16.3,
+      "coverage": 0.0009,
+      "mean_firing": 0.06177,
+      "importance": 0.07406,
+      "w": -1.1989
+    },
+    {
+      "idx": 12,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x23) is low AND deg_RSR is mid THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 23.1,
+      "coverage": 0.0013,
+      "mean_firing": 0.06346,
+      "importance": 0.05465,
+      "w": -0.8612
+    },
+    {
+      "idx": 1,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.02",
+      "rule_short": "IF RUR(x23) is low AND x9 is mid THEN ML=0.02",
+      "consequent": 0.024,
+      "confidence": 0.952,
+      "strength": 76.2,
+      "coverage": 0.0041,
+      "mean_firing": 0.07651,
+      "importance": 0.0504,
+      "w": -0.6587
+    },
+    {
+      "idx": 77,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid THEN ML=0.08",
+      "rule_short": "IF RUR(x23) is low AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid THEN ML=0.08",
+      "consequent": 0.078,
+      "confidence": 0.845,
+      "strength": 6.2,
+      "coverage": 0.0003,
+      "mean_firing": 0.05529,
+      "importance": 0.04895,
+      "w": 0.8854
+    },
+    {
+      "idx": 686,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is low AND deg_RSR is high AND RSR(x16) is mid THEN ML=0.54",
+      "rule_short": "IF RUR(x23) is low AND x9 is mid AND RSR(x6) is low AND RSR(x16) is mid THEN ML=0.54",
+      "consequent": 0.542,
+      "confidence": 0.083,
+      "strength": 0.6,
+      "coverage": 0.0,
+      "mean_firing": 0.06537,
+      "importance": 0.04621,
+      "w": 0.7069
+    },
+    {
+      "idx": 292,
+      "rule": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is high AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 1.6,
+      "coverage": 0.0001,
+      "mean_firing": 0.04417,
+      "importance": 0.04544,
+      "w": -1.0287
+    },
+    {
+      "idx": 3,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.15",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x9 is mid THEN ML=0.15",
+      "consequent": 0.154,
+      "confidence": 0.693,
+      "strength": 42.0,
+      "coverage": 0.0023,
+      "mean_firing": 0.04097,
+      "importance": 0.04399,
+      "w": -1.0739
+    },
+    {
+      "idx": 36,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is mid AND deg_RSR is mid AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x23) is low AND x9 is mid AND RSR(x6) is mid AND deg_RSR is mid THEN ML=0.00",
+      "consequent": 0.003,
+      "confidence": 0.994,
+      "strength": 12.3,
+      "coverage": 0.0007,
+      "mean_firing": 0.07217,
+      "importance": 0.04395,
+      "w": -0.609
+    },
+    {
+      "idx": 83,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is mid THEN ML=0.63",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x9 is low AND RSR(x6) is mid AND RSR(x16) is mid THEN ML=0.63",
+      "consequent": 0.628,
+      "confidence": 0.256,
+      "strength": 5.7,
+      "coverage": 0.0003,
+      "mean_firing": 0.03338,
+      "importance": 0.04378,
+      "w": 1.3116
+    },
+    {
+      "idx": 1201,
+      "rule": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is high AND RUR(x16) is mid AND deg_RUR is high AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is high AND RUR(x22) is high AND RUR(x16) is mid AND deg_RUR is high AND deg_RSR is mid THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.3,
+      "coverage": 0.0,
+      "mean_firing": 0.02678,
+      "importance": 0.04374,
+      "w": -1.6332
+    },
+    {
+      "idx": 2,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.12",
+      "rule_short": "IF RUR(x23) is low AND x9 is low THEN ML=0.12",
+      "consequent": 0.115,
+      "confidence": 0.769,
+      "strength": 60.7,
+      "coverage": 0.0033,
+      "mean_firing": 0.05748,
+      "importance": 0.04351,
+      "w": -0.7569
+    },
+    {
+      "idx": 21,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x23) is low AND x9 is mid AND deg_RSR is mid THEN ML=0.00",
+      "consequent": 0.004,
+      "confidence": 0.992,
+      "strength": 16.8,
+      "coverage": 0.0009,
+      "mean_firing": 0.07408,
+      "importance": 0.04308,
+      "w": -0.5815
+    },
+    {
+      "idx": 862,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is mid AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is mid THEN ML=1.00",
+      "rule_short": "IF RUR(x23) is low AND x21 is mid AND deg_RSR is mid AND RSR(x16) is mid THEN ML=1.00",
+      "consequent": 1.0,
+      "confidence": 1.0,
+      "strength": 0.5,
+      "coverage": 0.0,
+      "mean_firing": 0.04103,
+      "importance": 0.04206,
+      "w": 1.025
+    },
+    {
+      "idx": 1714,
+      "rule": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is mid THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is high AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND RSR(x6) is mid AND RSR(x16) is mid THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.03963,
+      "importance": 0.0408,
+      "w": -1.0295
+    },
+    {
+      "idx": 1890,
+      "rule": "IF RUR(x6) is mid AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x9 is mid AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.04357,
+      "importance": 0.04034,
+      "w": -0.9259
+    }
+  ],
+  "top_rules_by_strength": [
+    {
+      "idx": 0,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.04",
+      "rule_short": "IF RUR(x23) is low THEN ML=0.04",
+      "consequent": 0.041,
+      "confidence": 0.918,
+      "strength": 88.9,
+      "coverage": 0.0048,
+      "mean_firing": 0.06525,
+      "importance": 0.00704,
+      "w": -0.1078
+    },
+    {
+      "idx": 1,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.02",
+      "rule_short": "IF RUR(x23) is low AND x9 is mid THEN ML=0.02",
+      "consequent": 0.024,
+      "confidence": 0.952,
+      "strength": 76.2,
+      "coverage": 0.0041,
+      "mean_firing": 0.07651,
+      "importance": 0.0504,
+      "w": -0.6587
+    },
+    {
+      "idx": 2,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.12",
+      "rule_short": "IF RUR(x23) is low AND x9 is low THEN ML=0.12",
+      "consequent": 0.115,
+      "confidence": 0.769,
+      "strength": 60.7,
+      "coverage": 0.0033,
+      "mean_firing": 0.05748,
+      "importance": 0.04351,
+      "w": -0.7569
+    },
+    {
+      "idx": 3,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.15",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x9 is mid THEN ML=0.15",
+      "consequent": 0.154,
+      "confidence": 0.693,
+      "strength": 42.0,
+      "coverage": 0.0023,
+      "mean_firing": 0.04097,
+      "importance": 0.04399,
+      "w": -1.0739
+    },
+    {
+      "idx": 4,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.02",
+      "rule_short": "IF RUR(x23) is low AND x3 is low THEN ML=0.02",
+      "consequent": 0.022,
+      "confidence": 0.955,
+      "strength": 41.1,
+      "coverage": 0.0022,
+      "mean_firing": 0.02532,
+      "importance": 0.01311,
+      "w": -0.5179
+    },
+    {
+      "idx": 5,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.40",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x3 is low AND x9 is low THEN ML=0.40",
+      "consequent": 0.4,
+      "confidence": 0.199,
+      "strength": 38.8,
+      "coverage": 0.0021,
+      "mean_firing": 0.0275,
+      "importance": 0.00696,
+      "w": 0.253
+    },
+    {
+      "idx": 6,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.29",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x9 is low THEN ML=0.29",
+      "consequent": 0.29,
+      "confidence": 0.421,
+      "strength": 36.8,
+      "coverage": 0.002,
+      "mean_firing": 0.03503,
+      "importance": 0.02559,
+      "w": -0.7304
+    },
+    {
+      "idx": 7,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.03",
+      "rule_short": "IF RUR(x23) is low AND x3 is low AND x9 is mid THEN ML=0.03",
+      "consequent": 0.028,
+      "confidence": 0.944,
+      "strength": 35.4,
+      "coverage": 0.0019,
+      "mean_firing": 0.0314,
+      "importance": 0.00453,
+      "w": 0.1443
+    },
+    {
+      "idx": 8,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.12",
+      "rule_short": "IF RUR(x23) is low AND x3 is low AND x9 is low THEN ML=0.12",
+      "consequent": 0.116,
+      "confidence": 0.768,
+      "strength": 34.7,
+      "coverage": 0.0019,
+      "mean_firing": 0.02538,
+      "importance": 0.00221,
+      "w": 0.0869
+    },
+    {
+      "idx": 9,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.19",
+      "rule_short": "IF RUR(x23) is low AND x6 is low THEN ML=0.19",
+      "consequent": 0.195,
+      "confidence": 0.61,
+      "strength": 31.9,
+      "coverage": 0.0017,
+      "mean_firing": 0.03056,
+      "importance": 0.00998,
+      "w": -0.3265
+    },
+    {
+      "idx": 10,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.23",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x3 is low AND x9 is mid THEN ML=0.23",
+      "consequent": 0.231,
+      "confidence": 0.538,
+      "strength": 25.8,
+      "coverage": 0.0014,
+      "mean_firing": 0.02919,
+      "importance": 0.01581,
+      "w": -0.5415
+    },
+    {
+      "idx": 11,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is high THEN ML=0.04",
+      "rule_short": "IF RUR(x23) is low AND RSR(x6) is mid THEN ML=0.04",
+      "consequent": 0.038,
+      "confidence": 0.923,
+      "strength": 24.4,
+      "coverage": 0.0013,
+      "mean_firing": 0.06219,
+      "importance": 0.00358,
+      "w": 0.0576
+    },
+    {
+      "idx": 12,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x23) is low AND deg_RSR is mid THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 23.1,
+      "coverage": 0.0013,
+      "mean_firing": 0.06346,
+      "importance": 0.05465,
+      "w": -0.8612
+    },
+    {
+      "idx": 13,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is high THEN ML=0.01",
+      "rule_short": "IF RUR(x23) is low AND x9 is mid AND RSR(x6) is mid THEN ML=0.01",
+      "consequent": 0.013,
+      "confidence": 0.975,
+      "strength": 22.9,
+      "coverage": 0.0012,
+      "mean_firing": 0.07304,
+      "importance": 0.00411,
+      "w": -0.0563
+    },
+    {
+      "idx": 14,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is mid THEN ML=0.04",
+      "rule_short": "IF RUR(x23) is low AND x9 is mid AND RSR(x16) is mid THEN ML=0.04",
+      "consequent": 0.039,
+      "confidence": 0.921,
+      "strength": 21.9,
+      "coverage": 0.0012,
+      "mean_firing": 0.07385,
+      "importance": 0.03857,
+      "w": -0.5223
+    }
+  ],
+  "top_rules_by_head_weight": [
+    {
+      "idx": 817,
+      "rule": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is high AND RUR(x16) is mid AND deg_RUR is high AND x6 is mid AND x22 is high AND x16 is mid AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is high AND RUR(x22) is high AND RUR(x16) is mid AND deg_RUR is high AND x22 is high AND x16 is mid AND x9 is mid AND RSR(x6) is mid THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.5,
+      "coverage": 0.0,
+      "mean_firing": 0.00222,
+      "importance": 0.01109,
+      "w": -4.9939
+    },
+    {
+      "idx": 1879,
+      "rule": "IF RUR(x6) is mid AND RUR(x23) is mid AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is high AND x6 is mid AND x22 is high AND x16 is high AND x23 is low AND x21 is mid AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is mid AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is high AND x22 is high AND x21 is mid AND x9 is mid AND RSR(x6) is low AND deg_RSR is low THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.00353,
+      "importance": 0.00936,
+      "w": -2.6527
+    },
+    {
+      "idx": 1641,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is high AND x21 is high AND x3 is low AND x9 is mid AND x4 is low AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=1.00",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is high AND x21 is high AND x3 is low AND x9 is mid AND x4 is low THEN ML=1.00",
+      "consequent": 1.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.00024,
+      "importance": 0.0006,
+      "w": 2.5373
+    },
+    {
+      "idx": 1767,
+      "rule": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is high AND RUR(x16) is mid AND deg_RUR is mid AND x6 is mid AND x22 is high AND x16 is mid AND x23 is low AND x21 is low AND x3 is low AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is high AND RUR(x22) is high AND RUR(x16) is mid AND deg_RUR is mid AND x22 is high AND x16 is mid AND x3 is low THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.00081,
+      "importance": 0.00186,
+      "w": -2.2967
+    },
+    {
+      "idx": 1488,
+      "rule": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is high AND RUR(x16) is mid AND deg_RUR is high AND x6 is mid AND x22 is high AND x16 is high AND x23 is low AND x21 is high AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is high AND RUR(x22) is high AND RUR(x16) is mid AND deg_RUR is high AND x22 is high AND x21 is high AND x9 is low THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.00558,
+      "importance": 0.01199,
+      "w": -2.1483
+    },
+    {
+      "idx": 1329,
+      "rule": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is mid AND x6 is mid AND x22 is high AND x16 is high AND x23 is low AND x21 is mid AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is high AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is mid AND x22 is high AND x21 is mid THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.3,
+      "coverage": 0.0,
+      "mean_firing": 0.00365,
+      "importance": 0.00742,
+      "w": -2.0335
+    },
+    {
+      "idx": 1558,
+      "rule": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x22 is high AND x16 is high AND x23 is low AND x21 is mid AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is high AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x22 is high AND x21 is mid AND x9 is mid AND RSR(x6) is mid THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.00184,
+      "importance": 0.00341,
+      "w": -1.8565
+    },
+    {
+      "idx": 1379,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is high AND x21 is high AND x3 is low AND x9 is mid AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is high THEN ML=1.00",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is high AND x21 is high AND x3 is low AND x9 is mid AND RSR(x6) is mid THEN ML=1.00",
+      "consequent": 1.0,
+      "confidence": 1.0,
+      "strength": 0.3,
+      "coverage": 0.0,
+      "mean_firing": 0.0009,
+      "importance": 0.00163,
+      "w": 1.8161
+    },
+    {
+      "idx": 1712,
+      "rule": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is mid AND x22 is low AND x16 is mid AND x23 is low AND x21 is low AND x3 is low AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is low AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is high AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x16 is mid AND x3 is low AND x9 is mid AND deg_RSR is low THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.0007,
+      "importance": 0.00127,
+      "w": -1.8055
+    },
+    {
+      "idx": 1902,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is low AND x23 is high AND x21 is high AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=1.00",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is low AND x23 is high AND x21 is high AND x9 is low THEN ML=1.00",
+      "consequent": 1.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.00038,
+      "importance": 0.00068,
+      "w": 1.7963
+    },
+    {
+      "idx": 1223,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is high AND x21 is high AND x3 is low AND x9 is mid AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is mid THEN ML=1.00",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is high AND x21 is high AND x3 is low AND x9 is mid AND RSR(x6) is mid AND RSR(x16) is mid THEN ML=1.00",
+      "consequent": 1.0,
+      "confidence": 1.0,
+      "strength": 0.3,
+      "coverage": 0.0,
+      "mean_firing": 0.00092,
+      "importance": 0.0016,
+      "w": 1.7532
+    },
+    {
+      "idx": 1571,
+      "rule": "IF RUR(x6) is mid AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is mid AND x22 is high AND x16 is high AND x23 is low AND x21 is mid AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x22 is high AND x21 is mid AND x9 is mid THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.00606,
+      "importance": 0.0103,
+      "w": -1.6996
+    },
+    {
+      "idx": 1164,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is low AND x23 is mid AND x21 is high AND x3 is low AND x9 is high AND x4 is low AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is high THEN ML=1.00",
+      "rule_short": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is low AND x23 is mid AND x21 is high AND x3 is low AND x4 is low AND deg_RSR is mid THEN ML=1.00",
+      "consequent": 1.0,
+      "confidence": 1.0,
+      "strength": 0.3,
+      "coverage": 0.0,
+      "mean_firing": 0.00015,
+      "importance": 0.00025,
+      "w": 1.6967
+    },
+    {
+      "idx": 1517,
+      "rule": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is high THEN ML=1.00",
+      "rule_short": "IF RUR(x23) is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x9 is low AND RSR(x6) is mid THEN ML=1.00",
+      "consequent": 1.0,
+      "confidence": 1.0,
+      "strength": 0.2,
+      "coverage": 0.0,
+      "mean_firing": 0.00028,
+      "importance": 0.00046,
+      "w": 1.6656
+    },
+    {
+      "idx": 1201,
+      "rule": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is high AND RUR(x16) is mid AND deg_RUR is high AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is high THEN ML=0.00",
+      "rule_short": "IF RUR(x6) is high AND RUR(x22) is high AND RUR(x16) is mid AND deg_RUR is high AND deg_RSR is mid THEN ML=0.00",
+      "consequent": 0.0,
+      "confidence": 1.0,
+      "strength": 0.3,
+      "coverage": 0.0,
+      "mean_firing": 0.02678,
+      "importance": 0.04374,
+      "w": -1.6332
+    }
+  ],
+  "cases": [
+    {
+      "tag": "clear_fraud_alert",
+      "test_row": 42722,
+      "true_label": 1,
+      "prob": 0.9963,
+      "logit": 5.599,
+      "bias_w0": 0.4011,
+      "top_positive": [
+        {
+          "rule": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x9 is mid AND RSR(x6) is mid AND RSR(x16) is mid THEN ML=1.00",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is mid THEN ML=1.00",
+          "w": 1.0496,
+          "firing": 0.9675,
+          "contrib": 1.0156
+        },
+        {
+          "rule": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x9 is mid AND RSR(x6) is mid THEN ML=1.00",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is high THEN ML=1.00",
+          "w": 1.1255,
+          "firing": 0.8459,
+          "contrib": 0.952
+        },
+        {
+          "rule": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x9 is low AND RSR(x6) is mid AND RSR(x16) is mid THEN ML=1.00",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is mid THEN ML=1.00",
+          "w": 1.193,
+          "firing": 0.7137,
+          "contrib": 0.8514
+        },
+        {
+          "rule": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x9 is low AND RSR(x6) is mid THEN ML=1.00",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is mid AND deg_RSR is high AND RSR(x16) is high THEN ML=1.00",
+          "w": 1.256,
+          "firing": 0.6239,
+          "contrib": 0.7837
+        },
+        {
+          "rule": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x9 is mid AND RSR(x6) is mid AND deg_RSR is mid AND RSR(x16) is mid THEN ML=1.00",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is mid AND deg_RSR is mid AND RSR(x16) is mid THEN ML=1.00",
+          "w": 0.7372,
+          "firing": 0.6883,
+          "contrib": 0.5074
+        }
+      ],
+      "top_negative": [
+        {
+          "rule": "IF RUR(x23) is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x9 is mid AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid THEN ML=0.00",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is low AND x22 is high AND x16 is mid AND x23 is mid AND x21 is high AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid THEN ML=0.00",
+          "w": -0.3597,
+          "firing": 0.5501,
+          "contrib": -0.1979
+        }
+      ]
+    },
+    {
+      "tag": "clear_benign",
+      "test_row": 10196,
+      "true_label": 0,
+      "prob": 0.0002,
+      "logit": -8.4149,
+      "bias_w0": 0.4011,
+      "top_positive": [
+        {
+          "rule": "IF RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is low AND x3 is low AND x9 is mid THEN ML=0.64",
+          "rule_full": "IF RUR(x6) is mid AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.64",
+          "w": 0.854,
+          "firing": 0.4455,
+          "contrib": 0.3804
+        },
+        {
+          "rule": "IF RUR(x6) is mid AND RUR(x23) is high AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x3 is low AND x9 is mid AND deg_RSR is mid THEN ML=1.00",
+          "rule_full": "IF RUR(x6) is mid AND RUR(x23) is high AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is high THEN ML=1.00",
+          "w": 0.8178,
+          "firing": 0.2853,
+          "contrib": 0.2333
+        },
+        {
+          "rule": "IF RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x3 is low AND x9 is low AND RSR(x6) is mid AND deg_RSR is mid THEN ML=0.00",
+          "rule_full": "IF RUR(x6) is mid AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is low AND x4 is mid AND RSR(x6) is mid AND deg_RSR is mid AND RSR(x16) is high THEN ML=0.00",
+          "w": 0.3355,
+          "firing": 0.3573,
+          "contrib": 0.1199
+        },
+        {
+          "rule": "IF RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x3 is low AND x9 is low AND deg_RSR is mid THEN ML=0.07",
+          "rule_full": "IF RUR(x6) is mid AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is high THEN ML=0.07",
+          "w": 0.308,
+          "firing": 0.3574,
+          "contrib": 0.1101
+        },
+        {
+          "rule": "IF RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is low AND x3 is low THEN ML=0.00",
+          "rule_full": "IF RUR(x6) is mid AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is high AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+          "w": 0.3831,
+          "firing": 0.2676,
+          "contrib": 0.1025
+        }
+      ],
+      "top_negative": [
+        {
+          "rule": "IF RUR(x6) is high AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is low AND x3 is low AND x9 is mid THEN ML=0.00",
+          "rule_full": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+          "w": -1.0928,
+          "firing": 0.5987,
+          "contrib": -0.6542
+        },
+        {
+          "rule": "IF RUR(x6) is high AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x3 is low AND x9 is mid THEN ML=0.00",
+          "rule_full": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is low AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+          "w": -0.5418,
+          "firing": 0.7909,
+          "contrib": -0.4285
+        },
+        {
+          "rule": "IF RUR(x6) is high AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is low AND x21 is mid AND x3 is low AND x9 is mid THEN ML=0.00",
+          "rule_full": "IF RUR(x6) is high AND RUR(x23) is mid AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is low AND x22 is low AND x16 is high AND x23 is low AND x21 is mid AND x3 is low AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.00",
+          "w": -1.0377,
+          "firing": 0.3899,
+          "contrib": -0.4046
+        }
+      ]
+    },
+    {
+      "tag": "borderline",
+      "test_row": 29096,
+      "true_label": 0,
+      "prob": 0.4999,
+      "logit": -0.0003,
+      "bias_w0": 0.4011,
+      "top_positive": [
+        {
+          "rule": "IF RUR(x23) is low AND x9 is low AND RSR(x6) is low AND RSR(x16) is mid THEN ML=0.32",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is low AND deg_RSR is high AND RSR(x16) is mid THEN ML=0.32",
+          "w": 0.7658,
+          "firing": 0.6157,
+          "contrib": 0.4715
+        },
+        {
+          "rule": "IF RUR(x23) is low AND x21 is mid AND x9 is low AND deg_RSR is mid AND RSR(x16) is mid THEN ML=0.00",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is mid AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is mid THEN ML=0.00",
+          "w": 0.6078,
+          "firing": 0.6274,
+          "contrib": 0.3813
+        },
+        {
+          "rule": "IF RUR(x23) is low AND x9 is low AND deg_RSR is mid THEN ML=0.15",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is high THEN ML=0.15",
+          "w": 0.4493,
+          "firing": 0.7268,
+          "contrib": 0.3266
+        },
+        {
+          "rule": "IF RUR(x23) is low AND x9 is mid AND RSR(x6) is low AND RSR(x16) is mid THEN ML=0.54",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is low AND deg_RSR is high AND RSR(x16) is mid THEN ML=0.54",
+          "w": 0.7069,
+          "firing": 0.3818,
+          "contrib": 0.2699
+        },
+        {
+          "rule": "IF RUR(x23) is low AND x21 is mid AND x9 is low AND RSR(x6) is mid AND deg_RSR is mid THEN ML=1.00",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is mid AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is mid AND deg_RSR is mid AND RSR(x16) is high THEN ML=1.00",
+          "w": 0.6042,
+          "firing": 0.4148,
+          "contrib": 0.2506
+        }
+      ],
+      "top_negative": [
+        {
+          "rule": "IF RUR(x23) is low AND x9 is low AND RSR(x16) is mid THEN ML=0.17",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is mid THEN ML=0.17",
+          "w": -0.5781,
+          "firing": 0.7682,
+          "contrib": -0.4441
+        },
+        {
+          "rule": "IF RUR(x23) is low AND x9 is low THEN ML=0.12",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is low AND x4 is mid AND RSR(x6) is high AND deg_RSR is high AND RSR(x16) is high THEN ML=0.12",
+          "w": -0.7569,
+          "firing": 0.5796,
+          "contrib": -0.4387
+        },
+        {
+          "rule": "IF RUR(x23) is low AND x9 is mid AND deg_RSR is mid AND RSR(x16) is mid THEN ML=0.11",
+          "rule_full": "IF RUR(x6) is low AND RUR(x23) is low AND RUR(x22) is low AND RUR(x16) is low AND deg_RUR is low AND x6 is mid AND x22 is low AND x16 is high AND x23 is low AND x21 is low AND x3 is mid AND x9 is mid AND x4 is mid AND RSR(x6) is high AND deg_RSR is mid AND RSR(x16) is mid THEN ML=0.11",
+          "w": -0.4871,
+          "firing": 0.5975,
+          "contrib": -0.291
+        }
+      ]
+    }
+  ]
+}

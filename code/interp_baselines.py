@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-INS revision: interpretable-by-design baselines on the SAME k16 input.
+Interpretable baselines: interpretable-by-design baselines on the SAME k16 input.
 YelpChi, stratified 40/20/40, 5 seeds (same splits as experiment_formal2).
 
 Models (all interpretable by design):
@@ -9,8 +9,8 @@ Models (all interpretable by design):
   EBM0  : Explainable Boosting Machine, interactions=0 (pure additive)
   EBM   : Explainable Boosting Machine, default pairwise interactions
 
-Usage: python interp_baselines.py <seed>   -> results/ins_interp_seed<seed>.json
-       python interp_baselines.py merge    -> results/ins_interp_baselines.json
+Usage: python interp_baselines.py <seed>   -> results/interp_seed<seed>.json
+       python interp_baselines.py merge    -> results/interp_baselines.json
 """
 import json, sys, time
 import numpy as np
@@ -99,7 +99,7 @@ def run_seed(seed):
     return out
 
 def merge():
-    runs = [json.load(open(f'results/ins_interp_seed{s}.json')) for s in SEEDS]
+    runs = [json.load(open(f'results/interp_seed{s}.json')) for s in SEEDS]
     table = {}
     for k in ['DT', 'GAM', 'EBM0', 'EBM']:
         arr = np.array([r[k] for r in runs])
@@ -114,8 +114,8 @@ def merge():
                'seeds': SEEDS,
                'DT_depth': [r['DT_depth'] for r in runs],
                'table': table},
-              open('results/ins_interp_baselines.json', 'w'), indent=2)
-    print('saved -> results/ins_interp_baselines.json')
+              open('results/interp_baselines.json', 'w'), indent=2)
+    print('saved -> results/interp_baselines.json')
 
 if __name__ == '__main__':
     arg = sys.argv[1]
@@ -124,5 +124,5 @@ if __name__ == '__main__':
     else:
         seed = int(arg)
         out = run_seed(seed)
-        json.dump(out, open(f'results/ins_interp_seed{seed}.json', 'w'), indent=2)
-        print(f'saved -> results/ins_interp_seed{seed}.json')
+        json.dump(out, open(f'results/interp_seed{seed}.json', 'w'), indent=2)
+        print(f'saved -> results/interp_seed{seed}.json')

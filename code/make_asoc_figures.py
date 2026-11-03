@@ -136,7 +136,7 @@ def fig_risk_coverage():
 
 
 def fig_decomp():
-    d = json.load(open(os.path.join(OUT, "ins_interpretability.json")))
+    d = json.load(open(os.path.join(OUT, "interpretability.json")))
     cases = [d["cases"][0], d["cases"][2]]
     titles = ["(a) clear fraud alert (posterior 0.996)",
               "(b) borderline case (posterior 0.500)"]

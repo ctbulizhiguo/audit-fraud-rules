@@ -10,7 +10,7 @@ import json
 import numpy as np
 import matplotlib.pyplot as plt
 
-d = json.load(open('results/ins_interpretability.json'))
+d = json.load(open('results/interpretability.json'))
 fraud = d['cases'][0]
 border = d['cases'][2]
 

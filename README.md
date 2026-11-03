@@ -83,6 +83,13 @@ python code/run_5seed_scores.py           # writes results/scores_5seed/
 python code/aggregate_5seed.py            # -> results/scores_5seed/risk_coverage_5seed.json
 ```
 
+### Interpretable baselines: per-sample scores
+
+```bash
+python code/run_interp_scores.py          # DT, GAM (and EBM if interpret is installed)
+python code/aggregate_all.py              # equal-coverage table incl. DT/GAM
+```
+
 ### Rule-base case study and figures
 
 ```bash

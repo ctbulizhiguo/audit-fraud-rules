@@ -1,0 +1,44 @@
+[
+  {
+    "R_cap": 50,
+    "n_rules": 50,
+    "val_AUC": 0.7049,
+    "test_AUC": 0.7019
+  },
+  {
+    "R_cap": 100,
+    "n_rules": 100,
+    "val_AUC": 0.7422,
+    "test_AUC": 0.7348
+  },
+  {
+    "R_cap": 200,
+    "n_rules": 200,
+    "val_AUC": 0.7662,
+    "test_AUC": 0.7616
+  },
+  {
+    "R_cap": 500,
+    "n_rules": 500,
+    "val_AUC": 0.805,
+    "test_AUC": 0.8044
+  },
+  {
+    "R_cap": 1000,
+    "n_rules": 1000,
+    "val_AUC": 0.8224,
+    "test_AUC": 0.824
+  },
+  {
+    "R_cap": 2000,
+    "n_rules": 2000,
+    "val_AUC": 0.8357,
+    "test_AUC": 0.8364
+  },
+  {
+    "R_cap": 4000,
+    "n_rules": 4000,
+    "val_AUC": 0.8436,
+    "test_AUC": 0.8442
+  }
+]

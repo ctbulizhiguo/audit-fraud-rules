@@ -1,5 +1,5 @@
 {
-  "protocol": "same splits as formal_main_table; envelope = primary + 5 fold replicas",
+  "protocol": "same splits and per-seed validation-selected (C,R_cap) as amazon_main_table; envelope = primary + 5 fold replicas; exact retained counts by sorted U",
   "seeds": [
     42,
     7,
@@ -7,18 +7,45 @@
     2024,
     555
   ],
+  "tuned": [
+    {
+      "C": 0.1,
+      "R_cap": 1000,
+      "val_AUC": 0.981
+    },
+    {
+      "C": 0.3,
+      "R_cap": 1000,
+      "val_AUC": 0.9801
+    },
+    {
+      "C": 0.1,
+      "R_cap": 1000,
+      "val_AUC": 0.9804
+    },
+    {
+      "C": 0.1,
+      "R_cap": 1000,
+      "val_AUC": 0.9653
+    },
+    {
+      "C": 1.0,
+      "R_cap": 1000,
+      "val_AUC": 0.9654
+    }
+  ],
   "centroid": {
     "AUC": [
-      0.9693,
+      0.9686,
       0.0051
     ],
     "F1_macro": [
-      0.8071,
-      0.0063
+      0.7847,
+      0.01
     ],
     "G_mean": [
-      0.9176,
-      0.0016
+      0.9155,
+      0.0025
     ]
   },
   "risk_coverage": {
@@ -28,7 +55,7 @@
         0.0
       ],
       "retained_AUC": [
-        0.9694,
+        0.9686,
         0.0051
       ]
     },
@@ -38,8 +65,8 @@
         0.0
       ],
       "retained_AUC": [
-        0.976,
-        0.0055
+        0.9756,
+        0.0052
       ]
     },
     "20": {
@@ -48,18 +75,18 @@
         0.0
       ],
       "retained_AUC": [
-        0.9807,
-        0.0049
+        0.9805,
+        0.0052
       ]
     },
     "30": {
       "coverage": [
-        0.6999,
+        0.7001,
         0.0
       ],
       "retained_AUC": [
         0.9839,
-        0.0047
+        0.0052
       ]
     },
     "40": {
@@ -68,8 +95,8 @@
         0.0
       ],
       "retained_AUC": [
-        0.9862,
-        0.005
+        0.9861,
+        0.0048
       ]
     },
     "50": {
@@ -78,17 +105,17 @@
         0.0
       ],
       "retained_AUC": [
-        0.9882,
-        0.0047
+        0.9878,
+        0.0056
       ]
     }
   },
   "spearman_U_err": [
-    0.3051,
-    0.0203
+    0.2828,
+    0.0273
   ],
   "mean_U": [
-    0.0601,
-    0.0107
+    0.0529,
+    0.009
   ]
 }

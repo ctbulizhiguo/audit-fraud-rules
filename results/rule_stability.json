@@ -1,0 +1,75 @@
+{
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    555
+  ],
+  "jaccard_terms": [
+    [
+      1.0,
+      0.538,
+      1.0,
+      0.357,
+      0.538
+    ],
+    [
+      0.538,
+      1.0,
+      0.538,
+      0.667,
+      1.0
+    ],
+    [
+      1.0,
+      0.538,
+      1.0,
+      0.357,
+      0.538
+    ],
+    [
+      0.357,
+      0.667,
+      0.357,
+      1.0,
+      0.667
+    ],
+    [
+      0.538,
+      1.0,
+      0.538,
+      0.667,
+      1.0
+    ]
+  ],
+  "mean_offdiag": 0.62,
+  "min_offdiag": 0.357,
+  "fraud_rule_profiles": {
+    "42": {
+      "n_confident_fraud_rules": 355,
+      "n_with_high_graph_term": 283,
+      "frac": 0.797
+    },
+    "7": {
+      "n_confident_fraud_rules": 337,
+      "n_with_high_graph_term": 275,
+      "frac": 0.816
+    },
+    "123": {
+      "n_confident_fraud_rules": 353,
+      "n_with_high_graph_term": 291,
+      "frac": 0.824
+    },
+    "2024": {
+      "n_confident_fraud_rules": 304,
+      "n_with_high_graph_term": 275,
+      "frac": 0.905
+    },
+    "555": {
+      "n_confident_fraud_rules": 316,
+      "n_with_high_graph_term": 253,
+      "frac": 0.801
+    }
+  }
+}

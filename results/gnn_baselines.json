@@ -1,0 +1,54 @@
+{
+  "protocol": "same splits as formal_main_table; pure-torch full-batch, early stop on val AUC",
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    555
+  ],
+  "table": {
+    "GCN": {
+      "AUC": [
+        0.6422,
+        0.0041
+      ],
+      "F1_macro": [
+        0.538,
+        0.0043
+      ],
+      "G_mean": [
+        0.597,
+        0.0057
+      ]
+    },
+    "R-GCN": {
+      "AUC": [
+        0.914,
+        0.0031
+      ],
+      "F1_macro": [
+        0.7776,
+        0.0072
+      ],
+      "G_mean": [
+        0.8322,
+        0.0074
+      ]
+    },
+    "GraphSAGE": {
+      "AUC": [
+        0.8715,
+        0.0023
+      ],
+      "F1_macro": [
+        0.7161,
+        0.0038
+      ],
+      "G_mean": [
+        0.785,
+        0.0044
+      ]
+    }
+  }
+}

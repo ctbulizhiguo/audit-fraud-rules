@@ -1,5 +1,5 @@
 {
- "protocol": "FURIA-style fuzzy rule learner on k16; 5 fuzzy sets, <=5 antecedents, <=50 rules/class",
+ "protocol": "FURIA-inspired fuzzy rule learner on k16; 5 fuzzy sets, <=5 antecedents, <=50 rules/class",
  "seeds": [
   42,
   7,

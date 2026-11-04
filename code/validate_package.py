@@ -252,12 +252,18 @@ def main():
         assert len(block["deltas"]) == 5
         assert len(block["p_values"]) == 5
 
-    cost = load("results/audit_cost.json")["rows"]
+    cost_doc = load("results/audit_cost.json")
+    cost = cost_doc["rows"]
+    assert len(cost_doc["per_seed"]) == 5
+    assert "direct per-alert sums" in cost_doc["protocol"]["calculation"]
     assert cost["DT"]["depth_range"] == [5, 6]
-    assert cost["L1LR"]["terms_per_alert"] == 12.0
-    assert cost["FIS_dense"]["terms_per_unit"] == 6.7288
-    assert cost["FIS_sparse"]["terms_per_unit"] == 6.9173
-    assert cost["FIS_sparse"]["terms_per_alert"] == 60.9
+    assert cost["DT"]["terms_per_alert"] == [5.8, 0.4]
+    assert cost["L1LR"]["terms_per_alert"] == [12.0, 0.0]
+    assert cost["FIS_dense"]["terms_per_unit"] == [5.6693, 0.1612]
+    assert cost["FIS_sparse"]["terms_per_unit"] == [5.6525, 0.1605]
+    assert cost["FIS_dense"]["terms_per_alert"] == [216.4, 20.2247]
+    assert cost["FIS_sparse"]["terms_per_alert"] == [52.2, 6.7646]
+    assert cost_doc["DT_release_check"]["mean_absolute_delta"] < 5e-5
 
     fuzzy = load("results/fuzzy_baseline.json")["table"]["test"]["mean"]
     fuzzy_amazon = load("results/fuzzy_amazon.json")["table"]["test"]["mean"]

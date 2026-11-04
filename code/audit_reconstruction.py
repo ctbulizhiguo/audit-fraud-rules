@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Audit reconstruction and display budget.
 
-For the FURIA-style learner (whose full per-alert decomposition is available)
-we compute how many top contributions are needed to recover the sign of the
-score margin and to bring the reconstruction error below 0.1.  For the FIS we
+For the FURIA-inspired learner, whose full decomposition is reconstructed for
+every test case rather than only thresholded alerts, we compute how many top
+contributions are needed to recover the score-margin direction and to bring
+the reconstruction error below 0.1. For the FIS we
 report the released display budget (Top-k absolute mass and residual), since
 the per-alert contribution matrix is not part of the released artifacts.
 
@@ -75,7 +76,8 @@ def main():
             "residual_median": released[name]["test_alert"]["residual_median"][0],
         }
     out = {
-        "protocol": "FURIA: full per-alert decomposition, five seeds; "
+        "protocol": "FURIA-inspired: full decomposition over every test case, "
+                    "five seeds, score-margin direction without alert thresholding; "
                     "FIS: released display budget (per-alert matrix not released)",
         "furia": {str(s): furia_curve(s) for s in fb.SEEDS},
         "fis": fis,

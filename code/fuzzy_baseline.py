@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""FURIA-style fuzzy rule baseline on the manuscript's k16 input.
+"""FURIA-inspired fuzzy rule baseline on the manuscript's k16 input.
 
 This is a compact re-implementation of the rule-induction ideas behind
 FURIA (Huehn & Huellermeier, 2009): fuzzy antecedents, greedy rule
@@ -140,7 +140,7 @@ def make_k16(X, y, deg, seed):
 
 
 # ----------------------------------------------------------------------
-# FURIA-style fuzzy rule learner
+# FURIA-inspired fuzzy rule learner
 # ----------------------------------------------------------------------
 def _fit_quantiles(X, n_sets):
     qs = []
@@ -324,7 +324,7 @@ def merge():
         arr = np.array([r[split] for r in rows], dtype=float)
         table[split] = {"mean": arr.mean(0).round(6).tolist(),
                         "std": arr.std(0, ddof=1).round(6).tolist()}
-    out = {"protocol": "FURIA-style fuzzy rule learner on k16; "
+    out = {"protocol": "FURIA-inspired fuzzy rule learner on k16; "
                         "5 fuzzy sets, <=5 antecedents, <=50 rules/class",
            "seeds": SEEDS,
            "n_rules": [r["n_rules"] for r in rows],

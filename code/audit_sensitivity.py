@@ -203,13 +203,15 @@ def reconstruct(mod, dataset, seed, original_x=None):
         "coverage": coverage, "knames": [names[j] for j in keep],
         "modal": None, "released": released,
     }
-    if seed == 42:
-        xtr = xg[tr][:, keep]
-        mem = np.exp(-0.5 * ((xtr[:, :, None] - centers[None]) / sigmas[None]) ** 2)
-        ante_tr = mem.argmax(axis=2)
-        context["modal"] = np.array([
-            np.bincount(ante_tr[:, f], minlength=3).argmax() for f in range(len(keep))
-        ])
+    # Every displayed rule omits antecedents at their training-modal levels.
+    # Keep the modal levels for every seed so reading cost can be reconstructed
+    # without relying on the seed-42 global rule-length proxy.
+    xtr = xg[tr][:, keep]
+    mem = np.exp(-0.5 * ((xtr[:, :, None] - centers[None]) / sigmas[None]) ** 2)
+    ante_tr = mem.argmax(axis=2)
+    context["modal"] = np.array([
+        np.bincount(ante_tr[:, f], minlength=3).argmax() for f in range(len(keep))
+    ])
     return models, context
 
 

@@ -1,58 +1,410 @@
 {
- "dataset": "YelpChi",
- "protocol": "five-seed medians for units per alert; rule-length statistics from the seed-42 configuration; terms per alert = material units x mean atypical terms per effective rule; DT depth from the validation-selected tree",
- "effective_rules": {
-  "dense_signatures": {
-   "n_rules": 1980,
-   "atypical_mean": 6.7288,
-   "atypical_median": 7.0
+  "dataset": "YelpChi",
+  "DT_release_check": {
+    "per_seed_reconstructed": [
+      0.8418132640626635,
+      0.8420434132705062,
+      0.8341590633189369,
+      0.8446394310410372,
+      0.8331787725793398
+    ],
+    "reconstructed_mean": 0.8391667888544969,
+    "released_rounded_mean": 0.8392,
+    "mean_absolute_delta": 3.32111455030315e-05
   },
-  "sparse_signatures": {
-   "n_rules": 423,
-   "atypical_mean": 6.9173,
-   "atypical_median": 7
+  "protocol": {
+    "alerts": "each model's own test cases with predicted probability > 0.5",
+    "summary": "mean and population standard deviation over five per-seed medians",
+    "FIS_terms": "sum of non-training-modal antecedents over rules with |w_r a_r(x)| > 0.01",
+    "L1LR_terms": "number of standardized features with |w_f z_f(x)| > 0.01",
+    "DT_terms": "actual internal splits on the predicted root-to-leaf path",
+    "calculation": "direct per-alert sums; no multiplication of marginal count and length summaries",
+    "configuration": "released seeds, splits, selected heads and DT depths; test data used only for frozen-model evaluation",
+    "interpretation_boundary": "feature terms, fuzzy antecedents and tree splits are descriptive display items, not interchangeable effort units or measured auditor time"
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "dense": {
+        "n_alerts": 7091,
+        "units_median": 41.0,
+        "units_q25": 7.0,
+        "units_q75": 66.0,
+        "terms_median": 235.0,
+        "terms_q25": 51.0,
+        "terms_q75": 383.0,
+        "terms_per_material_unit": 5.721837520997052,
+        "release_check": {
+          "auc_absolute_delta": 1.0723456566053002e-06,
+          "alert_count_delta": 0,
+          "material_median_absolute_delta": 0.0,
+          "top8_mass_median_absolute_delta": 3.191058528528856e-11,
+          "residual_median_absolute_delta": 1.174174646401127e-10
+        }
+      },
+      "sparse": {
+        "n_alerts": 7211,
+        "units_median": 11.0,
+        "units_q25": 3.0,
+        "units_q75": 17.0,
+        "terms_median": 61.0,
+        "terms_q25": 21.0,
+        "terms_q75": 100.0,
+        "terms_per_material_unit": 5.686820870321839,
+        "release_check": {
+          "auc_absolute_delta": 0.0,
+          "alert_count_delta": 0,
+          "material_median_absolute_delta": 0.0,
+          "top8_mass_median_absolute_delta": 0.0,
+          "residual_median_absolute_delta": 2.220446049250313e-16
+        }
+      },
+      "L1LR": {
+        "n_alerts": 6311,
+        "units_median": 12.0,
+        "units_q25": 11.0,
+        "units_q75": 13.0,
+        "terms_median": 12.0,
+        "terms_q25": 11.0,
+        "terms_q75": 13.0,
+        "terms_per_material_unit": 1.0,
+        "release_check": {
+          "auc_absolute_delta": 0.0
+        }
+      },
+      "DT": {
+        "n_alerts": 5582,
+        "units_median": 1.0,
+        "units_q25": 1.0,
+        "units_q75": 1.0,
+        "terms_median": 6.0,
+        "terms_q25": 6.0,
+        "terms_q75": 6.0,
+        "terms_per_material_unit": 5.999641705481906,
+        "reconstructed_auc": 0.8418132640626635
+      }
+    },
+    {
+      "seed": 7,
+      "dense": {
+        "n_alerts": 7042,
+        "units_median": 46.0,
+        "units_q25": 9.0,
+        "units_q75": 94.0,
+        "terms_median": 246.0,
+        "terms_q25": 61.0,
+        "terms_q75": 437.0,
+        "terms_per_material_unit": 5.355910493161324,
+        "release_check": {
+          "auc_absolute_delta": 0.0,
+          "alert_count_delta": 0,
+          "material_median_absolute_delta": 0.0,
+          "top8_mass_median_absolute_delta": 0.0,
+          "residual_median_absolute_delta": 2.220446049250313e-16
+        }
+      },
+      "sparse": {
+        "n_alerts": 7032,
+        "units_median": 11.0,
+        "units_q25": 4.0,
+        "units_q75": 25.0,
+        "terms_median": 59.0,
+        "terms_q25": 24.0,
+        "terms_q75": 130.0,
+        "terms_per_material_unit": 5.346711348178699,
+        "release_check": {
+          "auc_absolute_delta": 0.0,
+          "alert_count_delta": 0,
+          "material_median_absolute_delta": 0.0,
+          "top8_mass_median_absolute_delta": 0.0,
+          "residual_median_absolute_delta": 3.3306690738754696e-16
+        }
+      },
+      "L1LR": {
+        "n_alerts": 6346,
+        "units_median": 12.0,
+        "units_q25": 12.0,
+        "units_q75": 12.0,
+        "terms_median": 12.0,
+        "terms_q25": 12.0,
+        "terms_q75": 12.0,
+        "terms_per_material_unit": 1.0,
+        "release_check": {
+          "auc_absolute_delta": 0.0
+        }
+      },
+      "DT": {
+        "n_alerts": 6017,
+        "units_median": 1.0,
+        "units_q25": 1.0,
+        "units_q75": 1.0,
+        "terms_median": 6.0,
+        "terms_q25": 6.0,
+        "terms_q75": 6.0,
+        "terms_per_material_unit": 6.0,
+        "reconstructed_auc": 0.8420434132705062
+      }
+    },
+    {
+      "seed": 123,
+      "dense": {
+        "n_alerts": 7078,
+        "units_median": 34.0,
+        "units_q25": 7.0,
+        "units_q75": 57.0,
+        "terms_median": 198.0,
+        "terms_q25": 52.0,
+        "terms_q75": 301.0,
+        "terms_per_material_unit": 5.743028402357323,
+        "release_check": {
+          "auc_absolute_delta": 3.5744855186869984e-08,
+          "alert_count_delta": 0,
+          "material_median_absolute_delta": 0.0,
+          "top8_mass_median_absolute_delta": 7.803591106636532e-11,
+          "residual_median_absolute_delta": 2.956100753070956e-09
+        }
+      },
+      "sparse": {
+        "n_alerts": 7153,
+        "units_median": 7.0,
+        "units_q25": 3.0,
+        "units_q75": 15.0,
+        "terms_median": 45.0,
+        "terms_q25": 18.0,
+        "terms_q75": 87.0,
+        "terms_per_material_unit": 5.734427243670001,
+        "release_check": {
+          "auc_absolute_delta": 1.1914951913993832e-08,
+          "alert_count_delta": 0,
+          "material_median_absolute_delta": 0.0,
+          "top8_mass_median_absolute_delta": 0.0,
+          "residual_median_absolute_delta": 1.1102230246251565e-16
+        }
+      },
+      "L1LR": {
+        "n_alerts": 6395,
+        "units_median": 12.0,
+        "units_q25": 12.0,
+        "units_q75": 12.0,
+        "terms_median": 12.0,
+        "terms_q25": 12.0,
+        "terms_q75": 12.0,
+        "terms_per_material_unit": 1.0,
+        "release_check": {
+          "auc_absolute_delta": 0.0
+        }
+      },
+      "DT": {
+        "n_alerts": 7680,
+        "units_median": 1.0,
+        "units_q25": 1.0,
+        "units_q75": 1.0,
+        "terms_median": 6.0,
+        "terms_q25": 6.0,
+        "terms_q75": 6.0,
+        "terms_per_material_unit": 6.0,
+        "reconstructed_auc": 0.8341590633189369
+      }
+    },
+    {
+      "seed": 2024,
+      "dense": {
+        "n_alerts": 7141,
+        "units_median": 34.0,
+        "units_q25": 6.0,
+        "units_q75": 55.0,
+        "terms_median": 197.0,
+        "terms_q25": 43.0,
+        "terms_q75": 268.0,
+        "terms_per_material_unit": 5.70770476865445,
+        "release_check": {
+          "auc_absolute_delta": 1.0366008015294526e-05,
+          "alert_count_delta": 0,
+          "material_median_absolute_delta": 0.0,
+          "top8_mass_median_absolute_delta": 1.158209084195505e-10,
+          "residual_median_absolute_delta": 3.8394424306531505e-09
+        }
+      },
+      "sparse": {
+        "n_alerts": 7242,
+        "units_median": 8.0,
+        "units_q25": 3.0,
+        "units_q75": 14.0,
+        "terms_median": 51.0,
+        "terms_q25": 19.0,
+        "terms_q75": 79.0,
+        "terms_per_material_unit": 5.678286035854972,
+        "release_check": {
+          "auc_absolute_delta": 0.0,
+          "alert_count_delta": 0,
+          "material_median_absolute_delta": 0.0,
+          "top8_mass_median_absolute_delta": 1.1102230246251565e-16,
+          "residual_median_absolute_delta": 0.0
+        }
+      },
+      "L1LR": {
+        "n_alerts": 6370,
+        "units_median": 12.0,
+        "units_q25": 12.0,
+        "units_q75": 13.0,
+        "terms_median": 12.0,
+        "terms_q25": 12.0,
+        "terms_q75": 13.0,
+        "terms_per_material_unit": 1.0,
+        "release_check": {
+          "auc_absolute_delta": 0.0
+        }
+      },
+      "DT": {
+        "n_alerts": 7427,
+        "units_median": 1.0,
+        "units_q25": 1.0,
+        "units_q75": 1.0,
+        "terms_median": 6.0,
+        "terms_q25": 6.0,
+        "terms_q75": 6.0,
+        "terms_per_material_unit": 6.0,
+        "reconstructed_auc": 0.8446394310410372
+      }
+    },
+    {
+      "seed": 555,
+      "dense": {
+        "n_alerts": 6959,
+        "units_median": 33.0,
+        "units_q25": 6.0,
+        "units_q75": 56.0,
+        "terms_median": 206.0,
+        "terms_q25": 43.0,
+        "terms_q75": 279.0,
+        "terms_per_material_unit": 5.817795660028516,
+        "release_check": {
+          "auc_absolute_delta": 2.907248225159087e-06,
+          "alert_count_delta": 0,
+          "material_median_absolute_delta": 0.0,
+          "top8_mass_median_absolute_delta": 4.018008148420904e-12,
+          "residual_median_absolute_delta": 1.9398815886972898e-11
+        }
+      },
+      "sparse": {
+        "n_alerts": 7020,
+        "units_median": 7.0,
+        "units_q25": 2.0,
+        "units_q75": 13.0,
+        "terms_median": 45.0,
+        "terms_q25": 17.0,
+        "terms_q75": 73.0,
+        "terms_per_material_unit": 5.816204543491406,
+        "release_check": {
+          "auc_absolute_delta": 0.0,
+          "alert_count_delta": 0,
+          "material_median_absolute_delta": 0.0,
+          "top8_mass_median_absolute_delta": 0.0,
+          "residual_median_absolute_delta": 0.0
+        }
+      },
+      "L1LR": {
+        "n_alerts": 6275,
+        "units_median": 12.0,
+        "units_q25": 11.0,
+        "units_q75": 12.0,
+        "terms_median": 12.0,
+        "terms_q25": 11.0,
+        "terms_q75": 12.0,
+        "terms_per_material_unit": 1.0,
+        "release_check": {
+          "auc_absolute_delta": 0.0
+        }
+      },
+      "DT": {
+        "n_alerts": 5752,
+        "units_median": 1.0,
+        "units_q25": 1.0,
+        "units_q75": 1.0,
+        "terms_median": 5.0,
+        "terms_q25": 5.0,
+        "terms_q75": 5.0,
+        "terms_per_material_unit": 5.0,
+        "reconstructed_auc": 0.8331787725793398
+      }
+    }
+  ],
+  "rows": {
+    "DT": {
+      "unit": "root-to-leaf path",
+      "units_per_alert": [
+        1.0,
+        0.0
+      ],
+      "terms_per_unit": [
+        5.7999,
+        0.4
+      ],
+      "terms_per_alert": [
+        5.8,
+        0.4
+      ],
+      "top8_mass": null,
+      "residual": null,
+      "global_base": "1 tree",
+      "depth_range": [
+        5,
+        6
+      ]
+    },
+    "L1LR": {
+      "unit": "feature term",
+      "units_per_alert": [
+        12.0,
+        0.0
+      ],
+      "terms_per_unit": [
+        1.0,
+        0.0
+      ],
+      "terms_per_alert": [
+        12.0,
+        0.0
+      ],
+      "top8_mass": 0.958554,
+      "residual": 0.170113,
+      "global_base": 12.6
+    },
+    "FIS_dense": {
+      "unit": "rule",
+      "units_per_alert": [
+        37.6,
+        5.0833
+      ],
+      "terms_per_unit": [
+        5.6693,
+        0.1612
+      ],
+      "terms_per_alert": [
+        216.4,
+        20.2247
+      ],
+      "top8_mass": 0.48736,
+      "residual": 0.199393,
+      "global_base": 1970.6
+    },
+    "FIS_sparse": {
+      "unit": "rule",
+      "units_per_alert": [
+        8.8,
+        1.833
+      ],
+      "terms_per_unit": [
+        5.6525,
+        0.1605
+      ],
+      "terms_per_alert": [
+        52.2,
+        6.7646
+      ],
+      "top8_mass": 0.92397,
+      "residual": 0.047365,
+      "global_base": 424.2
+    }
   }
- },
- "rows": {
-  "DT": {
-   "unit": "root-to-leaf path",
-   "units_per_alert": 1,
-   "terms_per_unit": "<= depth",
-   "depth_range": [
-    5,
-    6
-   ],
-   "terms_per_alert": "<= depth",
-   "top8_mass": null,
-   "residual": null,
-   "global_base": "1 tree"
-  },
-  "L1LR": {
-   "unit": "feature term",
-   "units_per_alert": 12.0,
-   "terms_per_unit": 1.0,
-   "terms_per_alert": 12.0,
-   "top8_mass": 0.958554,
-   "residual": 0.170113,
-   "global_base": 12.6
-  },
-  "FIS_dense": {
-   "unit": "rule",
-   "units_per_alert": 37.6,
-   "terms_per_unit": 6.7288,
-   "terms_per_alert": 253.0,
-   "top8_mass": 0.48736,
-   "residual": 0.199393,
-   "global_base": 1970.6
-  },
-  "FIS_sparse": {
-   "unit": "rule",
-   "units_per_alert": 8.8,
-   "terms_per_unit": 6.9173,
-   "terms_per_alert": 60.9,
-   "top8_mass": 0.92397,
-   "residual": 0.047365,
-   "global_base": 424.2
-  }
- }
 }

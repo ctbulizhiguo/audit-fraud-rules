@@ -194,15 +194,21 @@ released aggregate result.
 python code/audit_cost.py
 ```
 
-`results/audit_cost.json` places the decision tree, the sparse L1 logistic
-model, and the dense and sparse FIS on a common reading-cost scale. Units per
-alert are five-seed medians; rule-length statistics match the seed-42
-effective-rule signatures to `rules/fis_rules.csv`. Terms per alert multiply
-material units by the mean number of atypical terms per effective rule. The
-script refits nothing and touches no test set. The table is discussed in
-Section 5.10 of the manuscript.
+`results/audit_cost.json` directly reconstructs display load on each model's
+own test alerts (probability > 0.5). It sums non-training-modal antecedents
+of all material FIS rules within each alert, counts material standardized
+L1-LR feature terms, and counts actual DT root-to-leaf splits. Reported
+entries are means and population standard deviations over five per-seed
+medians; terms per alert are never obtained by multiplying marginal count
+and length summaries. Sparse FIS heads use the released candidate caches.
+Dense heads, the selected L1-LR head, and the selected-depth DT are
+deterministically refit only to reconstruct their frozen-model displays;
+test data are used solely for evaluation, and release checks are recorded.
+Feature terms, fuzzy antecedents, and tree splits are descriptive display
+items, not interchangeable effort units or measured auditor time. The main
+experiment is not rerun. The table is discussed in Section 5.10.
 
-### FURIA-style fuzzy rule baseline
+### FURIA-inspired fuzzy rule baseline
 
 ```bash
 python code/fuzzy_baseline.py 42          # YelpChi; repeat for 7,123,2024,555
@@ -212,14 +218,14 @@ python code/fuzzy_baseline_amazon.py merge
 ```
 
 `results/fuzzy_baseline.json` and `results/fuzzy_amazon.json` report the
-five-seed FURIA-style baseline: five fuzzy sets per feature, at most five
+five-seed FURIA-inspired baseline: five fuzzy sets per feature, at most five
 antecedents per rule, at most 50 rules per class, and a decision threshold
 selected on validation to maximize G-mean. The script reproduces the
 manuscript's 40/20/40 splits and k16 selection exactly; it asserts the test
 labels and the selected features against `results/scores_5seed/*.npz` and
-`results/amazon_seed*.json` before training. Relative to the original FURIA,
-the implementation omits the IMSCI antecedent refinement; this is stated in
-the manuscript.
+`results/amazon_seed*.json` before training. This compact reimplementation
+omits the original FURIA's IMSCI antecedent refinement and is not the
+original FURIA implementation, as disclosed in the manuscript.
 
 ### Audit reconstruction and display budget
 
@@ -227,12 +233,13 @@ the manuscript.
 python code/audit_reconstruction.py
 ```
 
-`results/audit_reconstruction.json` reports how many top contributions are
-needed to recover the sign of the score margin for the FURIA-style learner
-(k=4/8/16), and the released FIS display budget (Top-k mass and residual).
-The FIS per-alert contribution matrix is not part of the released artifacts;
-it is reproduced by re-running the training pipeline, which refits the
-membership functions.
+`results/audit_reconstruction.json` reports how many top signed rule
+contributions are needed to recover the score-margin direction for the
+FURIA-inspired learner (k=4/8/16) over every test case, not only thresholded
+alerts, together with the released FIS display budget (Top-k mass and
+residual). The aggregate FIS artifacts do not include the per-alert
+contribution matrix; the released reconstruction scripts regenerate it by
+refitting the membership functions and released model configurations.
 
 ### Same-input L1-LR control and paired intervals
 

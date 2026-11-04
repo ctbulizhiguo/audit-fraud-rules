@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""FURIA-style fuzzy rule baseline on FraudAmazon (k16).
+"""FURIA-inspired fuzzy rule baseline on FraudAmazon (k16).
 
 Reuses the learner and the exact stratified splits from
 ``fuzzy_baseline.py``; only the dataset loader and the graph names differ.
@@ -98,7 +98,7 @@ def merge():
         arr = np.array([r[split] for r in rows], dtype=float)
         table[split] = {"mean": arr.mean(0).round(6).tolist(),
                         "std": arr.std(0, ddof=1).round(6).tolist()}
-    out = {"protocol": "FURIA-style fuzzy rule learner on Amazon k16; "
+    out = {"protocol": "FURIA-inspired fuzzy rule learner on Amazon k16; "
                         "5 fuzzy sets, <=5 antecedents, <=50 rules/class",
            "seeds": SEEDS,
            "n_rules": [r["n_rules"] for r in rows],

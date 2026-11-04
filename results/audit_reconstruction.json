@@ -1,5 +1,5 @@
 {
- "protocol": "FURIA: full per-alert decomposition, five seeds; FIS: released display budget (per-alert matrix not released)",
+ "protocol": "FURIA-inspired: full decomposition over every test case, five seeds, score-margin direction without alert thresholding; FIS: released display budget (per-alert matrix not released)",
  "furia": {
   "42": {
    "n_rules": 26,

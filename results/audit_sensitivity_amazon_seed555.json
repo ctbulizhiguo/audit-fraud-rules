@@ -1,0 +1,122 @@
+{
+  "seed": 555,
+  "selected": {
+    "C": 0.3,
+    "gamma": 0.5
+  },
+  "models": {
+    "dense": {
+      "n_alerts": 586,
+      "material": {
+        "0.001": {
+          "median": 72.0,
+          "q25": 49.0,
+          "q75": 107.0
+        },
+        "0.005": {
+          "median": 60.0,
+          "q25": 35.25,
+          "q75": 87.0
+        },
+        "0.01": {
+          "median": 53.0,
+          "q25": 31.0,
+          "q75": 73.75
+        },
+        "0.02": {
+          "median": 46.0,
+          "q25": 24.25,
+          "q75": 58.0
+        },
+        "0.05": {
+          "median": 28.0,
+          "q25": 15.0,
+          "q75": 39.0
+        }
+      },
+      "topk_mass": {
+        "4": {
+          "median": 0.260299228560805,
+          "q25": 0.2034069747899455,
+          "q75": 0.37372366796028017
+        },
+        "8": {
+          "median": 0.4277149965434627,
+          "q25": 0.34093830719877666,
+          "q75": 0.5972458662765421
+        },
+        "16": {
+          "median": 0.640480457578438,
+          "q25": 0.5431130299230068,
+          "q75": 0.8114768925962962
+        }
+      },
+      "residual_median": 0.9640535032949729
+    },
+    "sparse": {
+      "n_alerts": 743,
+      "material": {
+        "0.001": {
+          "median": 5.0,
+          "q25": 3.0,
+          "q75": 8.0
+        },
+        "0.005": {
+          "median": 4.0,
+          "q25": 2.0,
+          "q75": 7.0
+        },
+        "0.01": {
+          "median": 4.0,
+          "q25": 2.0,
+          "q75": 6.0
+        },
+        "0.02": {
+          "median": 4.0,
+          "q25": 1.0,
+          "q75": 6.0
+        },
+        "0.05": {
+          "median": 3.0,
+          "q25": 1.0,
+          "q75": 5.0
+        }
+      },
+      "topk_mass": {
+        "4": {
+          "median": 0.9978577179315156,
+          "q25": 0.9357155212389303,
+          "q75": 0.9999968529532888
+        },
+        "8": {
+          "median": 0.9999999848241684,
+          "q25": 0.9988874073256422,
+          "q75": 0.9999999999998348
+        },
+        "16": {
+          "median": 0.9999999999999998,
+          "q25": 0.9999951955855517,
+          "q75": 1.0
+        }
+      },
+      "residual_median": 0.0005453655878002728
+    }
+  },
+  "baseline_release_check": {
+    "dense": {
+      "auc_absolute_delta": 0.0,
+      "alert_count_delta": 0,
+      "material_median_absolute_delta": 0.0,
+      "top8_mass_median_absolute_delta": 1.6264767310758543e-14,
+      "residual_median_absolute_delta": 7.105427357601002e-15
+    },
+    "sparse": {
+      "auc_absolute_delta": 1.1102230246251565e-16,
+      "alert_count_delta": 0,
+      "material_median_absolute_delta": 0.0,
+      "top8_mass_median_absolute_delta": 1.4418910510016758e-11,
+      "residual_median_absolute_delta": 4.773339945529642e-09
+    }
+  },
+  "note": "sparse release checks are strict; dense default-LBFGS refit deltas are recorded and used only for illustrative paired cases"
+}

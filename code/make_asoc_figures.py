@@ -85,38 +85,43 @@ def fig_regime():
 
 
 def fig_risk_coverage():
-    d = np.load(os.path.join(OUT, "it2_plot_arrays.npz"))
-    y = d["yte"].astype(int)
-    p = d["cent"]
-    U = d["U"]
-    err = d["err"].astype(int)
-    margin = np.abs(p - 0.5)
+    """Five-seed risk-coverage figure used in the manuscript (Fig. 2)."""
+    with open(os.path.join(OUT, "risk_coverage_5seed.json")) as f:
+        rc = json.load(f)["risk_coverage"]
 
-    covs = [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]
-    n = len(y)
-
-    def curve(score, sign=-1):
-        order = np.argsort(sign * np.asarray(score, float), kind="mergesort")
-        out = []
-        for c in covs:
-            k = int(round(c * n))
-            keep = order[:k]
-            out.append(_auc(y[keep], p[keep]))
-        return out
-
-    auc_u = curve(U, +1)      # keep lowest U
-    auc_m = curve(margin, -1)  # keep highest margin
+    covs = ["1.0", "0.9", "0.8", "0.7", "0.6", "0.5"]
+    x = [100 * float(c) for c in covs]
+    styles = {
+        "U": ("envelope $U(x)$", "#c0504d", "o-"),
+        "fis_margin": ("FIS margin", "#2e6da4", "s--"),
+        "lr_margin": ("LR margin", "#3a8a3a", "^--"),
+        "hgb_margin": ("HGB margin", "#d98c1f", "D:"),
+    }
 
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7))
     ax = axes[0]
-    ax.plot([c * 100 for c in covs], auc_u, "o-", color="#c0504d", label="envelope $U(x)$")
-    ax.plot([c * 100 for c in covs], auc_m, "s--", color="#2e6da4", label="margin $|p-0.5|$")
+    for key, (label, color, fmt) in styles.items():
+        mean = np.array([rc[c][key][0] for c in covs])
+        std = np.array([rc[c][key][1] for c in covs])
+        ax.plot(x, mean, fmt, color=color, markersize=4, label=label)
+        ax.fill_between(x, mean - std, mean + std, color=color, alpha=0.12,
+                        linewidth=0)
     ax.set_xlabel("coverage (%)")
     ax.set_ylabel("retained-set AUC")
     ax.set_xticks([50, 60, 70, 80, 90, 100])
-    ax.set_ylim(0.82, 0.93)
-    ax.legend(loc="lower left")
-    ax.set_title("(a) selective prediction (YelpChi, seed 42)")
+    ax.set_xlim(48, 102)
+    ax.legend(loc="upper right", ncol=2, frameon=True)
+    ax.set_title("(a) selective prediction (YelpChi, 5 seeds)")
+
+    # Pooled width distribution over the five released test sets.
+    Us, errs = [], []
+    for seed in [42, 7, 123, 2024, 555]:
+        d = np.load(os.path.join(OUT, "scores_5seed", f"fis_seed{seed}.npz"))
+        y = d["yte"].astype(int)
+        Us.append(d["U"])
+        errs.append(((d["p_fis"] > 0.5).astype(int) != y).astype(int))
+    U = np.concatenate(Us)
+    err = np.concatenate(errs)
 
     ax = axes[1]
     bins = np.linspace(0, np.quantile(U, 0.99), 40)
@@ -127,7 +132,7 @@ def fig_risk_coverage():
     ax.set_xlabel("envelope width $U(x)$")
     ax.set_ylabel("density")
     ax.legend(loc="upper right")
-    ax.set_title("(b) width by correctness")
+    ax.set_title("(b) width by correctness (pooled)")
 
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig_risk_coverage_asoc.pdf"), bbox_inches="tight")
@@ -136,36 +141,39 @@ def fig_risk_coverage():
 
 
 def fig_decomp():
-    d = json.load(open(os.path.join(OUT, "interpretability.json")))
-    cases = [d["cases"][0], d["cases"][2]]
-    titles = ["(a) clear fraud alert (posterior 0.996)",
-              "(b) borderline case (posterior 0.500)"]
+    with open(os.path.join(OUT, "audit_cases.json"), encoding="utf-8") as f:
+        cases = json.load(f)["datasets"]["yelp"]["cases"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.6),
-                             gridspec_kw={"width_ratios": [1, 1]})
-    for ax, case, title in zip(axes, cases, titles):
-        pos = case["top_positive"][:5]
-        neg = case["top_negative"][:3]
-        entries = ([("K%d" % (i + 1), e["contrib"]) for i, e in enumerate(pos)]
-                   + [("N%d" % (i + 1), e["contrib"]) for i, e in enumerate(neg)]
-                   + [("bias", case["bias_w0"])])
-        shown = sum(v for _, v in entries)
-        residual = case["logit"] - shown
-        entries.append(("other\nrules", residual))
-        labels = [e[0] for e in entries]
-        vals = [e[1] for e in entries]
-        colors = ["#4878a8" if v > 0 else "#c08050" for v in vals]
-        colors[-1] = "#888888"
-        ypos = np.arange(len(entries))[::-1]
-        ax.barh(ypos, vals, color=colors, height=0.62)
-        for yp, v in zip(ypos, vals):
-            ax.text(v + (0.05 if v >= 0 else -0.05), yp, f"{v:+.2f}",
-                    va="center", ha="left" if v >= 0 else "right", fontsize=7.5)
-        ax.set_yticks(ypos, labels, fontsize=7.5)
-        ax.axvline(0, color="k", lw=0.8)
-        ax.set_xlabel("logit contribution")
-        ax.set_title(title, fontsize=8)
-        ax.set_xlim(min(vals + [0]) - 0.65, max(vals) + 1.0)
+    fig, axes = plt.subplots(2, 2, figsize=(7.4, 5.3))
+    for col, case in enumerate(cases):
+        for row, model in enumerate(["dense", "sparse"]):
+            ax = axes[row, col]
+            block = case[model]
+            pos = block["top_positive"][:5]
+            neg = block["top_negative"][:3]
+            entries = ([(f"K{i + 1}", e["contribution"]) for i, e in enumerate(pos)]
+                       + [(f"N{i + 1}", e["contribution"]) for i, e in enumerate(neg)]
+                       + [("bias", block["bias"]),
+                          ("other\nrules", block["residual"])])
+            labels = [e[0] for e in entries]
+            vals = [e[1] for e in entries]
+            colors = ["#4878a8" if v > 0 else "#c08050" for v in vals]
+            colors[-2:] = ["#888888", "#888888"]
+            ypos = np.arange(len(entries))[::-1]
+            ax.barh(ypos, vals, color=colors, height=0.62)
+            for yp, value in zip(ypos, vals):
+                ax.text(value + (0.04 if value >= 0 else -0.04), yp, f"{value:+.2f}",
+                        va="center", ha="left" if value >= 0 else "right", fontsize=7)
+            ax.set_yticks(ypos, labels, fontsize=7.5)
+            ax.axvline(0, color="k", lw=0.8)
+            if row == 1:
+                ax.set_xlabel("logit contribution")
+            case_name = "typical" if case["tag"] == "typical_alert" else "borderline"
+            ax.set_title(f'{model}: {case_name} alert ($p={block["probability"]:.3f}$)',
+                         fontsize=8)
+            lo, hi = min(vals + [0]), max(vals)
+            span = max(hi - lo, 0.5)
+            ax.set_xlim(lo - 0.38 * span, hi + 0.32 * span)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig_decomp_asoc.pdf"), bbox_inches="tight")
     fig.savefig(os.path.join(OUT, "fig_decomp_asoc.png"), dpi=220, bbox_inches="tight")

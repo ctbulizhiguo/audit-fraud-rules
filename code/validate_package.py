@@ -21,7 +21,7 @@ def main():
         "experiment_formal2.py", "experiment_amazon.py", "ablation.py",
         "ablation_amazon.py", "it2_formal.py", "it2_amazon.py",
         "gnn_baselines.py", "gnn_amazon.py", "interpretability.py",
-        "audit_controls.py",
+        "audit_controls.py", "audit_sensitivity.py",
     ]
     missing = [s for s in required_scripts if not (ROOT / "code" / s).is_file()]
     assert not missing, f"Missing scripts: {missing}"
@@ -192,6 +192,63 @@ def main():
                             round(roc_auc_score(yte[kept], cent[kept]), 4)]
                 assert per_seed[key][str(abstain)] == expected
     assert envelope["risk_coverage_margin"]["50"]["retained_AUC"] == [0.984, 0.0091]
+
+    sensitivity = load("results/audit_sensitivity.json")
+    expected_sensitivity = {
+        "yelp": {
+            "material": [10.6, 9.6, 8.8, 7.8, 6.4],
+            "topk": [0.7223741535432895, 0.9239702887175234, 0.999078413211514],
+            "same45": 41, "fallback45": 3,
+        },
+        "amazon": {
+            "material": [6.4, 5.6, 5.0, 4.4, 3.6],
+            "topk": [0.9643810466888902, 0.9992601731385621, 0.9999987677496772],
+            "same45": 29, "fallback45": 12,
+        },
+    }
+    for name, expected in expected_sensitivity.items():
+        aggregate = sensitivity["datasets"][name][
+            "aggregate_mean_std_over_five_seed_medians"]["sparse"]
+        material = [aggregate["material_median"][str(tau)][0]
+                    for tau in [0.001, 0.005, 0.01, 0.02, 0.05]]
+        topk = [aggregate["topk_mass_median"][str(k)][0] for k in [4, 8, 16]]
+        assert material == expected["material"], (name, material)
+        assert topk == expected["topk"], (name, topk)
+        tolerance = sensitivity["validation_tolerance_sensitivity"][name]
+        assert tolerance["same_baseline_out_of_45"] == expected["same45"]
+        assert tolerance["fallback_out_of_45"] == expected["fallback45"]
+        for seed_doc in sensitivity["datasets"][name]["per_seed"]:
+            seed = seed_doc["seed"]
+            per_seed = load(f"results/audit_sensitivity_{name}_seed{seed}.json")
+            assert per_seed["models"] == seed_doc["models"]
+
+    cases = load("results/audit_cases.json")
+    expected_cases = {
+        "yelp": [(4988, 36, 11), (25211, 207, 41)],
+        "amazon": [(8276, 14, 5), (10401, 107, 11)],
+    }
+    for name, expected in expected_cases.items():
+        for case, (row, dense_m, sparse_m) in zip(
+                cases["datasets"][name]["cases"], expected):
+            for model in ["dense", "sparse"]:
+                block = case[model]
+                assert block["test_row"] == row
+                assert block["true_label"] == 0
+                displayed = sum(e["contribution"] for key in
+                                ["top_positive", "top_negative"] for e in block[key])
+                identity = block["bias"] + displayed + block["residual"]
+                assert abs(identity - block["logit"]) < 1e-10
+            assert case["dense"]["material_rules_tau_0.01"] == dense_m
+            assert case["sparse"]["material_rules_tau_0.01"] == sparse_m
+
+    delong = load("results/delong_5seed.json")
+    expected_delong = {"LR": -0.0073, "GAM": -0.0127,
+                       "DT": -0.0050, "HGB": -0.0384}
+    for name, mean in expected_delong.items():
+        block = delong["comparisons"][name]
+        assert abs(block["mean_delta"] - mean) < 5e-4, (name, block["mean_delta"])
+        assert len(block["deltas"]) == 5
+        assert len(block["p_values"]) == 5
 
     print(json.dumps({
         "status": "ok",

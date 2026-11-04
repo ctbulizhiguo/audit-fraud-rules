@@ -1,0 +1,700 @@
+{
+  "protocol": {
+    "seed": 42,
+    "typical_alert": "among sparse-head test alerts, minimize absolute distance to the median material-rule count, then absolute distance to the median alert probability, then test row index",
+    "borderline_alert": "among sparse-head test alerts, minimize absolute probability distance from 0.5, then test row index",
+    "pairing": "report dense and sparse decompositions on the same test rows",
+    "purpose": "descriptive illustration only; no model or hyperparameter selection"
+  },
+  "datasets": {
+    "yelp": {
+      "selection_inputs": {
+        "n_sparse_alerts": 7211,
+        "median_material_count": 11.0,
+        "median_alert_probability": 0.6534599355946231
+      },
+      "cases": [
+        {
+          "tag": "typical_alert",
+          "dense": {
+            "tag": "typical_alert",
+            "test_row": 4988,
+            "true_label": 0,
+            "probability": 0.6563160597611968,
+            "logit": 0.6469200146706906,
+            "bias": 0.40109062867570766,
+            "material_rules_tau_0.01": 36,
+            "top8_absolute_contribution_mass": 0.45832324820188275,
+            "residual": 0.24218804755692502,
+            "absolute_residual": 0.24218804755692502,
+            "top_positive": [
+              {
+                "rule_index": 1302,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is mid AND x21 is high AND x9 is low AND RSR(x6) is low AND deg_RSR is mid AND RSR(x16) is mid",
+                "consequent": 1.0,
+                "coverage": 1.552882814115782e-05,
+                "firing": 0.38028434650513676,
+                "head_weight": 0.5589851713393541,
+                "contribution": 0.21257331058884818
+              },
+              {
+                "rule_index": 1588,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is mid AND x21 is high AND x9 is low AND RSR(x6) is mid AND deg_RSR is mid AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 1.2039187191925922e-05,
+                "firing": 0.42910142112985233,
+                "head_weight": 0.387853095006731,
+                "contribution": 0.1664283142569999
+              },
+              {
+                "rule_index": 513,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is high AND x21 is high AND x9 is low AND RSR(x6) is mid AND deg_RSR is low AND RSR(x16) is mid",
+                "consequent": 0.7451576638169168,
+                "coverage": 4.554600237829083e-05,
+                "firing": 0.2505244237418235,
+                "head_weight": 0.6000919595242908,
+                "contribution": 0.15033769235192462
+              },
+              {
+                "rule_index": 976,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is high AND x21 is high AND x9 is mid AND deg_RSR is mid",
+                "consequent": 0.7788304180534114,
+                "coverage": 2.215625676546426e-05,
+                "firing": 0.17617132612037995,
+                "head_weight": 0.8077201967763414,
+                "contribution": 0.14229713820030232
+              },
+              {
+                "rule_index": 1457,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is high AND x21 is high AND x9 is low AND deg_RSR is low",
+                "consequent": 0.9990510694657605,
+                "coverage": 1.3444621899604243e-05,
+                "firing": 0.19818416199705188,
+                "head_weight": 0.6547628423728546,
+                "contribution": 0.12976362522247198
+              }
+            ],
+            "top_negative": [
+              {
+                "rule_index": 458,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is high AND x21 is high AND x9 is mid AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 5.185864604816315e-05,
+                "firing": 0.3075491000554396,
+                "head_weight": -0.9485616370284329,
+                "contribution": -0.2917292778152091
+              },
+              {
+                "rule_index": 356,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is mid AND x21 is high AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 6.819237238974124e-05,
+                "firing": 0.5362121007856784,
+                "head_weight": -0.49355471672194245,
+                "contribution": -0.26465001150615314
+              },
+              {
+                "rule_index": 719,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is mid AND x21 is high AND RSR(x6) is low AND deg_RSR is low",
+                "consequent": 0.0,
+                "coverage": 3.0434108995776943e-05,
+                "firing": 0.4033563926876706,
+                "head_weight": -0.598427240120707,
+                "contribution": -0.24137945286112686
+              }
+            ]
+          },
+          "sparse": {
+            "tag": "typical_alert",
+            "test_row": 4988,
+            "true_label": 0,
+            "probability": 0.6526698195249577,
+            "logit": 0.6307955088666344,
+            "bias": 0.491023400134464,
+            "material_rules_tau_0.01": 11,
+            "top8_absolute_contribution_mass": 0.8955032586320428,
+            "residual": 0.1393070158261921,
+            "absolute_residual": 0.1393070158261921,
+            "top_positive": [
+              {
+                "rule_index": 1302,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is mid AND x21 is high AND x9 is low AND RSR(x6) is low AND deg_RSR is mid AND RSR(x16) is mid",
+                "consequent": 1.0,
+                "coverage": 1.552882814115782e-05,
+                "firing": 0.38028434650513676,
+                "head_weight": 0.9426618151996263,
+                "contribution": 0.3584795323685359
+              },
+              {
+                "rule_index": 976,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is high AND x21 is high AND x9 is mid AND deg_RSR is mid",
+                "consequent": 0.7788304180534114,
+                "coverage": 2.215625676546426e-05,
+                "firing": 0.17617132612037995,
+                "head_weight": 1.3209001473326123,
+                "contribution": 0.23270473062819155
+              },
+              {
+                "rule_index": 513,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is high AND x21 is high AND x9 is low AND RSR(x6) is mid AND deg_RSR is low AND RSR(x16) is mid",
+                "consequent": 0.7451576638169168,
+                "coverage": 4.554600237829083e-05,
+                "firing": 0.2505244237418235,
+                "head_weight": 0.8895655085736094,
+                "contribution": 0.22285788641600562
+              },
+              {
+                "rule_index": 1801,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is high AND x21 is high AND x9 is low AND deg_RSR is mid",
+                "consequent": 0.36695414205172816,
+                "coverage": 9.86949593465116e-06,
+                "firing": 0.1271801494538861,
+                "head_weight": 1.4045538366788495,
+                "contribution": 0.17863136686484518
+              },
+              {
+                "rule_index": 385,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is high AND x21 is high AND deg_RSR is mid",
+                "consequent": 0.77589799675999,
+                "coverage": 6.163387674566824e-05,
+                "firing": 0.11507947682516825,
+                "head_weight": 1.295647109352318,
+                "contribution": 0.14910239149430632
+              }
+            ],
+            "top_negative": [
+              {
+                "rule_index": 458,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is high AND x21 is high AND x9 is mid AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 5.185864604816315e-05,
+                "firing": 0.3075491000554396,
+                "head_weight": -1.6642008956330532,
+                "contribution": -0.5118234877634021
+              },
+              {
+                "rule_index": 356,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is mid AND x21 is high AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 6.819237238974124e-05,
+                "firing": 0.5362121007856784,
+                "head_weight": -0.8294543786535534,
+                "contribution": -0.44476347488370144
+              },
+              {
+                "rule_index": 354,
+                "atypical_antecedent": "RUR(x23) is low AND x6 is low AND x22 is high AND x21 is high AND x9 is mid AND RSR(x6) is low AND deg_RSR is mid AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 6.850891884098912e-05,
+                "firing": 0.19736259504955203,
+                "head_weight": -0.9359618126850422,
+                "contribution": -0.18472385221880266
+              }
+            ]
+          }
+        },
+        {
+          "tag": "borderline_alert",
+          "dense": {
+            "tag": "borderline_alert",
+            "test_row": 25211,
+            "true_label": 0,
+            "probability": 0.5450353619397967,
+            "logit": 0.18063097946984974,
+            "bias": 0.40109062867570766,
+            "material_rules_tau_0.01": 207,
+            "top8_absolute_contribution_mass": 0.21799781332807147,
+            "residual": -0.6179259719320336,
+            "absolute_residual": 0.6179259719320336,
+            "top_positive": [
+              {
+                "rule_index": 773,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is low AND RSR(x6) is mid AND deg_RSR is mid AND RSR(x16) is mid",
+                "consequent": 1.0,
+                "coverage": 2.8454233893294132e-05,
+                "firing": 0.4801943915202406,
+                "head_weight": 1.1421751489772058,
+                "contribution": 0.5484661006726496
+              },
+              {
+                "rule_index": 1955,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is low AND deg_RSR is mid",
+                "consequent": 0.9597895519516624,
+                "coverage": 8.515752549062273e-06,
+                "firing": 0.4192107770005754,
+                "head_weight": 0.858565293468723,
+                "contribution": 0.35991982378075044
+              },
+              {
+                "rule_index": 1463,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is mid AND RSR(x6) is mid AND RSR(x16) is mid",
+                "consequent": 0.4241427269889486,
+                "coverage": 1.3386332822500136e-05,
+                "firing": 0.3522179583091702,
+                "head_weight": 0.9185964219228677,
+                "contribution": 0.32354615623978156
+              },
+              {
+                "rule_index": 919,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is low AND RSR(x6) is mid AND deg_RSR is mid",
+                "consequent": 0.4785160592959592,
+                "coverage": 2.3717938219691974e-05,
+                "firing": 0.8562003404934038,
+                "head_weight": 0.35355571045858436,
+                "contribution": 0.3027145196780272
+              },
+              {
+                "rule_index": 1312,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is mid AND RSR(x6) is mid AND deg_RSR is mid",
+                "consequent": 0.09615274064837286,
+                "coverage": 1.5405972490303105e-05,
+                "firing": 0.6754664285240751,
+                "head_weight": 0.4301434475742759,
+                "contribution": 0.2905474582860289
+              }
+            ],
+            "top_negative": [
+              {
+                "rule_index": 810,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is low AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 2.726988836685302e-05,
+                "firing": 0.7211416225788371,
+                "head_weight": -0.8102579442341297,
+                "contribution": -0.5843107286123932
+              },
+              {
+                "rule_index": 483,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is mid AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 4.928704245626041e-05,
+                "firing": 0.5689170317109168,
+                "head_weight": -0.7490110151570718,
+                "contribution": -0.4261251234619418
+              },
+              {
+                "rule_index": 649,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x3 is low AND x9 is mid AND RSR(x6) is low AND deg_RSR is mid AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 3.393180735410013e-05,
+                "firing": 0.5336769232682218,
+                "head_weight": -0.781918545964558,
+                "contribution": -0.417291883856727
+              }
+            ]
+          },
+          "sparse": {
+            "tag": "borderline_alert",
+            "test_row": 25211,
+            "true_label": 0,
+            "probability": 0.5000194711625171,
+            "logit": 7.788465010838408e-05,
+            "bias": 0.491023400134464,
+            "material_rules_tau_0.01": 41,
+            "top8_absolute_contribution_mass": 0.6183395976034973,
+            "residual": -1.3838698689578028,
+            "absolute_residual": 1.3838698689578028,
+            "top_positive": [
+              {
+                "rule_index": 1463,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is mid AND RSR(x6) is mid AND RSR(x16) is mid",
+                "consequent": 0.4241427269889486,
+                "coverage": 1.3386332822500136e-05,
+                "firing": 0.3522179583091702,
+                "head_weight": 3.276047767591455,
+                "contribution": 1.1538828560243772
+              },
+              {
+                "rule_index": 773,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is high AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is low AND RSR(x6) is mid AND deg_RSR is mid AND RSR(x16) is mid",
+                "consequent": 1.0,
+                "coverage": 2.8454233893294132e-05,
+                "firing": 0.4801943915202406,
+                "head_weight": 1.8018040675613312,
+                "contribution": 0.8652162078613079
+              },
+              {
+                "rule_index": 974,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is mid AND deg_RSR is mid",
+                "consequent": 0.3915632093743389,
+                "coverage": 2.2174741790222768e-05,
+                "firing": 0.611430966082049,
+                "head_weight": 1.3556191538669873,
+                "contribution": 0.8288675288882219
+              },
+              {
+                "rule_index": 767,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x9 is mid AND deg_RSR is mid AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 2.8812255528677652e-05,
+                "firing": 0.1526653941580344,
+                "head_weight": 3.2044797148450295,
+                "contribution": 0.4892131587382421
+              },
+              {
+                "rule_index": 925,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is mid AND deg_RUR is high AND x6 is low AND x3 is low AND x9 is mid",
+                "consequent": 0.6410489600241617,
+                "coverage": 2.3542860286092342e-05,
+                "firing": 0.2026177469769754,
+                "head_weight": 1.8621042766501616,
+                "contribution": 0.3772953731710463
+              }
+            ],
+            "top_negative": [
+              {
+                "rule_index": 649,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x3 is low AND x9 is mid AND RSR(x6) is low AND deg_RSR is mid AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 3.393180735410013e-05,
+                "firing": 0.5336769232682218,
+                "head_weight": -3.3135103664155547,
+                "contribution": -1.7683440175660115
+              },
+              {
+                "rule_index": 810,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is mid AND x6 is low AND x3 is low AND x9 is low AND RSR(x6) is low AND deg_RSR is low AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 2.726988836685302e-05,
+                "firing": 0.7211416225788371,
+                "head_weight": -0.9199516089905717,
+                "contribution": -0.6634153960014728
+              },
+              {
+                "rule_index": 854,
+                "atypical_antecedent": "RUR(x6) is mid AND RUR(x22) is mid AND RUR(x16) is high AND deg_RUR is high AND x6 is low AND x3 is low AND x9 is low AND RSR(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 2.5769005548468088e-05,
+                "firing": 0.3518111162219798,
+                "head_weight": -1.1079563426765622,
+                "contribution": -0.3897913576422637
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "amazon": {
+      "selection_inputs": {
+        "n_sparse_alerts": 651,
+        "median_material_count": 5.0,
+        "median_alert_probability": 0.8366571942334105
+      },
+      "cases": [
+        {
+          "tag": "typical_alert",
+          "dense": {
+            "tag": "typical_alert",
+            "test_row": 8276,
+            "true_label": 0,
+            "probability": 0.7813132702489092,
+            "logit": 1.2733359357125258,
+            "bias": 1.4814897499661397,
+            "material_rules_tau_0.01": 14,
+            "top8_absolute_contribution_mass": 0.7371219092027516,
+            "residual": -0.18178607575756284,
+            "absolute_residual": 0.18178607575756284,
+            "top_positive": [
+              {
+                "rule_index": 657,
+                "atypical_antecedent": "x20 is high AND x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is low AND UVU(x16) is low AND UVU(x17) is mid AND x18 is low AND UVU(x20) is high AND deg_UVU is low AND USU(x20) is high AND USU(x17) is mid AND USU(x16) is mid",
+                "consequent": 1.0,
+                "coverage": 1.9589375533319148e-07,
+                "firing": 0.28815715466093805,
+                "head_weight": 0.27781212471084443,
+                "contribution": 0.08005355138698661
+              },
+              {
+                "rule_index": 605,
+                "atypical_antecedent": "x20 is high AND x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is low AND UVU(x16) is low AND UVU(x17) is mid AND x18 is low AND UVU(x20) is high AND deg_UVU is low AND USU(x20) is high AND USU(x17) is mid",
+                "consequent": 1.0,
+                "coverage": 2.8283881050151824e-07,
+                "firing": 0.16270052336416033,
+                "head_weight": 0.30467259613767145,
+                "contribution": 0.0495703908463166
+              },
+              {
+                "rule_index": 728,
+                "atypical_antecedent": "x20 is high AND x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is low AND UVU(x16) is low AND UVU(x17) is low AND x18 is low AND UVU(x20) is high AND deg_UVU is low AND USU(x20) is high",
+                "consequent": 1.0,
+                "coverage": 8.548513124654207e-08,
+                "firing": 0.11024113852717042,
+                "head_weight": 0.22937759292589335,
+                "contribution": 0.025286846996772316
+              },
+              {
+                "rule_index": 819,
+                "atypical_antecedent": "x20 is mid AND x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is low AND UVU(x16) is low AND UVU(x17) is low AND x18 is low AND UVU(x20) is high AND deg_UVU is low AND USU(x17) is mid AND USU(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 1.4834701136007115e-08,
+                "firing": 0.2545964292299344,
+                "head_weight": 0.039456739457316196,
+                "contribution": 0.010045544974888564
+              },
+              {
+                "rule_index": 598,
+                "atypical_antecedent": "x20 is mid AND x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is low AND UVU(x16) is low AND UVU(x17) is low AND x18 is low AND UVU(x20) is mid AND deg_UVU is low AND USU(x20) is mid AND USU(x17) is mid AND USU(x16) is mid",
+                "consequent": 1.0,
+                "coverage": 2.9454269835673664e-07,
+                "firing": 0.17790688464605967,
+                "head_weight": 0.05643906954471906,
+                "contribution": 0.010040899035023273
+              }
+            ],
+            "top_negative": [
+              {
+                "rule_index": 490,
+                "atypical_antecedent": "x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is low AND UVU(x16) is low AND UVU(x17) is low AND x18 is low AND UVU(x20) is high AND deg_UVU is low AND USU(x17) is low AND USU(x16) is low",
+                "consequent": 0.0,
+                "coverage": 7.268234715601161e-07,
+                "firing": 0.29883090977872634,
+                "head_weight": -0.25459156921105824,
+                "contribution": -0.07607983024933411
+              },
+              {
+                "rule_index": 800,
+                "atypical_antecedent": "x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is low AND UVU(x16) is low AND UVU(x17) is low AND x18 is low AND UVU(x20) is mid AND deg_UVU is low AND USU(x20) is mid AND USU(x17) is mid AND USU(x16) is low",
+                "consequent": 0.0,
+                "coverage": 2.6480284039887487e-08,
+                "firing": 0.21364600447302662,
+                "head_weight": -0.30907235164163727,
+                "contribution": -0.0660320730213181
+              },
+              {
+                "rule_index": 768,
+                "atypical_antecedent": "x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is low AND UVU(x16) is low AND UVU(x17) is mid AND x18 is low AND UVU(x20) is high AND deg_UVU is low AND USU(x17) is mid AND USU(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 4.632165316196075e-08,
+                "firing": 0.20321761725421345,
+                "head_weight": -0.29157446714506086,
+                "contribution": -0.05925306846538621
+              }
+            ]
+          },
+          "sparse": {
+            "tag": "typical_alert",
+            "test_row": 8276,
+            "true_label": 0,
+            "probability": 0.8465555990404185,
+            "logit": 1.707837587822148,
+            "bias": 1.8361385866769286,
+            "material_rules_tau_0.01": 5,
+            "top8_absolute_contribution_mass": 0.9999999999999998,
+            "residual": -6.618676398328915e-05,
+            "absolute_residual": 6.618676398328915e-05,
+            "top_positive": [
+              {
+                "rule_index": 605,
+                "atypical_antecedent": "x20 is high AND x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is low AND UVU(x16) is low AND UVU(x17) is mid AND x18 is low AND UVU(x20) is high AND deg_UVU is low AND USU(x20) is high AND USU(x17) is mid",
+                "consequent": 1.0,
+                "coverage": 2.8283881050151824e-07,
+                "firing": 0.16270052336416033,
+                "head_weight": 0.35909301685589046,
+                "contribution": 0.058424621778868625
+              },
+              {
+                "rule_index": 708,
+                "atypical_antecedent": "x20 is mid AND x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is low AND UVU(x20) is mid AND deg_UVU is low AND USU(x20) is high AND USU(x17) is low AND USU(x16) is low",
+                "consequent": 1.0,
+                "coverage": 1.0765955789205313e-07,
+                "firing": 0.018552006959809037,
+                "head_weight": 0.8035408564226252,
+                "contribution": 0.014907295560843456
+              }
+            ],
+            "top_negative": [
+              {
+                "rule_index": 640,
+                "atypical_antecedent": "x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is low AND UVU(x20) is mid AND deg_UVU is low AND USU(x20) is high AND USU(x17) is low AND USU(x16) is low",
+                "consequent": 0.0,
+                "coverage": 2.1607077860706273e-07,
+                "firing": 0.022724480998299067,
+                "head_weight": -4.326311025600538,
+                "contribution": -0.09831317269399117
+              },
+              {
+                "rule_index": 746,
+                "atypical_antecedent": "x16 is low AND x19 is low AND x17 is low AND x13 is high AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is low AND UVU(x20) is mid AND deg_UVU is low AND USU(x20) is mid AND USU(x17) is low AND USU(x16) is low",
+                "consequent": 0.0,
+                "coverage": 6.131874839511001e-08,
+                "firing": 0.024745215095183046,
+                "head_weight": -2.779715929790831,
+                "contribution": -0.06878466858618085
+              },
+              {
+                "rule_index": 678,
+                "atypical_antecedent": "x16 is low AND x19 is low AND x17 is low AND x13 is high AND x8 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is low AND UVU(x20) is mid AND deg_UVU is low AND USU(x17) is mid AND USU(x16) is low",
+                "consequent": 0.0,
+                "coverage": 1.719260131728521e-07,
+                "firing": 0.009054340547017618,
+                "head_weight": -3.806891067477149,
+                "contribution": -0.03446888815033753
+              }
+            ]
+          }
+        },
+        {
+          "tag": "borderline_alert",
+          "dense": {
+            "tag": "borderline_alert",
+            "test_row": 10401,
+            "true_label": 0,
+            "probability": 0.51726896661614,
+            "logit": 0.06910335228881492,
+            "bias": 1.4814897499661397,
+            "material_rules_tau_0.01": 107,
+            "top8_absolute_contribution_mass": 0.16889837776233108,
+            "residual": -1.7198231175232297,
+            "absolute_residual": 1.7198231175232297,
+            "top_positive": [
+              {
+                "rule_index": 700,
+                "atypical_antecedent": "x20 is mid AND x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is mid AND UVU(x20) is high AND deg_UVU is low AND USU(x20) is high",
+                "consequent": 1.0,
+                "coverage": 1.324867020543109e-07,
+                "firing": 0.3825155192317842,
+                "head_weight": 0.3678473263803744,
+                "contribution": 0.14070731104841247
+              },
+              {
+                "rule_index": 930,
+                "atypical_antecedent": "x20 is mid AND x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is mid AND UVU(x20) is mid AND deg_UVU is low AND USU(x20) is high AND USU(x16) is low",
+                "consequent": 1.0,
+                "coverage": 1.3516402917468064e-10,
+                "firing": 0.37150526361895553,
+                "head_weight": 0.3187075196638272,
+                "contribution": 0.11840152111005359
+              },
+              {
+                "rule_index": 752,
+                "atypical_antecedent": "x20 is mid AND x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND x18 is mid AND deg_UVU is low AND USU(x20) is high",
+                "consequent": 1.0,
+                "coverage": 5.6280510562188845e-08,
+                "firing": 0.4535650094322758,
+                "head_weight": 0.2524301227098608,
+                "contribution": 0.11449347098788856
+              },
+              {
+                "rule_index": 816,
+                "atypical_antecedent": "x20 is mid AND x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is mid AND UVU(x20) is mid AND deg_UVU is low AND USU(x20) is high AND USU(x17) is low AND USU(x16) is low",
+                "consequent": 1.0,
+                "coverage": 1.6614502161415032e-08,
+                "firing": 0.3105369715575629,
+                "head_weight": 0.28715037627357,
+                "contribution": 0.08917080822960909
+              },
+              {
+                "rule_index": 649,
+                "atypical_antecedent": "x20 is mid AND x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND x18 is mid AND deg_UVU is low AND USU(x20) is high AND USU(x17) is mid",
+                "consequent": 1.0,
+                "coverage": 2.0441258694329154e-07,
+                "firing": 0.3808120085550287,
+                "head_weight": 0.23378706486554302,
+                "contribution": 0.08902892174563222
+              }
+            ],
+            "top_negative": [
+              {
+                "rule_index": 489,
+                "atypical_antecedent": "x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is mid AND deg_UVU is low AND USU(x20) is mid AND USU(x17) is mid AND USU(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 7.275497270788858e-07,
+                "firing": 0.19866206312014523,
+                "head_weight": -0.4166082578794907,
+                "contribution": -0.08276425602322912
+              },
+              {
+                "rule_index": 614,
+                "atypical_antecedent": "x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is mid AND UVU(x20) is mid AND deg_UVU is low AND USU(x20) is mid AND USU(x17) is mid AND USU(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 2.5721967805481046e-07,
+                "firing": 0.17189142556798329,
+                "head_weight": -0.4736675695496727,
+                "contribution": -0.08141939377521511
+              },
+              {
+                "rule_index": 858,
+                "atypical_antecedent": "x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is mid AND deg_UVU is low AND USU(x20) is mid AND USU(x17) is low AND USU(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 6.14358063020384e-09,
+                "firing": 0.19778447166449029,
+                "head_weight": -0.4053991842861254,
+                "contribution": -0.08018166347724665
+              }
+            ]
+          },
+          "sparse": {
+            "tag": "borderline_alert",
+            "test_row": 10401,
+            "true_label": 0,
+            "probability": 0.5004344115563564,
+            "logit": 0.0017376466626488618,
+            "bias": 1.8361385866769286,
+            "material_rules_tau_0.01": 11,
+            "top8_absolute_contribution_mass": 0.9624771333837826,
+            "residual": -0.2761794339764241,
+            "absolute_residual": 0.2761794339764241,
+            "top_positive": [
+              {
+                "rule_index": 816,
+                "atypical_antecedent": "x20 is mid AND x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is mid AND UVU(x20) is mid AND deg_UVU is low AND USU(x20) is high AND USU(x17) is low AND USU(x16) is low",
+                "consequent": 1.0,
+                "coverage": 1.6614502161415032e-08,
+                "firing": 0.3105369715575629,
+                "head_weight": 1.9112533165679146,
+                "contribution": 0.5935148168063482
+              },
+              {
+                "rule_index": 700,
+                "atypical_antecedent": "x20 is mid AND x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is mid AND UVU(x20) is high AND deg_UVU is low AND USU(x20) is high",
+                "consequent": 1.0,
+                "coverage": 1.324867020543109e-07,
+                "firing": 0.3825155192317842,
+                "head_weight": 0.5159305292628713,
+                "contribution": 0.19735143428851643
+              },
+              {
+                "rule_index": 942,
+                "atypical_antecedent": "x20 is mid AND x16 is low AND x19 is low AND x17 is mid AND x13 is mid AND x8 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is low AND deg_UVU is low AND USU(x20) is high AND USU(x17) is low AND USU(x16) is low",
+                "consequent": 8.047501034358142e-19,
+                "coverage": 1.6846349245045303e-34,
+                "firing": 0.08522328856081816,
+                "head_weight": 0.9273290359532413,
+                "contribution": 0.07903003002186841
+              }
+            ],
+            "top_negative": [
+              {
+                "rule_index": 614,
+                "atypical_antecedent": "x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is mid AND UVU(x20) is mid AND deg_UVU is low AND USU(x20) is mid AND USU(x17) is mid AND USU(x16) is mid",
+                "consequent": 0.0,
+                "coverage": 2.5721967805481046e-07,
+                "firing": 0.17189142556798329,
+                "head_weight": -5.758670269678829,
+                "contribution": -0.9898660420310567
+              },
+              {
+                "rule_index": 734,
+                "atypical_antecedent": "x16 is mid AND x19 is mid AND x17 is mid AND x14 is low AND UVU(x19) is mid AND UVU(x16) is mid AND x18 is mid AND deg_UVU is low AND USU(x20) is mid AND USU(x17) is low AND USU(x16) is low",
+                "consequent": 0.0,
+                "coverage": 7.895771333250641e-08,
+                "firing": 0.18048156856270725,
+                "head_weight": -4.372276647831001,
+                "contribution": -0.7891153475906346
+              },
+              {
+                "rule_index": 292,
+                "atypical_antecedent": "x16 is mid AND x19 is mid AND x17 is mid AND x14 is mid AND UVU(x19) is mid AND UVU(x16) is mid AND UVU(x17) is mid AND x18 is mid AND UVU(x20) is mid AND deg_UVU is low",
+                "consequent": 0.0,
+                "coverage": 3.4930029982415436e-06,
+                "firing": 0.11309633642219061,
+                "head_weight": -5.739676616134228,
+                "contribution": -0.6491363975328973
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

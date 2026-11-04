@@ -152,6 +152,42 @@ are never used. The probe and its checkpoint are retained for transparency;
 the 17 remaining candidates use liblinear. Per-candidate caches are stored
 in `results/audit_sparse_candidates/` so interrupted runs can resume.
 
+### Audit cases and threshold sensitivity
+
+```bash
+python code/audit_sensitivity.py
+python code/plot_case_study.py
+python code/make_asoc_figures.py
+```
+
+The sensitivity protocol is frozen in `code/audit_sensitivity.py`. For each
+released selected head, materiality varies over
+`tau={0.001,0.005,0.01,0.02,0.05}` and display size over `k={4,8,16}`.
+The aggregate endpoints are means over the five per-seed alert medians.
+For YelpChi, material counts fall from 10.6 to 6.4 over this tau range and
+Top-4/Top-8/Top-16 mass is 0.722/0.924/0.999. For FraudAmazon, the counts
+fall from 6.4 to 3.6 and the corresponding mass is 0.964/0.999/1.000.
+
+A separate validation-only analysis repeats selection over nine pairs of AUC
+tolerance `{0,0.005,0.01}` and G-mean tolerance `{0.01,0.02,0.05}`. It uses
+no test metric. The baseline configuration is recovered in 41/45 YelpChi and
+29/45 FraudAmazon seed-tolerance combinations; fallbacks occur in 3 and 12
+combinations. Thus low material-count burden persists across audit thresholds,
+but exact configuration selection is not uniformly stable, especially on
+FraudAmazon seed 555.
+
+`results/audit_cases.json` contains paired dense/sparse decompositions on the
+same test rows. Typical and borderline cases use the deterministic selection
+rules stored in the artifact; all four cases are proxy-label negative. The
+YelpChi borderline case remains a counterexample to uniformly easy auditing,
+with 41 material sparse rules and absolute residual 1.384. Full per-seed
+outputs are `results/audit_sensitivity_<dataset>_seed<seed>.json`, and the
+aggregate is `results/audit_sensitivity.json`. Release-comparison deltas are
+retained for every reconstruction. YelpChi sparse heads use the released
+candidate caches; Amazon sparse heads are deterministically refit. Dense
+LBFGS refits are used only for illustrative paired cases, not to replace any
+released aggregate result.
+
 ### Same-input L1-LR control and paired intervals
 
 ```bash

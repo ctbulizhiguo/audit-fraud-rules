@@ -21,7 +21,7 @@ def main():
         "experiment_formal2.py", "experiment_amazon.py", "ablation.py",
         "ablation_amazon.py", "it2_formal.py", "it2_amazon.py",
         "gnn_baselines.py", "gnn_amazon.py", "interpretability.py",
-        "audit_controls.py", "audit_sensitivity.py",
+        "audit_controls.py", "audit_sensitivity.py", "audit_cost.py",
     ]
     missing = [s for s in required_scripts if not (ROOT / "code" / s).is_file()]
     assert not missing, f"Missing scripts: {missing}"
@@ -249,6 +249,13 @@ def main():
         assert abs(block["mean_delta"] - mean) < 5e-4, (name, block["mean_delta"])
         assert len(block["deltas"]) == 5
         assert len(block["p_values"]) == 5
+
+    cost = load("results/audit_cost.json")["rows"]
+    assert cost["DT"]["depth_range"] == [5, 6]
+    assert cost["L1LR"]["terms_per_alert"] == 12.0
+    assert cost["FIS_dense"]["terms_per_unit"] == 6.7288
+    assert cost["FIS_sparse"]["terms_per_unit"] == 6.9173
+    assert cost["FIS_sparse"]["terms_per_alert"] == 60.9
 
     print(json.dumps({
         "status": "ok",

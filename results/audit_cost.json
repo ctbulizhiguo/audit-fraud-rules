@@ -1,0 +1,58 @@
+{
+ "dataset": "YelpChi",
+ "protocol": "five-seed medians for units per alert; rule-length statistics from the seed-42 configuration; terms per alert = material units x mean atypical terms per effective rule; DT depth from the validation-selected tree",
+ "effective_rules": {
+  "dense_signatures": {
+   "n_rules": 1980,
+   "atypical_mean": 6.7288,
+   "atypical_median": 7.0
+  },
+  "sparse_signatures": {
+   "n_rules": 423,
+   "atypical_mean": 6.9173,
+   "atypical_median": 7
+  }
+ },
+ "rows": {
+  "DT": {
+   "unit": "root-to-leaf path",
+   "units_per_alert": 1,
+   "terms_per_unit": "<= depth",
+   "depth_range": [
+    5,
+    6
+   ],
+   "terms_per_alert": "<= depth",
+   "top8_mass": null,
+   "residual": null,
+   "global_base": "1 tree"
+  },
+  "L1LR": {
+   "unit": "feature term",
+   "units_per_alert": 12.0,
+   "terms_per_unit": 1.0,
+   "terms_per_alert": 12.0,
+   "top8_mass": 0.958554,
+   "residual": 0.170113,
+   "global_base": 12.6
+  },
+  "FIS_dense": {
+   "unit": "rule",
+   "units_per_alert": 37.6,
+   "terms_per_unit": 6.7288,
+   "terms_per_alert": 253.0,
+   "top8_mass": 0.48736,
+   "residual": 0.199393,
+   "global_base": 1970.6
+  },
+  "FIS_sparse": {
+   "unit": "rule",
+   "units_per_alert": 8.8,
+   "terms_per_unit": 6.9173,
+   "terms_per_alert": 60.9,
+   "top8_mass": 0.92397,
+   "residual": 0.047365,
+   "global_base": 424.2
+  }
+ }
+}

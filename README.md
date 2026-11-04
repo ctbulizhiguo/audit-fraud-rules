@@ -188,6 +188,20 @@ candidate caches; Amazon sparse heads are deterministically refit. Dense
 LBFGS refits are used only for illustrative paired cases, not to replace any
 released aggregate result.
 
+### Cross-representation audit cost
+
+```bash
+python code/audit_cost.py
+```
+
+`results/audit_cost.json` places the decision tree, the sparse L1 logistic
+model, and the dense and sparse FIS on a common reading-cost scale. Units per
+alert are five-seed medians; rule-length statistics match the seed-42
+effective-rule signatures to `rules/fis_rules.csv`. Terms per alert multiply
+material units by the mean number of atypical terms per effective rule. The
+script refits nothing and touches no test set. The table is discussed in
+Section 5.10 of the manuscript.
+
 ### Same-input L1-LR control and paired intervals
 
 ```bash

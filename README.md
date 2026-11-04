@@ -18,6 +18,16 @@ construct the processed inputs from them. Saved result files are included
 so that the released tables and rule base can be audited without rerunning
 the full experiments.
 
+## License
+
+Code is released under MIT; results/rule base under CC BY 4.0.
+
+See `LICENSE` and `LICENSE-CC-BY-4.0` for the full license texts. These
+licenses apply only to the authors' original materials in `code/`, `results/`,
+and `rules/`. The original benchmark datasets and processed model inputs are
+not redistributed and remain under their respective terms; third-party
+dependencies also retain their own licenses.
+
 ## Environment
 
 The core numerical results were regenerated with Python 3.12 and the

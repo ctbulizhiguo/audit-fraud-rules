@@ -1,0 +1,42 @@
+{
+  "scope": "Six graph types nested in two datasets; exploratory descriptive evidence, not independent confirmatory samples or a test of equilibrium regimes",
+  "spearman_excess_homophily_vs_delta_auc": 0.5218,
+  "rows": [
+    {
+      "dataset": "YelpChi",
+      "graph": "RUR",
+      "excess_homophily": 0.2443,
+      "delta_auc": 0.0675
+    },
+    {
+      "dataset": "YelpChi",
+      "graph": "RTR",
+      "excess_homophily": 0.0079,
+      "delta_auc": 0.0
+    },
+    {
+      "dataset": "YelpChi",
+      "graph": "RSR",
+      "excess_homophily": 0.0207,
+      "delta_auc": 0.0018
+    },
+    {
+      "dataset": "FraudAmazon",
+      "graph": "UPU",
+      "excess_homophily": -0.061,
+      "delta_auc": 0.0
+    },
+    {
+      "dataset": "FraudAmazon",
+      "graph": "USU",
+      "excess_homophily": 0.0852,
+      "delta_auc": -0.0013
+    },
+    {
+      "dataset": "FraudAmazon",
+      "graph": "UVU",
+      "excess_homophily": 0.0976,
+      "delta_auc": 0.0017
+    }
+  ]
+}

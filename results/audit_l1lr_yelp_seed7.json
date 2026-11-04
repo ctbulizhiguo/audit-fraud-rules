@@ -1,0 +1,200 @@
+{
+  "dataset": "YelpChi",
+  "seed": 7,
+  "protocol": {
+    "status": "validation_only_selection",
+    "input": "the same train-only k16 columns as the FIS; k16 standardized by training mean/std",
+    "dense_reference": "class-balanced L2 logistic regression, C=1",
+    "objective": "balanced log-loss + (1/C) sum_f |w_f|",
+    "C_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "constraints": {
+      "AUC_drop_max": 0.005,
+      "G_mean_drop_max": 0.02
+    },
+    "selection": "same feasibility and ordered audit-burden criteria as the sparse FIS, with feature terms replacing rule terms",
+    "solver": "liblinear L1, balanced classes, intercept_scaling=100, max_iter=3000",
+    "interpretation_boundary": "material feature terms and material fuzzy-rule terms are not identical audit units"
+  },
+  "dense": {
+    "val": {
+      "AUC": 0.8497795525450621,
+      "F1_macro": 0.6461933200312747,
+      "G_mean": 0.7647764047527705
+    },
+    "test": {
+      "AUC": 0.842916648168704,
+      "F1_macro": 0.6430772324356655,
+      "G_mean": 0.758577604227625
+    },
+    "val_alert": {
+      "n_alerts": 3275,
+      "material_median": 15.0,
+      "material_q25": 15.0,
+      "material_q75": 16.0,
+      "top8_mass_median": 0.9323861195001322,
+      "residual_median": 0.23430915360949012
+    },
+    "test_alert": {
+      "n_alerts": 6504,
+      "material_median": 15.0,
+      "material_q25": 15.0,
+      "material_q75": 16.0,
+      "top8_mass_median": 0.9325982918132747,
+      "residual_median": 0.23534062449232473
+    },
+    "n_nonzero": 16,
+    "n_effective": 16
+  },
+  "sparse": {
+    "val": {
+      "AUC": 0.845313012502193,
+      "F1_macro": 0.6529930258636716,
+      "G_mean": 0.7674615129427481
+    },
+    "test": {
+      "AUC": 0.8417439786182855,
+      "F1_macro": 0.6468259545339128,
+      "G_mean": 0.758523256182479
+    },
+    "val_alert": {
+      "n_alerts": 3172,
+      "material_median": 12.0,
+      "material_q25": 12.0,
+      "material_q75": 12.0,
+      "top8_mass_median": 0.955607329264584,
+      "residual_median": 0.21902603583709268
+    },
+    "test_alert": {
+      "n_alerts": 6346,
+      "material_median": 12.0,
+      "material_q25": 12.0,
+      "material_q75": 12.0,
+      "top8_mass_median": 0.955781112212243,
+      "residual_median": 0.21995865491788869
+    },
+    "n_nonzero": 14,
+    "n_effective": 12
+  },
+  "selected": {
+    "C": 0.01
+  },
+  "fallback": false,
+  "n_feasible": 5,
+  "candidates": [
+    {
+      "C": 0.003,
+      "val": {
+        "AUC": 0.8397725539104632,
+        "F1_macro": 0.6518633294257127,
+        "G_mean": 0.762713539121957
+      },
+      "val_alert": {
+        "n_alerts": 3128,
+        "material_median": 9.0,
+        "material_q25": 9.0,
+        "material_q75": 9.0,
+        "top8_mass_median": 0.9887341324184811,
+        "residual_median": 0.04504924515679476
+      },
+      "n_nonzero": 10,
+      "n_effective": 10
+    },
+    {
+      "C": 0.01,
+      "val": {
+        "AUC": 0.845313012502193,
+        "F1_macro": 0.6529930258636716,
+        "G_mean": 0.7674615129427481
+      },
+      "val_alert": {
+        "n_alerts": 3172,
+        "material_median": 12.0,
+        "material_q25": 12.0,
+        "material_q75": 12.0,
+        "top8_mass_median": 0.955607329264584,
+        "residual_median": 0.21902603583709268
+      },
+      "n_nonzero": 14,
+      "n_effective": 12
+    },
+    {
+      "C": 0.03,
+      "val": {
+        "AUC": 0.8487215573201523,
+        "F1_macro": 0.6478572849556956,
+        "G_mean": 0.7653327559485851
+      },
+      "val_alert": {
+        "n_alerts": 3248,
+        "material_median": 14.0,
+        "material_q25": 13.0,
+        "material_q75": 14.0,
+        "top8_mass_median": 0.9520847948323938,
+        "residual_median": 0.26004021110015085
+      },
+      "n_nonzero": 15,
+      "n_effective": 15
+    },
+    {
+      "C": 0.1,
+      "val": {
+        "AUC": 0.8495478538791887,
+        "F1_macro": 0.6472415394049643,
+        "G_mean": 0.7659551181588802
+      },
+      "val_alert": {
+        "n_alerts": 3270,
+        "material_median": 15.0,
+        "material_q25": 15.0,
+        "material_q75": 16.0,
+        "top8_mass_median": 0.935143201790554,
+        "residual_median": 0.23109062824037463
+      },
+      "n_nonzero": 16,
+      "n_effective": 16
+    },
+    {
+      "C": 0.3,
+      "val": {
+        "AUC": 0.8497306383822667,
+        "F1_macro": 0.6462016729317943,
+        "G_mean": 0.764994307317281
+      },
+      "val_alert": {
+        "n_alerts": 3278,
+        "material_median": 15.0,
+        "material_q25": 15.0,
+        "material_q75": 16.0,
+        "top8_mass_median": 0.9331707661849059,
+        "residual_median": 0.22564370310078374
+      },
+      "n_nonzero": 16,
+      "n_effective": 16
+    },
+    {
+      "C": 1.0,
+      "val": {
+        "AUC": 0.8497869897861888,
+        "F1_macro": 0.646099619923947,
+        "G_mean": 0.7647088897312527
+      },
+      "val_alert": {
+        "n_alerts": 3276,
+        "material_median": 15.0,
+        "material_q25": 15.0,
+        "material_q75": 16.0,
+        "top8_mass_median": 0.9347776921497826,
+        "residual_median": 0.2221823563887878
+      },
+      "n_nonzero": 16,
+      "n_effective": 16
+    }
+  ]
+}

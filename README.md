@@ -1,8 +1,8 @@
 # Replication package — From alerts to audits
 
 Code, trained rule base, and result files for the manuscript
-**“From alerts to audits: rule-level interpretability and selective
-prediction for review-fraud detection.”**
+**“From alerts to audits: sparse fuzzy-rule explanations for
+review-fraud detection.”**
 
 ## What is included
 
@@ -96,25 +96,110 @@ python code/ablation.py 42          # YelpChi; repeat for the other seeds
 python code/ablation.py merge
 python code/ablation_amazon.py 42   # FraudAmazon; repeat for the other seeds
 python code/ablation_amazon.py merge
+python code/ablation.py mechanism   # six-relation descriptive diagnostic
 ```
 
 The ablations cover graph aggregates, rule capacity, product versus
 geometric-mean activation, and removal of the multivariate logistic head.
+The relation diagnostic uses training nodes and training labels only. It
+excludes self-loops and computes the weighted fraction of edges joining
+nodes with the same proxy label. Its null is the exact expected agreement
+under random label permutations on the fixed graph with class counts held
+fixed. Each per-graph ablation removes that graph's degree and four
+neighbor-mean candidates, then reselects k16 using training data only.
+
+`results/relation_mechanism.json` reports excess training-label homophily,
+per-graph AUC losses, and their Spearman correlation across six graph
+types. These graphs are nested within two datasets, so the correlation is
+exploratory and descriptive rather than six independent confirmatory
+samples. It does not identify causal coordination or test equilibrium
+regimes. RTR and UPU contribute no columns to the full k16 in any seed;
+their zero rounded losses therefore do not establish that those graphs
+lack information outside the selected representation.
+
+## Sparse heads and accuracy--audit-burden trade-off
+
+```bash
+python code/ablation.py sparse 42          # YelpChi; repeat for all five seeds
+python code/ablation.py sparse_merge
+python code/ablation_amazon.py sparse 42   # FraudAmazon; repeat for all five seeds
+python code/ablation_amazon.py sparse_merge
+```
+
+The frozen candidate objective is balanced log-loss plus
+`(1/C) sum_r rho_r |w_r|`, where low-coverage rules receive larger penalties
+for positive `gamma`. The grid is `C={0.003,0.01,0.03,0.1,0.3,1.0}` and
+`gamma={0,0.5,1}`; `gamma=0` is the uniform-L1 control. Candidates must stay
+within 0.005 validation AUC and 0.02 validation G-mean of the dense head.
+Selection then minimizes per-alert material rules and global effective rules,
+with validation performance as tie-breakers. A fixed performance-first
+fallback applies when no candidate is feasible. Test data are not used for
+selection.
+
+YelpChi selects uniform L1 in all five seeds. FraudAmazon selects uniform L1
+in four seeds and `gamma=0.5` in one; one Amazon seed uses the fallback.
+The aggregate files are `results/audit_sparse_yelp.json` and
+`results/audit_sparse_amazon.json`. They include performance, per-alert
+material rules, global effective rules, Top-8 contribution mass, displayed-
+rule residuals, and exact full-antecedent signature overlap. The measured
+full-signature cross-seed Jaccard is zero for both dense and sparse heads;
+this is distinct from the released top-20 atypical-term semantic overlap.
+
+For YelpChi only, `gamma=1,C=1` was excluded before complete test evaluation
+because liblinear exceeded 300 seconds on seed 42 and an objective-matched
+SAGA probe did not converge within 3000 total epochs. Nonconverged weights
+are never used. The probe and its checkpoint are retained for transparency;
+the 17 remaining candidates use liblinear. Per-candidate caches are stored
+in `results/audit_sparse_candidates/` so interrupted runs can resume.
+
+### Same-input L1-LR control and paired intervals
+
+```bash
+python code/audit_controls.py yelp 42     # repeat for 7, 123, 2024, 555
+python code/audit_controls.py amazon 42   # repeat for 7, 123, 2024, 555
+python code/audit_controls.py merge
+```
+
+The control reconstructs the same train-only k16 columns, standardizes them
+with training statistics, and applies the same C grid, class weights,
+validation constraints, and ordered selection rule. L1-LR selects `C=0.01`
+on every YelpChi seed and `C=0.1` once plus `C=0.03` four times on Amazon;
+no seed uses the fallback. Its sparse test AUC is `0.839374` on YelpChi and
+`0.968587` on FraudAmazon. Feature terms and fuzzy-rule terms are different
+explanation units, so their burden counts are not treated as interchangeable.
+
+`results/audit_controls.json` also reports 95% paired t intervals over the
+five seed-level sparse-minus-dense differences. For FIS material-rule
+medians, the mean changes are `-28.8` on YelpChi and `-36.8` on Amazon;
+the corresponding AUC changes are `+0.001368` and `-0.003918`. These
+intervals describe split variability, not independent cross-domain
+confirmation. Per-seed control outputs are saved as
+`results/audit_l1lr_<dataset>_seed<seed>.json`.
 
 ## Ensemble envelope and selective prediction
 
 ```bash
-python code/it2_formal.py 42        # YelpChi; repeat for the other seeds
-python code/it2_formal.py merge
+python code/it2_formal.py           # YelpChi; aggregate released five-seed scores
 python code/it2_amazon.py 42        # FraudAmazon; repeat for the other seeds
 python code/it2_amazon.py merge
 ```
 
+`it2_formal.py` reads the same `results/scores_5seed/fis_seed*.npz` files
+used for the manuscript tables. It does not retrain a second envelope.
+Retained sets contain exact sample counts after stable sorting by envelope
+width, so tied uncertainty values cannot change the requested coverage.
+In `it2_formal.json`, `spearman_U_err` is the mean and population standard
+deviation across seeds, whereas `spearman_U_err_pooled` pools all five test
+sets and corresponds to the pooled value reported in the manuscript.
+
 `it2_amazon.py` reads the validation-selected `(C,R_cap)` for each seed
 from `results/amazon_seed<seed>.json`; it does not use a separate fixed
-configuration. Retained sets contain exact sample counts after sorting by
-the envelope width, so tied uncertainty values cannot change the requested
-coverage.
+configuration. It uses the same exact-count retained-set convention. The
+`risk_coverage_margin` block is an equal-coverage control that stably sorts
+`-abs(centroid-0.5)` and therefore retains the largest-margin cases. The
+script also saves `results/scores_5seed/amazon_fis_seed<seed>.npz` with
+`yte`, `cent`, and `U` for independent verification. At 50% coverage,
+mean retained AUC is 0.9878 for the envelope and 0.9840 for the margin.
 
 ## Interpretable and GNN baselines
 
@@ -173,6 +258,13 @@ these fields:
 - `consequent`, `confidence`, `strength`, `coverage`
 - `mean_firing`, `head_weight`, `effective_importance`
 
+`results/interpretability.json` also contains `rule_audit_baselines` with
+unrounded coverage, full-base atypical-term counts, Top-100 antecedent
+overlap, and a fixed-seed random-pair reference. `alert_audit` includes
+the expected mass from drawing eight material rules uniformly without
+replacement. These distributional audits describe seed 42; the separate
+`stability` command provides the cross-seed checks.
+
 The rule consequent is a class-1 propensity estimated from training rule
 activations. Its sign need not determine the final contribution of the
 multivariate logistic head; final alert contributions are
@@ -200,7 +292,11 @@ python code/validate_package.py
 
 It verifies the rule schema and row count, reconstructs the Top-10 rule
 ranking, checks Amazon configuration consistency across main and envelope
-results, and checks the stability and capacity artifacts.
+results, and checks the stability and capacity artifacts. It also verifies
+all FIS and L1-LR sparse selections, headline audit metrics, paired
+intervals, and the disclosed YelpChi runtime exclusion. It also independently
+reconstructs every Amazon envelope and margin retained set from the released
+per-seed scores.
 
 ## Notes
 

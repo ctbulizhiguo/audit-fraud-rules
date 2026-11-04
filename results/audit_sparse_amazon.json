@@ -1,0 +1,248 @@
+{
+  "dataset": "FraudAmazon",
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    555
+  ],
+  "protocol": {
+    "status": "frozen_before_test_evaluation",
+    "objective": "balanced log-loss + (1/C) sum_r rho_r |w_r|",
+    "penalty": "rho=(max(coverage,0.1*median_coverage)/median_coverage)^(-gamma)",
+    "C_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "gamma_grid": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "constraints": {
+      "AUC_drop_max": 0.005,
+      "G_mean_drop_max": 0.02
+    },
+    "selection": "min validation material rules per alert, min global effective rules, max validation AUC, max validation G-mean, min gamma, min C",
+    "solver": "liblinear L1, balanced classes, intercept_scaling=100, max_iter=3000",
+    "uniform_L1_control": "gamma=0"
+  },
+  "selected": [
+    {
+      "C": 0.3,
+      "gamma": 0.0
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.0
+    },
+    {
+      "C": 0.1,
+      "gamma": 0.0
+    },
+    {
+      "C": 0.3,
+      "gamma": 0.0
+    },
+    {
+      "C": 0.3,
+      "gamma": 0.5
+    }
+  ],
+  "fallback": [
+    false,
+    false,
+    false,
+    true,
+    false
+  ],
+  "table": {
+    "dense": {
+      "val": {
+        "AUC": [
+          0.974445,
+          0.00743
+        ],
+        "F1_macro": [
+          0.792314,
+          0.013223
+        ],
+        "G_mean": [
+          0.917907,
+          0.007269
+        ]
+      },
+      "test": {
+        "AUC": [
+          0.968892,
+          0.005076
+        ],
+        "F1_macro": [
+          0.788609,
+          0.009304
+        ],
+        "G_mean": [
+          0.916184,
+          0.002207
+        ]
+      },
+      "val_alert": {
+        "material_median": [
+          42.0,
+          6.78233
+        ],
+        "material_q25": [
+          22.35,
+          4.763402
+        ],
+        "material_q75": [
+          59.05,
+          7.050532
+        ],
+        "top8_mass_median": [
+          0.447486,
+          0.014225
+        ],
+        "residual_median": [
+          0.723708,
+          0.15209
+        ]
+      },
+      "test_alert": {
+        "material_median": [
+          41.8,
+          6.4
+        ],
+        "material_q25": [
+          22.4,
+          5.003998
+        ],
+        "material_q75": [
+          59.15,
+          7.841556
+        ],
+        "top8_mass_median": [
+          0.441317,
+          0.009997
+        ],
+        "residual_median": [
+          0.707421,
+          0.145471
+        ]
+      },
+      "n_nonzero": [
+        944.8,
+        16.96349
+      ],
+      "n_effective": [
+        916.6,
+        9.645724
+      ],
+      "coverage_effective_median": [
+        1e-06,
+        0.0
+      ]
+    },
+    "sparse": {
+      "val": {
+        "AUC": [
+          0.971753,
+          0.009328
+        ],
+        "F1_macro": [
+          0.780795,
+          0.018096
+        ],
+        "G_mean": [
+          0.915355,
+          0.009427
+        ]
+      },
+      "test": {
+        "AUC": [
+          0.964974,
+          0.003721
+        ],
+        "F1_macro": [
+          0.773974,
+          0.021837
+        ],
+        "G_mean": [
+          0.912736,
+          0.00681
+        ]
+      },
+      "val_alert": {
+        "material_median": [
+          4.8,
+          1.32665
+        ],
+        "material_q25": [
+          2.8,
+          1.32665
+        ],
+        "material_q75": [
+          7.8,
+          2.56125
+        ],
+        "top8_mass_median": [
+          0.999246,
+          0.001339
+        ],
+        "residual_median": [
+          0.015301,
+          0.016771
+        ]
+      },
+      "test_alert": {
+        "material_median": [
+          5.0,
+          1.414214
+        ],
+        "material_q25": [
+          2.8,
+          1.32665
+        ],
+        "material_q75": [
+          7.6,
+          2.059126
+        ],
+        "top8_mass_median": [
+          0.999297,
+          0.001216
+        ],
+        "residual_median": [
+          0.012707,
+          0.013547
+        ]
+      },
+      "n_nonzero": [
+        58.0,
+        17.355115
+      ],
+      "n_effective": [
+        57.8,
+        17.022338
+      ],
+      "coverage_effective_median": [
+        1.1e-05,
+        1.7e-05
+      ]
+    }
+  },
+  "effective_signature_stability": {
+    "dense": [
+      0.0,
+      0.0
+    ],
+    "sparse": [
+      0.0,
+      0.0
+    ]
+  }
+}

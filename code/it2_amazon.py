@@ -121,15 +121,25 @@ def run_seed(seed):
     U = hi - lo
 
     out = {'seed': seed, 'tuned': tuned, 'centroid': metrics(yte, cent)}
-    cov = {}
+    np.savez(f'results/scores_5seed/amazon_fis_seed{seed}.npz',
+             yte=yte, cent=cent, U=U)
+    cov, cov_margin = {}, {}
     order = np.argsort(U, kind='mergesort')
+    # Ascending negative margin retains high-confidence (large |cent-0.5|) cases.
+    margin_uncertainty = -np.abs(cent - 0.5)
+    order_margin = np.argsort(margin_uncertainty, kind='mergesort')
     for u in ABST:
         n_keep = int(round((1 - u / 100) * len(U)))
         kept = np.zeros(len(U), dtype=bool)
         kept[order[:n_keep]] = True
         cov[str(u)] = [round(float(kept.mean()), 4),
                        round(roc_auc_score(yte[kept], cent[kept]), 4)]
+        kept_margin = np.zeros(len(U), dtype=bool)
+        kept_margin[order_margin[:n_keep]] = True
+        cov_margin[str(u)] = [round(float(kept_margin.mean()), 4),
+                              round(roc_auc_score(yte[kept_margin], cent[kept_margin]), 4)]
     out['risk_coverage'] = cov
+    out['risk_coverage_margin'] = cov_margin
     err = ((cent > 0.5).astype(int) != yte).astype(float)
     out['spearman_U_err'] = round(float(spearmanr(U, err)[0]), 4)
     out['mean_U'] = round(float(U.mean()), 4)
@@ -142,22 +152,28 @@ def merge():
     cent = np.array([r['centroid'] for r in runs])
     print(f"IT2 centroid  AUC {cent[:,0].mean():.4f}±{cent[:,0].std():.4f}  "
           f"F1 {cent[:,1].mean():.4f}±{cent[:,1].std():.4f}  G {cent[:,2].mean():.4f}±{cent[:,2].std():.4f}")
-    rc = {}
+    rc, rc_margin = {}, {}
     for u in ABST:
         arr = np.array([r['risk_coverage'][str(u)] for r in runs])  # (5,2): coverage, AUC
         rc[str(u)] = {'coverage': [round(arr[:, 0].mean(), 4), round(arr[:, 0].std(), 4)],
                       'retained_AUC': [round(arr[:, 1].mean(), 4), round(arr[:, 1].std(), 4)]}
-        print(f"abstain {u:2d}%: coverage {arr[:,0].mean():.3f}  retained AUC {arr[:,1].mean():.4f}±{arr[:,1].std():.4f}")
+        arr_margin = np.array([r['risk_coverage_margin'][str(u)] for r in runs])
+        rc_margin[str(u)] = {'coverage': [round(arr_margin[:, 0].mean(), 4), round(arr_margin[:, 0].std(), 4)],
+                             'retained_AUC': [round(arr_margin[:, 1].mean(), 4), round(arr_margin[:, 1].std(), 4)]}
+        print(f"abstain {u:2d}%: envelope AUC {arr[:,1].mean():.4f}±{arr[:,1].std():.4f}  "
+              f"margin AUC {arr_margin[:,1].mean():.4f}±{arr_margin[:,1].std():.4f}  "
+              f"coverage {arr[:,0].mean():.3f}")
     rho = np.array([r['spearman_U_err'] for r in runs])
     mU = np.array([r['mean_U'] for r in runs])
     print(f"Spearman(U,err) {rho.mean():.4f}±{rho.std():.4f}   mean U {mU.mean():.4f}±{mU.std():.4f}")
-    json.dump({'protocol': 'same splits and per-seed validation-selected (C,R_cap) as amazon_main_table; envelope = primary + 5 fold replicas; exact retained counts by sorted U',
+    json.dump({'protocol': 'same splits and per-seed validation-selected (C,R_cap) as amazon_main_table; envelope = primary + 5 fold replicas; exact retained counts by sorted U; margin control retains largest |centroid-0.5|',
                'seeds': SEEDS,
                'tuned': [r['tuned'] for r in runs],
                'centroid': {'AUC': [round(cent[:, 0].mean(), 4), round(cent[:, 0].std(), 4)],
                             'F1_macro': [round(cent[:, 1].mean(), 4), round(cent[:, 1].std(), 4)],
                             'G_mean': [round(cent[:, 2].mean(), 4), round(cent[:, 2].std(), 4)]},
                'risk_coverage': rc,
+               'risk_coverage_margin': rc_margin,
                'spearman_U_err': [round(rho.mean(), 4), round(rho.std(), 4)],
                'mean_U': [round(mU.mean(), 4), round(mU.std(), 4)]},
               open('results/it2_amazon.json', 'w'), indent=2, ensure_ascii=False)

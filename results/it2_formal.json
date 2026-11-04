@@ -1,5 +1,12 @@
 {
-  "protocol": "same splits as formal_main_table; envelope = primary + 5 fold replicas",
+  "protocol": "released five-seed per-sample scores; envelope = primary + 5 fold replicas; exact retained counts by stable sorting of U",
+  "source_scores": [
+    "fis_seed42.npz",
+    "fis_seed7.npz",
+    "fis_seed123.npz",
+    "fis_seed2024.npz",
+    "fis_seed555.npz"
+  ],
   "seeds": [
     42,
     7,
@@ -9,16 +16,16 @@
   ],
   "centroid": {
     "AUC": [
-      0.8334,
+      0.8344,
       0.0034
     ],
     "F1_macro": [
-      0.6264,
-      0.0028
+      0.6284,
+      0.0031
     ],
     "G_mean": [
-      0.7518,
-      0.0029
+      0.7533,
+      0.003
     ]
   },
   "risk_coverage": {
@@ -28,8 +35,8 @@
         0.0
       ],
       "retained_AUC": [
-        0.8334,
-        0.0033
+        0.8344,
+        0.0034
       ]
     },
     "10": {
@@ -38,8 +45,8 @@
         0.0
       ],
       "retained_AUC": [
-        0.8418,
-        0.0035
+        0.8422,
+        0.0046
       ]
     },
     "20": {
@@ -48,8 +55,8 @@
         0.0
       ],
       "retained_AUC": [
-        0.8495,
-        0.0038
+        0.8508,
+        0.0044
       ]
     },
     "30": {
@@ -58,8 +65,8 @@
         0.0
       ],
       "retained_AUC": [
-        0.8575,
-        0.0048
+        0.8585,
+        0.0052
       ]
     },
     "40": {
@@ -68,8 +75,8 @@
         0.0
       ],
       "retained_AUC": [
-        0.8666,
-        0.0051
+        0.8683,
+        0.0063
       ]
     },
     "50": {
@@ -78,17 +85,19 @@
         0.0
       ],
       "retained_AUC": [
-        0.8752,
-        0.0072
+        0.8775,
+        0.0065
       ]
     }
   },
   "spearman_U_err": [
-    0.083,
-    0.0248
+    0.0972,
+    0.0295
   ],
+  "spearman_U_err_pooled": 0.0977,
+  "spearman_U_err_note": "spearman_U_err is the per-seed mean and population standard deviation; spearman_U_err_pooled pools all five test sets and is the value reported in the manuscript",
   "mean_U": [
-    0.0782,
-    0.0025
+    0.0783,
+    0.0022
   ]
 }

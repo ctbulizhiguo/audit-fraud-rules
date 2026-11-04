@@ -1,5 +1,5 @@
 {
-  "protocol": "same splits and per-seed validation-selected (C,R_cap) as amazon_main_table; envelope = primary + 5 fold replicas; exact retained counts by sorted U",
+  "protocol": "same splits and per-seed validation-selected (C,R_cap) as amazon_main_table; envelope = primary + 5 fold replicas; exact retained counts by sorted U; margin control retains largest |centroid-0.5|",
   "seeds": [
     42,
     7,
@@ -107,6 +107,68 @@
       "retained_AUC": [
         0.9878,
         0.0056
+      ]
+    }
+  },
+  "risk_coverage_margin": {
+    "0": {
+      "coverage": [
+        1.0,
+        0.0
+      ],
+      "retained_AUC": [
+        0.9686,
+        0.0051
+      ]
+    },
+    "10": {
+      "coverage": [
+        0.9,
+        0.0
+      ],
+      "retained_AUC": [
+        0.9763,
+        0.0055
+      ]
+    },
+    "20": {
+      "coverage": [
+        0.7999,
+        0.0
+      ],
+      "retained_AUC": [
+        0.9802,
+        0.0055
+      ]
+    },
+    "30": {
+      "coverage": [
+        0.7001,
+        0.0
+      ],
+      "retained_AUC": [
+        0.9813,
+        0.0063
+      ]
+    },
+    "40": {
+      "coverage": [
+        0.6,
+        0.0
+      ],
+      "retained_AUC": [
+        0.982,
+        0.0083
+      ]
+    },
+    "50": {
+      "coverage": [
+        0.5,
+        0.0
+      ],
+      "retained_AUC": [
+        0.984,
+        0.0091
       ]
     }
   },

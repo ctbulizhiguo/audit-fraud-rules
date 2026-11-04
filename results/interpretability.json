@@ -27,7 +27,7 @@
     "n_fraud_rules_with_high_graph_term": 283
   },
   "alert_audit": {
-    "definition": "test cases with probability > 0.5; material rules have |contribution| > 0.01 logit; top-8 mass uses absolute contributions; residual follows the five-positive/three-negative display plus bias",
+    "definition": "test cases with probability > 0.5; material rules have |contribution| > 0.01 logit; top-8 mass uses absolute contributions; random-8 material expectation is min(8,m)/m; residual follows the five-positive/three-negative display plus bias",
     "n_alerts": 7091,
     "material_rules_per_alert": {
       "median": 41.0,
@@ -46,7 +46,63 @@
       "q25": 0.016,
       "q75": 0.5235,
       "max": 2.5456
+    },
+    "random8_all_rules_expected_mass": 0.004,
+    "random8_material_expected_mass": {
+      "median": 0.1429,
+      "q25": 0.0784,
+      "q75": 0.3478,
+      "max": 1.0
     }
+  },
+  "rule_audit_baselines": {
+    "coverage_all": {
+      "median": 2.2e-05,
+      "q25": 1.3e-05,
+      "q75": 4.8e-05,
+      "max": 0.004835,
+      "mean": 7.4e-05
+    },
+    "coverage_confident_fraud": {
+      "median": 1.8e-05,
+      "q25": 1.1e-05,
+      "q75": 2.8e-05,
+      "max": 0.000142,
+      "mean": 2.3e-05
+    },
+    "atypical_terms_all": {
+      "median": 7.0,
+      "q25": 6.0,
+      "q75": 8.0,
+      "max": 13.0,
+      "mean": 6.7245
+    },
+    "atypical_terms_top10": {
+      "median": 4.0,
+      "q25": 3.0,
+      "q75": 4.0,
+      "max": 5.0,
+      "mean": 3.6
+    },
+    "top10_with_RUR_x23_low": 8,
+    "top100_with_RUR_x23_low": 50,
+    "top100_distinct_full_antecedents": 100,
+    "top100_pairwise_full_antecedent_jaccard": {
+      "median": 0.454545,
+      "q25": 0.333333,
+      "q75": 0.6,
+      "max": 0.882353,
+      "mean": 0.47506
+    },
+    "random_pair_full_antecedent_jaccard": {
+      "median": 0.333333,
+      "q25": 0.230769,
+      "q75": 0.454545,
+      "max": 0.882353,
+      "mean": 0.362291
+    },
+    "random_pair_draws": 99958,
+    "random_pair_seed": 20261104
   },
   "top_rules_by_importance": [
     {

@@ -1,0 +1,259 @@
+{
+  "dataset": "YelpChi",
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    555
+  ],
+  "protocol": {
+    "status": "frozen_before_test_evaluation",
+    "objective": "balanced log-loss + (1/C) sum_r rho_r |w_r|",
+    "penalty": "rho=(max(coverage,0.1*median_coverage)/median_coverage)^(-gamma)",
+    "C_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "gamma_grid": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "constraints": {
+      "AUC_drop_max": 0.005,
+      "G_mean_drop_max": 0.02
+    },
+    "selection": "min validation material rules per alert, min global effective rules, max validation AUC, max validation G-mean, min gamma, min C",
+    "solver": "liblinear L1, balanced classes, intercept_scaling=100, max_iter=3000",
+    "uniform_L1_control": "gamma=0",
+    "runtime_only_exclusion_fixed_before_complete_test_evaluation": {
+      "candidates": [
+        {
+          "gamma": 1.0,
+          "C": 1.0
+        }
+      ],
+      "scope": "YelpChi all seeds",
+      "reason": "liblinear exceeded 300 s on seed 42; an objective-matched SAGA probe with explicit penalized intercept also failed to converge within 3000 total epochs",
+      "action": "exclude from selection; never use nonconverged weights"
+    }
+  },
+  "selected": [
+    {
+      "C": 1.0,
+      "gamma": 0.0
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.0
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.0
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.0
+    },
+    {
+      "C": 1.0,
+      "gamma": 0.0
+    }
+  ],
+  "fallback": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "table": {
+    "dense": {
+      "val": {
+        "AUC": [
+          0.840712,
+          0.003693
+        ],
+        "F1_macro": [
+          0.633616,
+          0.003825
+        ],
+        "G_mean": [
+          0.760711,
+          0.005254
+        ]
+      },
+      "test": {
+        "AUC": [
+          0.833365,
+          0.00365
+        ],
+        "F1_macro": [
+          0.625515,
+          0.003697
+        ],
+        "G_mean": [
+          0.751391,
+          0.003876
+        ]
+      },
+      "val_alert": {
+        "material_median": [
+          38.0,
+          5.899152
+        ],
+        "material_q25": [
+          7.45,
+          2.076054
+        ],
+        "material_q75": [
+          65.2,
+          14.743134
+        ],
+        "top8_mass_median": [
+          0.4903,
+          0.029778
+        ],
+        "residual_median": [
+          0.198888,
+          0.039078
+        ]
+      },
+      "test_alert": {
+        "material_median": [
+          37.6,
+          5.083306
+        ],
+        "material_q25": [
+          7.0,
+          1.095445
+        ],
+        "material_q75": [
+          65.6,
+          14.732277
+        ],
+        "top8_mass_median": [
+          0.48736,
+          0.028076
+        ],
+        "residual_median": [
+          0.199393,
+          0.038114
+        ]
+      },
+      "n_nonzero": [
+        2000.0,
+        0.0
+      ],
+      "n_effective": [
+        1970.6,
+        5.314132
+      ],
+      "coverage_effective_median": [
+        2.1e-05,
+        1e-06
+      ]
+    },
+    "sparse": {
+      "val": {
+        "AUC": [
+          0.841329,
+          0.003569
+        ],
+        "F1_macro": [
+          0.631015,
+          0.00443
+        ],
+        "G_mean": [
+          0.760033,
+          0.004383
+        ]
+      },
+      "test": {
+        "AUC": [
+          0.834732,
+          0.004408
+        ],
+        "F1_macro": [
+          0.624915,
+          0.003917
+        ],
+        "G_mean": [
+          0.752718,
+          0.003643
+        ]
+      },
+      "val_alert": {
+        "material_median": [
+          8.8,
+          1.83303
+        ],
+        "material_q25": [
+          2.8,
+          0.748331
+        ],
+        "material_q75": [
+          16.8,
+          4.308132
+        ],
+        "top8_mass_median": [
+          0.92706,
+          0.036567
+        ],
+        "residual_median": [
+          0.043495,
+          0.031952
+        ]
+      },
+      "test_alert": {
+        "material_median": [
+          8.8,
+          1.83303
+        ],
+        "material_q25": [
+          3.0,
+          0.632456
+        ],
+        "material_q75": [
+          16.8,
+          4.308132
+        ],
+        "top8_mass_median": [
+          0.92397,
+          0.034514
+        ],
+        "residual_median": [
+          0.047365,
+          0.032539
+        ]
+      },
+      "n_nonzero": [
+        427.0,
+        8.740709
+      ],
+      "n_effective": [
+        424.2,
+        8.704022
+      ],
+      "coverage_effective_median": [
+        1.9e-05,
+        1e-06
+      ]
+    }
+  },
+  "effective_signature_stability": {
+    "dense": [
+      0.0,
+      0.0
+    ],
+    "sparse": [
+      0.0,
+      0.0
+    ]
+  }
+}

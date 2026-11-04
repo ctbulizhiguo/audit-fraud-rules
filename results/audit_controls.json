@@ -1,0 +1,844 @@
+{
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    555
+  ],
+  "paired_interval_protocol": "95% paired t intervals over five seed-level differences; descriptive split uncertainty, not independent cross-domain confirmation",
+  "datasets": {
+    "YelpChi": {
+      "L1LR_protocol": {
+        "status": "validation_only_selection",
+        "input": "the same train-only k16 columns as the FIS; k16 standardized by training mean/std",
+        "dense_reference": "class-balanced L2 logistic regression, C=1",
+        "objective": "balanced log-loss + (1/C) sum_f |w_f|",
+        "C_grid": [
+          0.003,
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1.0
+        ],
+        "constraints": {
+          "AUC_drop_max": 0.005,
+          "G_mean_drop_max": 0.02
+        },
+        "selection": "same feasibility and ordered audit-burden criteria as the sparse FIS, with feature terms replacing rule terms",
+        "solver": "liblinear L1, balanced classes, intercept_scaling=100, max_iter=3000",
+        "interpretation_boundary": "material feature terms and material fuzzy-rule terms are not identical audit units"
+      },
+      "L1LR_selected": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.01
+        }
+      ],
+      "L1LR_fallback": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "L1LR_table": {
+        "dense": {
+          "val": {
+            "AUC": [
+              0.845774,
+              0.00538
+            ],
+            "F1_macro": [
+              0.648843,
+              0.004628
+            ],
+            "G_mean": [
+              0.764732,
+              0.006878
+            ]
+          },
+          "test": {
+            "AUC": [
+              0.842179,
+              0.001403
+            ],
+            "F1_macro": [
+              0.645973,
+              0.003099
+            ],
+            "G_mean": [
+              0.760049,
+              0.003219
+            ]
+          },
+          "val_alert": {
+            "material_median": [
+              15.0,
+              0.0
+            ],
+            "material_q25": [
+              14.8,
+              0.4
+            ],
+            "material_q75": [
+              15.8,
+              0.4
+            ],
+            "top8_mass_median": [
+              0.932038,
+              0.003082
+            ],
+            "residual_median": [
+              0.243549,
+              0.024666
+            ]
+          },
+          "test_alert": {
+            "material_median": [
+              15.0,
+              0.0
+            ],
+            "material_q25": [
+              14.8,
+              0.4
+            ],
+            "material_q75": [
+              15.8,
+              0.4
+            ],
+            "top8_mass_median": [
+              0.932439,
+              0.002994
+            ],
+            "residual_median": [
+              0.245299,
+              0.023377
+            ]
+          },
+          "n_nonzero": [
+            16.0,
+            0.0
+          ],
+          "n_effective": [
+            15.8,
+            0.4
+          ]
+        },
+        "sparse": {
+          "val": {
+            "AUC": [
+              0.842169,
+              0.004717
+            ],
+            "F1_macro": [
+              0.652224,
+              0.004464
+            ],
+            "G_mean": [
+              0.765259,
+              0.006978
+            ]
+          },
+          "test": {
+            "AUC": [
+              0.839374,
+              0.002052
+            ],
+            "F1_macro": [
+              0.647141,
+              0.002583
+            ],
+            "G_mean": [
+              0.758739,
+              0.002627
+            ]
+          },
+          "val_alert": {
+            "material_median": [
+              12.0,
+              0.0
+            ],
+            "material_q25": [
+              11.6,
+              0.489898
+            ],
+            "material_q75": [
+              12.4,
+              0.489898
+            ],
+            "top8_mass_median": [
+              0.958597,
+              0.00184
+            ],
+            "residual_median": [
+              0.170377,
+              0.024888
+            ]
+          },
+          "test_alert": {
+            "material_median": [
+              12.0,
+              0.0
+            ],
+            "material_q25": [
+              11.6,
+              0.489898
+            ],
+            "material_q75": [
+              12.4,
+              0.489898
+            ],
+            "top8_mass_median": [
+              0.958554,
+              0.001895
+            ],
+            "residual_median": [
+              0.170113,
+              0.025408
+            ]
+          },
+          "n_nonzero": [
+            13.0,
+            0.632456
+          ],
+          "n_effective": [
+            12.6,
+            0.489898
+          ]
+        }
+      },
+      "paired_intervals": {
+        "FIS_sparse_minus_dense": {
+          "AUC": {
+            "values": [
+              0.002371,
+              0.001088,
+              -3.3e-05,
+              0.000951,
+              0.00246
+            ],
+            "mean": 0.001368,
+            "sample_std": 0.00105,
+            "ci95": [
+              6.3e-05,
+              0.002672
+            ]
+          },
+          "F1_macro": {
+            "values": [
+              -0.000988,
+              0.000454,
+              -0.001153,
+              -0.000647,
+              -0.000671
+            ],
+            "mean": -0.000601,
+            "sample_std": 0.000627,
+            "ci95": [
+              -0.00138,
+              0.000178
+            ]
+          },
+          "G_mean": {
+            "values": [
+              0.00236,
+              0.000347,
+              0.000692,
+              0.002242,
+              0.000993
+            ],
+            "mean": 0.001327,
+            "sample_std": 0.000919,
+            "ci95": [
+              0.000185,
+              0.002468
+            ]
+          },
+          "material_median": {
+            "values": [
+              -30.0,
+              -35.0,
+              -27.0,
+              -26.0,
+              -26.0
+            ],
+            "mean": -28.8,
+            "sample_std": 3.834058,
+            "ci95": [
+              -33.560612,
+              -24.039388
+            ]
+          },
+          "n_effective": {
+            "values": [
+              -1557.0,
+              -1526.0,
+              -1546.0,
+              -1550.0,
+              -1553.0
+            ],
+            "mean": -1546.4,
+            "sample_std": 12.095454,
+            "ci95": [
+              -1561.418489,
+              -1531.381511
+            ]
+          }
+        },
+        "L1LR_sparse_minus_dense": {
+          "AUC": {
+            "values": [
+              -0.003501,
+              -0.001173,
+              -0.003319,
+              -0.004733,
+              -0.001297
+            ],
+            "mean": -0.002804,
+            "sample_std": 0.001533,
+            "ci95": [
+              -0.004708,
+              -0.000901
+            ]
+          },
+          "F1_macro": {
+            "values": [
+              0.000154,
+              0.003749,
+              0.000176,
+              0.001112,
+              0.000649
+            ],
+            "mean": 0.001168,
+            "sample_std": 0.001495,
+            "ci95": [
+              -0.000689,
+              0.003025
+            ]
+          },
+          "G_mean": {
+            "values": [
+              -0.002837,
+              -5.4e-05,
+              -0.000965,
+              -0.002041,
+              -0.000653
+            ],
+            "mean": -0.00131,
+            "sample_std": 0.001117,
+            "ci95": [
+              -0.002697,
+              7.7e-05
+            ]
+          },
+          "material_median": {
+            "values": [
+              -3.0,
+              -3.0,
+              -3.0,
+              -3.0,
+              -3.0
+            ],
+            "mean": -3.0,
+            "sample_std": 0.0,
+            "ci95": [
+              -3.0,
+              -3.0
+            ]
+          },
+          "n_effective": {
+            "values": [
+              -3.0,
+              -4.0,
+              -3.0,
+              -3.0,
+              -3.0
+            ],
+            "mean": -3.2,
+            "sample_std": 0.447214,
+            "ci95": [
+              -3.755289,
+              -2.644711
+            ]
+          }
+        },
+        "FIS_sparse_minus_L1LR_sparse": {
+          "AUC": {
+            "values": [
+              -0.002272,
+              -0.005444,
+              -0.008101,
+              -0.007239,
+              -0.000153
+            ],
+            "mean": -0.004642,
+            "sample_std": 0.003359,
+            "ci95": [
+              -0.008812,
+              -0.000471
+            ]
+          },
+          "F1_macro": {
+            "values": [
+              -0.025482,
+              -0.018214,
+              -0.02194,
+              -0.025806,
+              -0.019689
+            ],
+            "mean": -0.022226,
+            "sample_std": 0.003392,
+            "ci95": [
+              -0.026438,
+              -0.018014
+            ]
+          },
+          "G_mean": {
+            "values": [
+              -0.007175,
+              -0.003521,
+              -0.006925,
+              -0.00896,
+              -0.003524
+            ],
+            "mean": -0.006021,
+            "sample_std": 0.002412,
+            "ci95": [
+              -0.009016,
+              -0.003026
+            ]
+          }
+        }
+      }
+    },
+    "FraudAmazon": {
+      "L1LR_protocol": {
+        "status": "validation_only_selection",
+        "input": "the same train-only k16 columns as the FIS; k16 standardized by training mean/std",
+        "dense_reference": "class-balanced L2 logistic regression, C=1",
+        "objective": "balanced log-loss + (1/C) sum_f |w_f|",
+        "C_grid": [
+          0.003,
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1.0
+        ],
+        "constraints": {
+          "AUC_drop_max": 0.005,
+          "G_mean_drop_max": 0.02
+        },
+        "selection": "same feasibility and ordered audit-burden criteria as the sparse FIS, with feature terms replacing rule terms",
+        "solver": "liblinear L1, balanced classes, intercept_scaling=100, max_iter=3000",
+        "interpretation_boundary": "material feature terms and material fuzzy-rule terms are not identical audit units"
+      },
+      "L1LR_selected": [
+        {
+          "C": 0.1
+        },
+        {
+          "C": 0.03
+        },
+        {
+          "C": 0.03
+        },
+        {
+          "C": 0.03
+        },
+        {
+          "C": 0.03
+        }
+      ],
+      "L1LR_fallback": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "L1LR_table": {
+        "dense": {
+          "val": {
+            "AUC": [
+              0.970962,
+              0.009406
+            ],
+            "F1_macro": [
+              0.83023,
+              0.010211
+            ],
+            "G_mean": [
+              0.917018,
+              0.007851
+            ]
+          },
+          "test": {
+            "AUC": [
+              0.970192,
+              0.006019
+            ],
+            "F1_macro": [
+              0.826581,
+              0.010674
+            ],
+            "G_mean": [
+              0.921874,
+              0.003858
+            ]
+          },
+          "val_alert": {
+            "material_median": [
+              15.6,
+              0.489898
+            ],
+            "material_q25": [
+              15.0,
+              0.0
+            ],
+            "material_q75": [
+              15.6,
+              0.489898
+            ],
+            "top8_mass_median": [
+              0.923789,
+              0.010179
+            ],
+            "residual_median": [
+              0.479437,
+              0.117638
+            ]
+          },
+          "test_alert": {
+            "material_median": [
+              15.6,
+              0.489898
+            ],
+            "material_q25": [
+              15.2,
+              0.4
+            ],
+            "material_q75": [
+              15.6,
+              0.489898
+            ],
+            "top8_mass_median": [
+              0.925985,
+              0.008818
+            ],
+            "residual_median": [
+              0.453761,
+              0.153119
+            ]
+          },
+          "n_nonzero": [
+            16.0,
+            0.0
+          ],
+          "n_effective": [
+            15.6,
+            0.489898
+          ]
+        },
+        "sparse": {
+          "val": {
+            "AUC": [
+              0.969441,
+              0.010408
+            ],
+            "F1_macro": [
+              0.833244,
+              0.023825
+            ],
+            "G_mean": [
+              0.907772,
+              0.009341
+            ]
+          },
+          "test": {
+            "AUC": [
+              0.968587,
+              0.004893
+            ],
+            "F1_macro": [
+              0.827305,
+              0.019842
+            ],
+            "G_mean": [
+              0.91005,
+              0.007457
+            ]
+          },
+          "val_alert": {
+            "material_median": [
+              8.4,
+              1.854724
+            ],
+            "material_q25": [
+              8.4,
+              1.854724
+            ],
+            "material_q75": [
+              8.6,
+              2.244994
+            ],
+            "top8_mass_median": [
+              0.994556,
+              0.010888
+            ],
+            "residual_median": [
+              0.119353,
+              0.135831
+            ]
+          },
+          "test_alert": {
+            "material_median": [
+              8.4,
+              1.854724
+            ],
+            "material_q25": [
+              8.4,
+              1.854724
+            ],
+            "material_q75": [
+              8.6,
+              2.244994
+            ],
+            "top8_mass_median": [
+              0.994513,
+              0.010974
+            ],
+            "residual_median": [
+              0.124287,
+              0.153071
+            ]
+          },
+          "n_nonzero": [
+            8.6,
+            2.244994
+          ],
+          "n_effective": [
+            8.6,
+            2.244994
+          ]
+        }
+      },
+      "paired_intervals": {
+        "FIS_sparse_minus_dense": {
+          "AUC": {
+            "values": [
+              -0.001045,
+              0.001225,
+              -0.009382,
+              -0.0036,
+              -0.006787
+            ],
+            "mean": -0.003918,
+            "sample_std": 0.004269,
+            "ci95": [
+              -0.009218,
+              0.001383
+            ]
+          },
+          "F1_macro": {
+            "values": [
+              -0.000431,
+              0.008703,
+              -0.040422,
+              0.007634,
+              -0.048658
+            ],
+            "mean": -0.014635,
+            "sample_std": 0.027681,
+            "ci95": [
+              -0.049005,
+              0.019735
+            ]
+          },
+          "G_mean": {
+            "values": [
+              -0.002743,
+              0.003763,
+              -0.014688,
+              0.000924,
+              -0.004492
+            ],
+            "mean": -0.003447,
+            "sample_std": 0.007054,
+            "ci95": [
+              -0.012206,
+              0.005311
+            ]
+          },
+          "material_median": {
+            "values": [
+              -32.0,
+              -38.0,
+              -34.0,
+              -31.0,
+              -49.0
+            ],
+            "mean": -36.8,
+            "sample_std": 7.328028,
+            "ci95": [
+              -45.898949,
+              -27.701051
+            ]
+          },
+          "n_effective": {
+            "values": [
+              -859.0,
+              -835.0,
+              -883.0,
+              -872.0,
+              -845.0
+            ],
+            "mean": -858.8,
+            "sample_std": 19.473058,
+            "ci95": [
+              -882.978995,
+              -834.621005
+            ]
+          }
+        },
+        "L1LR_sparse_minus_dense": {
+          "AUC": {
+            "values": [
+              -0.000177,
+              -0.000765,
+              -0.003892,
+              -0.001312,
+              -0.001877
+            ],
+            "mean": -0.001605,
+            "sample_std": 0.001426,
+            "ci95": [
+              -0.003375,
+              0.000166
+            ]
+          },
+          "F1_macro": {
+            "values": [
+              -0.001572,
+              0.008533,
+              0.006683,
+              0.009946,
+              -0.019967
+            ],
+            "mean": 0.000725,
+            "sample_std": 0.012399,
+            "ci95": [
+              -0.014671,
+              0.01612
+            ]
+          },
+          "G_mean": {
+            "values": [
+              -0.004493,
+              -0.003436,
+              -0.018509,
+              -0.020643,
+              -0.01204
+            ],
+            "mean": -0.011824,
+            "sample_std": 0.007852,
+            "ci95": [
+              -0.021573,
+              -0.002075
+            ]
+          },
+          "material_median": {
+            "values": [
+              -4.0,
+              -7.0,
+              -8.0,
+              -8.0,
+              -9.0
+            ],
+            "mean": -7.2,
+            "sample_std": 1.923538,
+            "ci95": [
+              -9.588388,
+              -4.811612
+            ]
+          },
+          "n_effective": {
+            "values": [
+              -3.0,
+              -7.0,
+              -8.0,
+              -8.0,
+              -9.0
+            ],
+            "mean": -7.0,
+            "sample_std": 2.345208,
+            "ci95": [
+              -9.91196,
+              -4.08804
+            ]
+          }
+        },
+        "FIS_sparse_minus_L1LR_sparse": {
+          "AUC": {
+            "values": [
+              -0.002536,
+              1e-05,
+              -0.010107,
+              -0.001991,
+              -0.003441
+            ],
+            "mean": -0.003613,
+            "sample_std": 0.003844,
+            "ci95": [
+              -0.008386,
+              0.00116
+            ]
+          },
+          "F1_macro": {
+            "values": [
+              -0.038357,
+              -0.028555,
+              -0.105411,
+              -0.055416,
+              -0.038919
+            ],
+            "mean": -0.053332,
+            "sample_std": 0.03067,
+            "ci95": [
+              -0.091413,
+              -0.01525
+            ]
+          },
+          "G_mean": {
+            "values": [
+              -0.003753,
+              0.002244,
+              -0.000457,
+              0.01856,
+              -0.003163
+            ],
+            "mean": 0.002686,
+            "sample_std": 0.009189,
+            "ci95": [
+              -0.008723,
+              0.014095
+            ]
+          }
+        }
+      }
+    }
+  }
+}

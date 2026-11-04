@@ -193,21 +193,28 @@ def cmd_full(seed):
         residual = logit[i] - w0 - contrib[i, shown].sum()
         abs_c = np.abs(contrib[i])
         top8 = np.sort(abs_c)[-8:].sum() / max(abs_c.sum(), 1e-12)
-        alert_rows.append([(abs_c > 0.01).sum(), top8, abs(residual)])
+        n_material = int((abs_c > 0.01).sum())
+        random8_material = min(8, n_material) / max(n_material, 1)
+        alert_rows.append([n_material, top8, abs(residual), random8_material])
     alert_rows = np.asarray(alert_rows, dtype=float)
 
-    def distribution(values):
-        return {'median': round(float(np.median(values)), 4),
-                'q25': round(float(np.quantile(values, 0.25)), 4),
-                'q75': round(float(np.quantile(values, 0.75)), 4),
-                'max': round(float(np.max(values)), 4)}
+    def distribution(values, digits=4, include_mean=False):
+        out = {'median': round(float(np.median(values)), digits),
+               'q25': round(float(np.quantile(values, 0.25)), digits),
+               'q75': round(float(np.quantile(values, 0.75)), digits),
+               'max': round(float(np.max(values)), digits)}
+        if include_mean:
+            out['mean'] = round(float(np.mean(values)), digits)
+        return out
 
     alert_audit = {
-        'definition': 'test cases with probability > 0.5; material rules have |contribution| > 0.01 logit; top-8 mass uses absolute contributions; residual follows the five-positive/three-negative display plus bias',
+        'definition': 'test cases with probability > 0.5; material rules have |contribution| > 0.01 logit; top-8 mass uses absolute contributions; random-8 material expectation is min(8,m)/m; residual follows the five-positive/three-negative display plus bias',
         'n_alerts': int(len(alert_rows)),
         'material_rules_per_alert': distribution(alert_rows[:, 0]),
         'top8_absolute_contribution_mass': distribution(alert_rows[:, 1]),
         'absolute_residual_logit': distribution(alert_rows[:, 2]),
+        'random8_all_rules_expected_mass': round(8 / len(rules), 4),
+        'random8_material_expected_mass': distribution(alert_rows[:, 3]),
     }
 
     # rule-base profile: how many rules matter, fraud-rule semantics
@@ -227,10 +234,48 @@ def cmd_full(seed):
                'n_confident_fraud_rules': len(fraud_idx),
                'n_fraud_rules_with_high_graph_term': n_graph_high}
 
+    # Reference baselines for rule coverage, display length, and redundancy.
+    coverage = np.array([(st['s0'] + st['s1']) / ntr for st in stats])
+    atypical = (antes != modal[None, :]).sum(axis=1)
+    top100_idx = [r['idx'] for r in by_importance[:100]]
+
+    def antecedent_jaccard(a, b):
+        intersection = int(np.sum(antes[a] == antes[b]))
+        return intersection / (2 * len(knames) - intersection)
+
+    top100_jaccard = [antecedent_jaccard(a, b)
+                      for pos, a in enumerate(top100_idx)
+                      for b in top100_idx[pos + 1:]]
+    rng = np.random.default_rng(20261104)
+    left = rng.integers(0, len(rules), size=100000)
+    right = rng.integers(0, len(rules), size=100000)
+    different = left != right
+    left, right = left[different], right[different]
+    random_jaccard = [antecedent_jaccard(a, b) for a, b in zip(left, right)]
+    rule_audit = {
+        'coverage_all': distribution(coverage, 6, True),
+        'coverage_confident_fraud': distribution(coverage[fraud_idx], 6, True),
+        'atypical_terms_all': distribution(atypical, 4, True),
+        'atypical_terms_top10': distribution(atypical[top100_idx[:10]], 4, True),
+        'top10_with_RUR_x23_low': sum(
+            'RUR(x23) is low' in rules[i]['rule_short'] for i in top100_idx[:10]),
+        'top100_with_RUR_x23_low': sum(
+            'RUR(x23) is low' in rules[i]['rule_short'] for i in top100_idx),
+        'top100_distinct_full_antecedents': len({
+            tuple(antes[i]) for i in top100_idx}),
+        'top100_pairwise_full_antecedent_jaccard': distribution(
+            top100_jaccard, 6, True),
+        'random_pair_full_antecedent_jaccard': distribution(
+            random_jaccard, 6, True),
+        'random_pair_draws': len(random_jaccard),
+        'random_pair_seed': 20261104,
+    }
+
     auc = roc_auc_score(yte, prob)
     out = {'seed': seed, 'protocol': 'YelpChi 40/20/40, k16, C=1.0, R=2000',
            'test_AUC': round(float(auc), 4), 'k16_features': knames,
            'rule_profile': profile, 'alert_audit': alert_audit,
+           'rule_audit_baselines': rule_audit,
            'top_rules_by_importance': by_importance[:15],
            'top_rules_by_strength': by_strength[:15],
            'top_rules_by_head_weight': by_weight[:15],

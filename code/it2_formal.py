@@ -1,162 +1,173 @@
 # -*- coding: utf-8 -*-
+"""Reproduce the YelpChi envelope results from the released five-seed scores.
+
+The script reads results/scores_5seed/fis_seed*.npz, retains exact sample
+counts after sorting by envelope width, and writes per-seed and merged JSON
+files. It deliberately uses the same released scores as the manuscript tables
+instead of retraining a second, numerically different envelope.
+
+Usage: python code/it2_formal.py
+Legacy compatibility: python code/it2_formal.py merge
 """
-W6 IT2 uncertainty under the formal protocol (40/20/40, 5 seeds).
-Per seed: build IT2 envelope (primary + 5 fold replicas, C=1.0, R=2000),
-then on test:
-  - centroid AUC / F1 / G-mean
-  - risk-coverage: retained-set AUC after abstaining top-u% by U(x),
-    u in {0,10,20,30,40,50}
-  - Spearman(U, pointwise error) at thr=0.5
-Usage: python it2_formal.py <seed|merge>
-"""
-import json, sys, time
+import json
+import sys
+from pathlib import Path
+
 import numpy as np
-import scipy.io as sio
-import scipy.sparse as sp
-from scipy.stats import pointbiserialr, spearmanr
-from sklearn.model_selection import train_test_split, KFold
-from sklearn.cluster import KMeans
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import roc_auc_score, f1_score, recall_score
+from scipy.stats import spearmanr
+from sklearn.metrics import f1_score, recall_score, roc_auc_score
 
+ROOT = Path(__file__).resolve().parents[1]
+SCORE_DIR = ROOT / "results" / "scores_5seed"
+RESULT_DIR = ROOT / "results"
 SEEDS = [42, 7, 123, 2024, 555]
-
-m = sio.loadmat('data/YelpChi.mat')
-X = m['features'].toarray().astype(np.float64)
-y = m['label'].ravel().astype(int)
-rels = {r: m[r].tocsr() for r in ['net_rur', 'net_rtr', 'net_rsr']}
-DEG = {}
-for name, A in rels.items():
-    deg = np.asarray(A.sum(axis=1)).ravel()
-    DEG[name] = (np.log1p(deg), sp.diags(1.0 / np.where(deg > 0, deg, 1.0)), A)
-
-def build_XG(top8, top4):
-    feats = []
-    for name in ['net_rur', 'net_rtr', 'net_rsr']:
-        logdeg, Dinv, A = DEG[name]
-        feats.append(logdeg)
-        NB = Dinv @ A @ X[:, top4]
-        feats.extend([NB[:, j] for j in range(4)])
-    return np.column_stack([X[:, top8]] + feats)
-
-def metrics(yt, p, thr=0.5):
-    pred = (p > thr).astype(int)
-    return (roc_auc_score(yt, p),
-            f1_score(yt, pred, average='macro'),
-            float(np.sqrt(recall_score(yt, pred, pos_label=1) * recall_score(yt, pred, pos_label=0))))
-
-def fit_mfs(V, KT=3, seed=42):
-    F = V.shape[1]
-    centers = np.zeros((F, KT)); sigmas = np.zeros((F, KT))
-    for f in range(F):
-        v = V[:, f].reshape(-1, 1)
-        km = KMeans(n_clusters=KT, n_init=8, random_state=seed).fit(v)
-        order = np.argsort(km.cluster_centers_.ravel())
-        centers[f] = km.cluster_centers_.ravel()[order]
-        lab = km.labels_
-        gstd = max(v.std(), 1e-3)
-        for k in range(KT):
-            mb = v[lab == order[k]]
-            sigmas[f, k] = max(mb.std() if len(mb) > 1 else 0.3 * gstd, 0.05 * gstd)
-    return centers, sigmas
-
-def build_rules(V, yv, centers, sigmas, R_cap):
-    mem = np.exp(-0.5 * ((V[:, :, None] - centers[None]) / sigmas[None]) ** 2)
-    ante = mem.argmax(axis=2)
-    s_all = np.take_along_axis(mem, ante[:, :, None], 2).squeeze(2).prod(axis=1)
-    cells = {}
-    for i in range(len(V)):
-        t = tuple(ante[i].tolist())
-        c = cells.setdefault(t, [0.0, 0.0]); c[yv[i]] += s_all[i]
-    cl = sorted(cells.items(), key=lambda kv: -(kv[1][0] + kv[1][1]))[:R_cap]
-    return np.array([list(t) for t, _ in cl])
-
-def dense(V, antes, centers, sigmas):
-    F = V.shape[1]; fidx = np.arange(F)
-    A = np.empty((len(V), len(antes)))
-    for r in range(len(antes)):
-        a = antes[r]
-        z = (V - centers[fidx, a]) / sigmas[fidx, a]
-        A[:, r] = np.exp(-0.5 * (z ** 2).mean(axis=1))
-    return A
-
-def fis_fit_predict(Xtr, ytr, Xte, C=1.0, R_cap=2000, seed=42):
-    centers, sigmas = fit_mfs(Xtr, seed=seed)
-    antes = build_rules(Xtr, ytr, centers, sigmas, R_cap)
-    cal = LogisticRegression(class_weight='balanced', max_iter=3000, C=C)
-    cal.fit(dense(Xtr, antes, centers, sigmas), ytr)
-    return cal.predict_proba(dense(Xte, antes, centers, sigmas))[:, 1]
-
 ABST = [0, 10, 20, 30, 40, 50]
 
+
+def metrics(y, p):
+    pred = (p > 0.5).astype(int)
+    return [
+        float(roc_auc_score(y, p)),
+        float(f1_score(y, pred, average="macro")),
+        float(np.sqrt(
+            recall_score(y, pred, pos_label=1)
+            * recall_score(y, pred, pos_label=0)
+        )),
+    ]
+
+
+def rounded(values, digits=4):
+    if isinstance(values, np.ndarray):
+        values = values.tolist()
+    if isinstance(values, dict):
+        return {key: rounded(value, digits) for key, value in values.items()}
+    if isinstance(values, (list, tuple)):
+        return [rounded(v, digits) for v in values]
+    return round(float(values), digits)
+
+
 def run_seed(seed):
-    t0 = time.time()
-    idx = np.arange(len(y))
-    trv, te = train_test_split(idx, test_size=0.4, stratify=y, random_state=seed)
-    tr, va = train_test_split(trv, test_size=1/3, stratify=y[trv], random_state=seed)
-    ytr, yte = y[tr], y[te]
+    path = SCORE_DIR / f"fis_seed{seed}.npz"
+    if not path.is_file():
+        raise SystemExit(
+            f"Missing {path}. Run python code/run_5seed_scores.py first."
+        )
+    with np.load(path) as scores:
+        y = scores["yte"].astype(int)
+        cent = scores["cent"].astype(float)
+        U = scores["U"].astype(float)
 
-    cor0 = np.array([abs(pointbiserialr(ytr, X[tr, f])[0]) for f in range(X.shape[1])])
-    top8 = np.argsort(-cor0)[:8]; top4 = np.argsort(-cor0)[:4]
-    XG = build_XG(top8, top4)
-    cg = np.array([abs(pointbiserialr(ytr, XG[tr, f])[0]) for f in range(XG.shape[1])])
-    keep = np.argsort(-cg)[:16]
-
-    preds = [fis_fit_predict(XG[tr][:, keep], ytr, XG[te][:, keep], seed=seed)]
-    kf = KFold(n_splits=5, shuffle=True, random_state=seed)
-    for k, (tri_, _) in enumerate(kf.split(XG[tr])):
-        preds.append(fis_fit_predict(XG[tr][tri_][:, keep], ytr[tri_],
-                                     XG[te][:, keep], seed=seed + k))
-    P = np.column_stack(preds)          # (n_test, 6)
-    lo, hi = P.min(axis=1), P.max(axis=1)
-    cent = P.mean(axis=1)
-    U = hi - lo
-
-    out = {'seed': seed, 'centroid': metrics(yte, cent)}
-    cov = {}
+    coverage = {}
+    order = np.argsort(U, kind="mergesort")
     for u in ABST:
-        thr_u = np.quantile(U, 1 - u / 100) if u > 0 else U.max() + 1e-12
-        kept = U <= thr_u if u > 0 else np.ones(len(U), bool)
-        cov[str(u)] = [round(float(kept.mean()), 4),
-                       round(roc_auc_score(yte[kept], cent[kept]), 4)]
-    out['risk_coverage'] = cov
-    err = ((cent > 0.5).astype(int) != yte).astype(float)
-    out['spearman_U_err'] = round(float(spearmanr(U, err)[0]), 4)
-    out['mean_U'] = round(float(U.mean()), 4)
-    print(f'seed {seed} done in {time.time()-t0:.0f}s  '
-          f'centroid AUC {out["centroid"][0]:.4f}  rho {out["spearman_U_err"]:.3f}', flush=True)
-    return out
+        n_keep = int(round((1 - u / 100) * len(U)))
+        kept = order[:n_keep]
+        coverage[str(u)] = [
+            float(n_keep / len(U)),
+            float(roc_auc_score(y[kept], cent[kept])),
+        ]
 
-def merge():
-    runs = [json.load(open(f'results/it2f_seed{s}.json')) for s in SEEDS]
-    cent = np.array([r['centroid'] for r in runs])
-    print(f"IT2 centroid  AUC {cent[:,0].mean():.4f}±{cent[:,0].std():.4f}  "
-          f"F1 {cent[:,1].mean():.4f}±{cent[:,1].std():.4f}  G {cent[:,2].mean():.4f}±{cent[:,2].std():.4f}")
+    err = ((cent > 0.5).astype(int) != y).astype(float)
+    return {
+        "seed": seed,
+        "centroid": metrics(y, cent),
+        "risk_coverage": coverage,
+        "spearman_U_err": float(spearmanr(U, err)[0]),
+        "mean_U": float(U.mean()),
+        "_y": y,
+        "_err": err,
+        "_U": U,
+    }
+
+
+def public_run(run):
+    return {
+        key: rounded(value) if key != "seed" else value
+        for key, value in run.items()
+        if not key.startswith("_")
+    }
+
+
+def merge(runs):
+    cent = np.asarray([run["centroid"] for run in runs])
     rc = {}
     for u in ABST:
-        arr = np.array([r['risk_coverage'][str(u)] for r in runs])  # (5,2): coverage, AUC
-        rc[str(u)] = {'coverage': [round(arr[:, 0].mean(), 4), round(arr[:, 0].std(), 4)],
-                      'retained_AUC': [round(arr[:, 1].mean(), 4), round(arr[:, 1].std(), 4)]}
-        print(f"abstain {u:2d}%: coverage {arr[:,0].mean():.3f}  retained AUC {arr[:,1].mean():.4f}±{arr[:,1].std():.4f}")
-    rho = np.array([r['spearman_U_err'] for r in runs])
-    mU = np.array([r['mean_U'] for r in runs])
-    print(f"Spearman(U,err) {rho.mean():.4f}±{rho.std():.4f}   mean U {mU.mean():.4f}±{mU.std():.4f}")
-    json.dump({'protocol': 'same splits as formal_main_table; envelope = primary + 5 fold replicas',
-               'seeds': SEEDS,
-               'centroid': {'AUC': [round(cent[:, 0].mean(), 4), round(cent[:, 0].std(), 4)],
-                            'F1_macro': [round(cent[:, 1].mean(), 4), round(cent[:, 1].std(), 4)],
-                            'G_mean': [round(cent[:, 2].mean(), 4), round(cent[:, 2].std(), 4)]},
-               'risk_coverage': rc,
-               'spearman_U_err': [round(rho.mean(), 4), round(rho.std(), 4)],
-               'mean_U': [round(mU.mean(), 4), round(mU.std(), 4)]},
-              open('results/it2_formal.json', 'w'), indent=2, ensure_ascii=False)
-    print('saved -> results/it2_formal.json')
+        arr = np.asarray([
+            run["risk_coverage"][str(u)] for run in runs
+        ])
+        # Preserve the historical [mean, std] schema for both fields.
+        rc[str(u)] = {
+            "coverage": [rounded(arr[:, 0].mean()), rounded(arr[:, 0].std())],
+            "retained_AUC": [rounded(arr[:, 1].mean()), rounded(arr[:, 1].std())],
+        }
 
-if __name__ == '__main__':
-    arg = sys.argv[1]
-    if arg == 'merge':
-        merge()
-    else:
-        seed = int(arg)
-        json.dump(run_seed(seed), open(f'results/it2f_seed{seed}.json', 'w'), indent=2)
-        print(f'saved -> results/it2f_seed{seed}.json')
+    rho = np.asarray([run["spearman_U_err"] for run in runs])
+    pooled_rho = float(spearmanr(
+        np.concatenate([run["_U"] for run in runs]),
+        np.concatenate([run["_err"] for run in runs]),
+    )[0])
+    mean_U = np.asarray([run["mean_U"] for run in runs])
+    return {
+        "protocol": (
+            "released five-seed per-sample scores; envelope = primary + 5 fold "
+            "replicas; exact retained counts by stable sorting of U"
+        ),
+        "source_scores": [f"fis_seed{seed}.npz" for seed in SEEDS],
+        "seeds": SEEDS,
+        "centroid": {
+            "AUC": rounded([cent[:, 0].mean(), cent[:, 0].std()]),
+            "F1_macro": rounded([cent[:, 1].mean(), cent[:, 1].std()]),
+            "G_mean": rounded([cent[:, 2].mean(), cent[:, 2].std()]),
+        },
+        "risk_coverage": rc,
+        "spearman_U_err": rounded([rho.mean(), rho.std()]),
+        "spearman_U_err_pooled": rounded(pooled_rho),
+        "spearman_U_err_note": (
+            "spearman_U_err is the per-seed mean and population standard "
+            "deviation; spearman_U_err_pooled pools all five test sets and "
+            "is the value reported in the manuscript"
+        ),
+        "mean_U": rounded([mean_U.mean(), mean_U.std()]),
+    }
+
+
+def main():
+    if len(sys.argv) > 2 or (len(sys.argv) == 2 and sys.argv[1] != "merge"):
+        raise SystemExit(
+            "Usage: python code/it2_formal.py [merge]. Per-seed retraining "
+            "has been replaced by aggregation of the released score files."
+        )
+
+    runs = [run_seed(seed) for seed in SEEDS]
+    RESULT_DIR.mkdir(parents=True, exist_ok=True)
+    for run in runs:
+        path = RESULT_DIR / f"it2f_seed{run['seed']}.json"
+        with path.open("w", encoding="utf-8") as f:
+            json.dump(public_run(run), f, indent=2, ensure_ascii=False)
+
+    merged = merge(runs)
+    out = RESULT_DIR / "it2_formal.json"
+    with out.open("w", encoding="utf-8") as f:
+        json.dump(merged, f, indent=2, ensure_ascii=False)
+
+    print(
+        f"IT2 centroid AUC {merged['centroid']['AUC'][0]:.4f}"
+        f"±{merged['centroid']['AUC'][1]:.4f}"
+    )
+    for u in ABST:
+        values = merged["risk_coverage"][str(u)]
+        print(
+            f"abstain {u:2d}%: coverage {values['coverage'][0]:.3f}  "
+            f"retained AUC {values['retained_AUC'][0]:.4f}"
+            f"±{values['retained_AUC'][1]:.4f}"
+        )
+    print(
+        f"Spearman(U,err) per-seed {merged['spearman_U_err'][0]:.4f}"
+        f"±{merged['spearman_U_err'][1]:.4f}; "
+        f"pooled {merged['spearman_U_err_pooled']:.4f}"
+    )
+    print(f"saved -> {out}")
+
+
+if __name__ == "__main__":
+    main()

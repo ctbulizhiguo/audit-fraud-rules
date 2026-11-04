@@ -221,6 +221,19 @@ labels and the selected features against `results/scores_5seed/*.npz` and
 the implementation omits the IMSCI antecedent refinement; this is stated in
 the manuscript.
 
+### Audit reconstruction and display budget
+
+```bash
+python code/audit_reconstruction.py
+```
+
+`results/audit_reconstruction.json` reports how many top contributions are
+needed to recover the sign of the score margin for the FURIA-style learner
+(k=4/8/16), and the released FIS display budget (Top-k mass and residual).
+The FIS per-alert contribution matrix is not part of the released artifacts;
+it is reproduced by re-running the training pipeline, which refits the
+membership functions.
+
 ### Same-input L1-LR control and paired intervals
 
 ```bash

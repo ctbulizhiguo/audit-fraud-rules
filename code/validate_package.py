@@ -23,6 +23,7 @@ def main():
         "gnn_baselines.py", "gnn_amazon.py", "interpretability.py",
         "audit_controls.py", "audit_sensitivity.py", "audit_cost.py",
         "fuzzy_baseline.py", "fuzzy_baseline_amazon.py",
+        "audit_reconstruction.py",
     ]
     missing = [s for s in required_scripts if not (ROOT / "code" / s).is_file()]
     assert not missing, f"Missing scripts: {missing}"
@@ -264,6 +265,10 @@ def main():
         assert abs(got - want) < 1e-6, (got, want)
     for got, want in zip(fuzzy_amazon, [0.911393, 0.678882, 0.825923]):
         assert abs(got - want) < 1e-6, (got, want)
+
+    rec = load("results/audit_reconstruction.json")
+    assert rec["furia"]["42"]["8"]["direction_agreement"] == 1.0
+    assert abs(rec["fis"]["sparse"]["topk_mass"]["8"] - 0.9239702887175234) < 1e-12
 
     print(json.dumps({
         "status": "ok",

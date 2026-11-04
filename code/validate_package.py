@@ -22,6 +22,7 @@ def main():
         "ablation_amazon.py", "it2_formal.py", "it2_amazon.py",
         "gnn_baselines.py", "gnn_amazon.py", "interpretability.py",
         "audit_controls.py", "audit_sensitivity.py", "audit_cost.py",
+        "fuzzy_baseline.py", "fuzzy_baseline_amazon.py",
     ]
     missing = [s for s in required_scripts if not (ROOT / "code" / s).is_file()]
     assert not missing, f"Missing scripts: {missing}"
@@ -256,6 +257,13 @@ def main():
     assert cost["FIS_dense"]["terms_per_unit"] == 6.7288
     assert cost["FIS_sparse"]["terms_per_unit"] == 6.9173
     assert cost["FIS_sparse"]["terms_per_alert"] == 60.9
+
+    fuzzy = load("results/fuzzy_baseline.json")["table"]["test"]["mean"]
+    fuzzy_amazon = load("results/fuzzy_amazon.json")["table"]["test"]["mean"]
+    for got, want in zip(fuzzy, [0.822351, 0.651363, 0.753681]):
+        assert abs(got - want) < 1e-6, (got, want)
+    for got, want in zip(fuzzy_amazon, [0.911393, 0.678882, 0.825923]):
+        assert abs(got - want) < 1e-6, (got, want)
 
     print(json.dumps({
         "status": "ok",

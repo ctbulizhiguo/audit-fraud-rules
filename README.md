@@ -202,6 +202,25 @@ material units by the mean number of atypical terms per effective rule. The
 script refits nothing and touches no test set. The table is discussed in
 Section 5.10 of the manuscript.
 
+### FURIA-style fuzzy rule baseline
+
+```bash
+python code/fuzzy_baseline.py 42          # YelpChi; repeat for 7,123,2024,555
+python code/fuzzy_baseline.py merge
+python code/fuzzy_baseline_amazon.py 42   # FraudAmazon
+python code/fuzzy_baseline_amazon.py merge
+```
+
+`results/fuzzy_baseline.json` and `results/fuzzy_amazon.json` report the
+five-seed FURIA-style baseline: five fuzzy sets per feature, at most five
+antecedents per rule, at most 50 rules per class, and a decision threshold
+selected on validation to maximize G-mean. The script reproduces the
+manuscript's 40/20/40 splits and k16 selection exactly; it asserts the test
+labels and the selected features against `results/scores_5seed/*.npz` and
+`results/amazon_seed*.json` before training. Relative to the original FURIA,
+the implementation omits the IMSCI antecedent refinement; this is stated in
+the manuscript.
+
 ### Same-input L1-LR control and paired intervals
 
 ```bash

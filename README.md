@@ -406,3 +406,18 @@ per-seed scores.
   spread floor.
 - Recent SciPy versions may emit a sparse-matrix deprecation warning while
   loading the MAT files; it does not affect the saved numerical results.
+
+## Revision branch (ASOC-D-26-19881, revision-p0)
+
+The revision experiments live under `code/revision/` and write to
+`results/revision/`. They use effective Gaussian width
+`sigma_eff = sqrt(F)*sigma` (F=16), a reachable typical-profile (median)
+audit reference, support-based rule quality, a user-disjoint YelpChi split,
+and AUC/AP as primary metrics. The source code also reports zero-activation
+and mean-activation sensitivities. See `code/revision/README.md` and
+`results/revision/manifest.json` for the protocol, environment and commands.
+
+Revision outputs include the main dense/sparse results, L1 controls,
+operating-point/total-display metrics, rule audits, per-graph ablations,
+selection and threshold sensitivity, user-disjoint analyses, strict-product
+sensitivity, and corrected rule-identity stability.

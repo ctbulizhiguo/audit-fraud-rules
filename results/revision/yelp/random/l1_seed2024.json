@@ -1,0 +1,196 @@
+{
+  "dataset": "YelpChi",
+  "seed": 2024,
+  "split": "random",
+  "protocol": {
+    "C_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "selection": "same feasibility/order as sparse FIS, feature terms"
+  },
+  "split_audit": {
+    "n_train": 18381,
+    "n_val": 9191,
+    "n_test": 18382,
+    "prevalence_train": 0.145313,
+    "prevalence_val": 0.145251,
+    "prevalence_test": 0.145305,
+    "share_test_reviews_with_train_user": 0.355184,
+    "share_val_reviews_with_train_user": 0.362746,
+    "n_shared_users_train_test": 3687
+  },
+  "features": {
+    "top8": [
+      5,
+      22,
+      15,
+      3,
+      2,
+      20,
+      8,
+      21
+    ],
+    "top4": [
+      5,
+      22,
+      15,
+      3
+    ],
+    "keep": [
+      9,
+      12,
+      10,
+      11,
+      8,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      19,
+      18,
+      22
+    ],
+    "names": [
+      "RUR_nb_x6",
+      "RUR_nb_x4",
+      "RUR_nb_x23",
+      "RUR_nb_x16",
+      "deg_RUR",
+      "raw_x6",
+      "raw_x23",
+      "raw_x16",
+      "raw_x4",
+      "raw_x3",
+      "raw_x21",
+      "raw_x9",
+      "raw_x22",
+      "RSR_nb_x6",
+      "deg_RSR",
+      "RSR_nb_x4"
+    ]
+  },
+  "dense": {
+    "val": {
+      "AUC": 0.8453646441184772,
+      "AP": 0.4956646292288347,
+      "F1_macro": 0.6495844630151875,
+      "G_mean": 0.7650581828881986
+    },
+    "test": {
+      "AUC": 0.8406654371866263,
+      "AP": 0.4655450104463555,
+      "F1_macro": 0.643413071180708,
+      "G_mean": 0.7580645512074017
+    },
+    "n_effective": 16
+  },
+  "sparse": {
+    "selected": {
+      "C": 0.01,
+      "val": {
+        "AUC": 0.8421124720626713,
+        "AP": 0.4975900837716102,
+        "F1_macro": 0.6540884405121565,
+        "G_mean": 0.767132890502309
+      },
+      "material_median": 12.0,
+      "n_effective": 13,
+      "n_nonzero": 13
+    },
+    "fallback": false,
+    "n_feasible": 5,
+    "test": {
+      "AUC": 0.8359328421847247,
+      "AP": 0.4660491942488505,
+      "F1_macro": 0.6445249800331062,
+      "G_mean": 0.7560236877126815,
+      "precision": 0.3291993720565149,
+      "recall": 0.7850992137776114,
+      "n_alerts": 6370,
+      "alert_share": 0.3465346534653465
+    },
+    "candidates": [
+      {
+        "C": 0.003,
+        "val": {
+          "AUC": 0.8390808904856708,
+          "AP": 0.49533180905263735,
+          "F1_macro": 0.6526965703165901,
+          "G_mean": 0.762846229070796
+        },
+        "material_median": 9.0,
+        "n_effective": 10,
+        "n_nonzero": 10
+      },
+      {
+        "C": 0.01,
+        "val": {
+          "AUC": 0.8421124720626713,
+          "AP": 0.4975900837716102,
+          "F1_macro": 0.6540884405121565,
+          "G_mean": 0.767132890502309
+        },
+        "material_median": 12.0,
+        "n_effective": 13,
+        "n_nonzero": 13
+      },
+      {
+        "C": 0.03,
+        "val": {
+          "AUC": 0.8446732667414205,
+          "AP": 0.4972933287722651,
+          "F1_macro": 0.6502362621318712,
+          "G_mean": 0.7653028548817474
+        },
+        "material_median": 14.0,
+        "n_effective": 14,
+        "n_nonzero": 15
+      },
+      {
+        "C": 0.1,
+        "val": {
+          "AUC": 0.845312297382854,
+          "AP": 0.4964920107093967,
+          "F1_macro": 0.6495844630151875,
+          "G_mean": 0.7650581828881986
+        },
+        "material_median": 15.0,
+        "n_effective": 16,
+        "n_nonzero": 16
+      },
+      {
+        "C": 0.3,
+        "val": {
+          "AUC": 0.8453514859226374,
+          "AP": 0.49607029772974687,
+          "F1_macro": 0.6493197272428065,
+          "G_mean": 0.7653022319304321
+        },
+        "material_median": 15.0,
+        "n_effective": 16,
+        "n_nonzero": 16
+      },
+      {
+        "C": 1.0,
+        "val": {
+          "AUC": 0.8453653115631936,
+          "AP": 0.49574199173081235,
+          "F1_macro": 0.6496880344968803,
+          "G_mean": 0.7653477060439314
+        },
+        "material_median": 15.0,
+        "n_effective": 16,
+        "n_nonzero": 16
+      }
+    ]
+  }
+}

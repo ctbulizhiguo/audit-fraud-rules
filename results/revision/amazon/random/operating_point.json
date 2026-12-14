@@ -1,0 +1,471 @@
+{
+  "dataset": "amazon",
+  "split": "random",
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    555
+  ],
+  "points": {
+    "dense": {
+      "score_0.5": [
+        {
+          "n_alerts": 657,
+          "per_1000": 137.51,
+          "precision": 0.4521,
+          "recall": 0.9055,
+          "terms_median": 1892.0,
+          "terms_mean": 2008.05,
+          "total_terms_per_1000": 276117.4
+        },
+        {
+          "n_alerts": 623,
+          "per_1000": 130.39,
+          "precision": 0.4767,
+          "recall": 0.9055,
+          "terms_median": 2112.0,
+          "terms_mean": 2250.74,
+          "total_terms_per_1000": 293472.8
+        },
+        {
+          "n_alerts": 653,
+          "per_1000": 136.67,
+          "precision": 0.4579,
+          "recall": 0.9116,
+          "terms_median": 1920.0,
+          "terms_mean": 2038.74,
+          "total_terms_per_1000": 278630.0
+        },
+        {
+          "n_alerts": 649,
+          "per_1000": 135.83,
+          "precision": 0.4622,
+          "recall": 0.9146,
+          "terms_median": 2088.0,
+          "terms_mean": 2193.83,
+          "total_terms_per_1000": 297989.3
+        },
+        {
+          "n_alerts": 586,
+          "per_1000": 122.65,
+          "precision": 0.5051,
+          "recall": 0.9024,
+          "terms_median": 2264.5,
+          "terms_mean": 2420.63,
+          "total_terms_per_1000": 296879.2
+        }
+      ],
+      "base_rate": [
+        {
+          "n_alerts": 328,
+          "per_1000": 68.65,
+          "precision": 0.8171,
+          "recall": 0.8171,
+          "terms_median": 1970.0,
+          "terms_mean": 2107.82,
+          "total_terms_per_1000": 144697.6
+        },
+        {
+          "n_alerts": 328,
+          "per_1000": 68.65,
+          "precision": 0.811,
+          "recall": 0.811,
+          "terms_median": 2282.0,
+          "terms_mean": 2372.98,
+          "total_terms_per_1000": 162900.0
+        },
+        {
+          "n_alerts": 328,
+          "per_1000": 68.65,
+          "precision": 0.8232,
+          "recall": 0.8232,
+          "terms_median": 2054.5,
+          "terms_mean": 2122.67,
+          "total_terms_per_1000": 145717.2
+        },
+        {
+          "n_alerts": 328,
+          "per_1000": 68.65,
+          "precision": 0.8171,
+          "recall": 0.8171,
+          "terms_median": 2203.5,
+          "terms_mean": 2276.68,
+          "total_terms_per_1000": 156289.2
+        },
+        {
+          "n_alerts": 328,
+          "per_1000": 68.65,
+          "precision": 0.8049,
+          "recall": 0.8049,
+          "terms_median": 2376.0,
+          "terms_mean": 2543.33,
+          "total_terms_per_1000": 174594.2
+        }
+      ],
+      "top_1pct": [
+        {
+          "n_alerts": 48,
+          "per_1000": 10.05,
+          "precision": 1.0,
+          "recall": 0.1463,
+          "terms_median": 2559.5,
+          "terms_mean": 2571.71,
+          "total_terms_per_1000": 25835.5
+        },
+        {
+          "n_alerts": 48,
+          "per_1000": 10.05,
+          "precision": 1.0,
+          "recall": 0.1463,
+          "terms_median": 2812.5,
+          "terms_mean": 2830.52,
+          "total_terms_per_1000": 28435.5
+        },
+        {
+          "n_alerts": 48,
+          "per_1000": 10.05,
+          "precision": 1.0,
+          "recall": 0.1463,
+          "terms_median": 2512.5,
+          "terms_mean": 2525.29,
+          "total_terms_per_1000": 25369.2
+        },
+        {
+          "n_alerts": 48,
+          "per_1000": 10.05,
+          "precision": 1.0,
+          "recall": 0.1463,
+          "terms_median": 2817.5,
+          "terms_mean": 2818.33,
+          "total_terms_per_1000": 28313.1
+        },
+        {
+          "n_alerts": 48,
+          "per_1000": 10.05,
+          "precision": 1.0,
+          "recall": 0.1463,
+          "terms_median": 3030.5,
+          "terms_mean": 3043.0,
+          "total_terms_per_1000": 30570.1
+        }
+      ],
+      "top_5pct": [
+        {
+          "n_alerts": 239,
+          "per_1000": 50.02,
+          "precision": 0.9372,
+          "recall": 0.6829,
+          "terms_median": 2249.0,
+          "terms_mean": 2241.65,
+          "total_terms_per_1000": 112129.3
+        },
+        {
+          "n_alerts": 239,
+          "per_1000": 50.02,
+          "precision": 0.9289,
+          "recall": 0.6768,
+          "terms_median": 2492.0,
+          "terms_mean": 2492.22,
+          "total_terms_per_1000": 124663.0
+        },
+        {
+          "n_alerts": 239,
+          "per_1000": 50.02,
+          "precision": 0.9456,
+          "recall": 0.689,
+          "terms_median": 2267.0,
+          "terms_mean": 2233.8,
+          "total_terms_per_1000": 111736.7
+        },
+        {
+          "n_alerts": 239,
+          "per_1000": 50.02,
+          "precision": 0.9289,
+          "recall": 0.6768,
+          "terms_median": 2331.0,
+          "terms_mean": 2390.8,
+          "total_terms_per_1000": 119590.2
+        },
+        {
+          "n_alerts": 239,
+          "per_1000": 50.02,
+          "precision": 0.9414,
+          "recall": 0.686,
+          "terms_median": 2627.0,
+          "terms_mean": 2679.41,
+          "total_terms_per_1000": 134026.4
+        }
+      ]
+    },
+    "sparse": {
+      "score_0.5": [
+        {
+          "n_alerts": 737,
+          "per_1000": 154.25,
+          "precision": 0.4016,
+          "recall": 0.9024,
+          "terms_median": 106.0,
+          "terms_mean": 116.75,
+          "total_terms_per_1000": 18009.0
+        },
+        {
+          "n_alerts": 652,
+          "per_1000": 136.46,
+          "precision": 0.4571,
+          "recall": 0.9085,
+          "terms_median": 150.0,
+          "terms_mean": 174.93,
+          "total_terms_per_1000": 23870.9
+        },
+        {
+          "n_alerts": 768,
+          "per_1000": 160.74,
+          "precision": 0.388,
+          "recall": 0.9085,
+          "terms_median": 92.0,
+          "terms_mean": 107.25,
+          "total_terms_per_1000": 17238.6
+        },
+        {
+          "n_alerts": 626,
+          "per_1000": 131.02,
+          "precision": 0.4776,
+          "recall": 0.9116,
+          "terms_median": 192.0,
+          "terms_mean": 213.74,
+          "total_terms_per_1000": 28004.2
+        },
+        {
+          "n_alerts": 768,
+          "per_1000": 160.74,
+          "precision": 0.3971,
+          "recall": 0.9299,
+          "terms_median": 116.0,
+          "terms_mean": 140.61,
+          "total_terms_per_1000": 22600.9
+        }
+      ],
+      "base_rate": [
+        {
+          "n_alerts": 328,
+          "per_1000": 68.65,
+          "precision": 0.7774,
+          "recall": 0.7774,
+          "terms_median": 128.5,
+          "terms_mean": 127.07,
+          "total_terms_per_1000": 8723.3
+        },
+        {
+          "n_alerts": 328,
+          "per_1000": 68.65,
+          "precision": 0.8201,
+          "recall": 0.8201,
+          "terms_median": 217.0,
+          "terms_mean": 196.06,
+          "total_terms_per_1000": 13459.0
+        },
+        {
+          "n_alerts": 328,
+          "per_1000": 68.65,
+          "precision": 0.7104,
+          "recall": 0.7104,
+          "terms_median": 95.0,
+          "terms_mean": 110.8,
+          "total_terms_per_1000": 7606.1
+        },
+        {
+          "n_alerts": 328,
+          "per_1000": 68.65,
+          "precision": 0.8079,
+          "recall": 0.8079,
+          "terms_median": 232.0,
+          "terms_mean": 232.07,
+          "total_terms_per_1000": 15931.1
+        },
+        {
+          "n_alerts": 328,
+          "per_1000": 68.65,
+          "precision": 0.7652,
+          "recall": 0.7652,
+          "terms_median": 164.0,
+          "terms_mean": 160.71,
+          "total_terms_per_1000": 11032.4
+        }
+      ],
+      "top_1pct": [
+        {
+          "n_alerts": 48,
+          "per_1000": 10.05,
+          "precision": 1.0,
+          "recall": 0.1463,
+          "terms_median": 157.0,
+          "terms_mean": 149.17,
+          "total_terms_per_1000": 1498.5
+        },
+        {
+          "n_alerts": 48,
+          "per_1000": 10.05,
+          "precision": 1.0,
+          "recall": 0.1463,
+          "terms_median": 232.0,
+          "terms_mean": 229.56,
+          "total_terms_per_1000": 2306.2
+        },
+        {
+          "n_alerts": 48,
+          "per_1000": 10.05,
+          "precision": 1.0,
+          "recall": 0.1463,
+          "terms_median": 134.0,
+          "terms_mean": 147.06,
+          "total_terms_per_1000": 1477.4
+        },
+        {
+          "n_alerts": 48,
+          "per_1000": 10.05,
+          "precision": 1.0,
+          "recall": 0.1463,
+          "terms_median": 263.0,
+          "terms_mean": 270.85,
+          "total_terms_per_1000": 2721.0
+        },
+        {
+          "n_alerts": 48,
+          "per_1000": 10.05,
+          "precision": 0.9792,
+          "recall": 0.1433,
+          "terms_median": 195.0,
+          "terms_mean": 192.69,
+          "total_terms_per_1000": 1935.7
+        }
+      ],
+      "top_5pct": [
+        {
+          "n_alerts": 239,
+          "per_1000": 50.02,
+          "precision": 0.9121,
+          "recall": 0.6646,
+          "terms_median": 142.0,
+          "terms_mean": 138.53,
+          "total_terms_per_1000": 6929.5
+        },
+        {
+          "n_alerts": 239,
+          "per_1000": 50.02,
+          "precision": 0.9331,
+          "recall": 0.6799,
+          "terms_median": 217.0,
+          "terms_mean": 211.14,
+          "total_terms_per_1000": 10561.5
+        },
+        {
+          "n_alerts": 239,
+          "per_1000": 50.02,
+          "precision": 0.8619,
+          "recall": 0.628,
+          "terms_median": 134.0,
+          "terms_mean": 125.83,
+          "total_terms_per_1000": 6294.1
+        },
+        {
+          "n_alerts": 239,
+          "per_1000": 50.02,
+          "precision": 0.9247,
+          "recall": 0.6738,
+          "terms_median": 263.0,
+          "terms_mean": 250.18,
+          "total_terms_per_1000": 12514.4
+        },
+        {
+          "n_alerts": 239,
+          "per_1000": 50.02,
+          "precision": 0.8912,
+          "recall": 0.6494,
+          "terms_median": 180.0,
+          "terms_mean": 174.37,
+          "total_terms_per_1000": 8722.1
+        }
+      ]
+    }
+  },
+  "summary": {
+    "dense": {
+      "score_0.5": {
+        "n_alerts": 633.6,
+        "per_1000": 132.61,
+        "precision": 0.4708,
+        "recall": 0.9079,
+        "terms_median": 2055.3,
+        "terms_mean": 2182.398,
+        "total_terms_per_1000": 288617.74
+      },
+      "base_rate": {
+        "n_alerts": 328.0,
+        "per_1000": 68.65,
+        "precision": 0.8147,
+        "recall": 0.8147,
+        "terms_median": 2177.2,
+        "terms_mean": 2284.696,
+        "total_terms_per_1000": 156839.64
+      },
+      "top_1pct": {
+        "n_alerts": 48.0,
+        "per_1000": 10.05,
+        "precision": 1.0,
+        "recall": 0.1463,
+        "terms_median": 2746.5,
+        "terms_mean": 2757.77,
+        "total_terms_per_1000": 27704.68
+      },
+      "top_5pct": {
+        "n_alerts": 239.0,
+        "per_1000": 50.02,
+        "precision": 0.9364,
+        "recall": 0.6823,
+        "terms_median": 2393.2,
+        "terms_mean": 2407.576,
+        "total_terms_per_1000": 120429.12
+      }
+    },
+    "sparse": {
+      "score_0.5": {
+        "n_alerts": 710.2,
+        "per_1000": 148.642,
+        "precision": 0.4243,
+        "recall": 0.9122,
+        "terms_median": 131.2,
+        "terms_mean": 150.656,
+        "total_terms_per_1000": 21944.72
+      },
+      "base_rate": {
+        "n_alerts": 328.0,
+        "per_1000": 68.65,
+        "precision": 0.7762,
+        "recall": 0.7762,
+        "terms_median": 167.3,
+        "terms_mean": 165.342,
+        "total_terms_per_1000": 11350.38
+      },
+      "top_1pct": {
+        "n_alerts": 48.0,
+        "per_1000": 10.05,
+        "precision": 0.9958,
+        "recall": 0.1457,
+        "terms_median": 196.2,
+        "terms_mean": 197.866,
+        "total_terms_per_1000": 1987.76
+      },
+      "top_5pct": {
+        "n_alerts": 239.0,
+        "per_1000": 50.02,
+        "precision": 0.9046,
+        "recall": 0.6591,
+        "terms_median": 187.2,
+        "terms_mean": 180.01,
+        "total_terms_per_1000": 9004.32
+      }
+    }
+  }
+}

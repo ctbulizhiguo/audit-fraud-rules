@@ -1,0 +1,29 @@
+{
+  "protocol": "revision-p0",
+  "seeds": [
+    42,
+    7,
+    123,
+    2024,
+    555
+  ],
+  "python": "3.13.3",
+  "numpy": "2.2.4",
+  "scipy": "1.15.2",
+  "sklearn": "1.6.1",
+  "effective_width": "sigma_eff = sqrt(F)*sigma, F=16",
+  "primary_reference": "coordinate-wise median of training inputs (typical profile)",
+  "secondary_references": [
+    "zero activation",
+    "mean training activation"
+  ],
+  "main_metrics": [
+    "AUC",
+    "AP"
+  ],
+  "selection": "validation-governed burden-first with AUC/G-mean tolerances; all 18 C/gamma candidates",
+  "folds": "40/20/40; YelpChi user-disjoint by R-U-R connected components (StratifiedGroupKFold 5 folds)",
+  "notes": "Baseline rows not rerun in this revision remain submitted-run context values.",
+  "code": "code/revision/",
+  "results": "results/revision/"
+}

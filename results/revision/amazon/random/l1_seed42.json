@@ -1,0 +1,193 @@
+{
+  "dataset": "FraudAmazon",
+  "seed": 42,
+  "split": "random",
+  "protocol": {
+    "C_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "selection": "same feasibility/order as sparse FIS, feature terms"
+  },
+  "split_audit": {
+    "n_train": 4777,
+    "n_val": 2389,
+    "n_test": 4778,
+    "prevalence_train": 0.068872,
+    "prevalence_val": 0.068648,
+    "prevalence_test": 0.068648
+  },
+  "features": {
+    "top8": [
+      19,
+      15,
+      18,
+      16,
+      12,
+      7,
+      13,
+      17
+    ],
+    "top4": [
+      19,
+      15,
+      18,
+      16
+    ],
+    "keep": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      21,
+      20,
+      22,
+      7,
+      19,
+      18,
+      14,
+      17,
+      15
+    ],
+    "names": [
+      "raw_x20",
+      "raw_x16",
+      "raw_x19",
+      "raw_x17",
+      "raw_x13",
+      "raw_x8",
+      "raw_x14",
+      "UVU_nb_x19",
+      "UVU_nb_x16",
+      "UVU_nb_x17",
+      "raw_x18",
+      "UVU_nb_x20",
+      "deg_UVU",
+      "USU_nb_x20",
+      "USU_nb_x17",
+      "USU_nb_x16"
+    ]
+  },
+  "dense": {
+    "val": {
+      "AUC": 0.9806303096738832,
+      "AP": 0.8757906009937948,
+      "F1_macro": 0.8407646583185822,
+      "G_mean": 0.9299705173059909
+    },
+    "test": {
+      "AUC": 0.9617569882159495,
+      "AP": 0.8497255223551562,
+      "F1_macro": 0.8182115951091875,
+      "G_mean": 0.9177716170294974
+    },
+    "n_effective": 16
+  },
+  "sparse": {
+    "selected": {
+      "C": 0.1,
+      "val": {
+        "AUC": 0.9807262263633872,
+        "AP": 0.873296615875073,
+        "F1_macro": 0.8308352589829867,
+        "G_mean": 0.9221803253594882
+      },
+      "material_median": 12.0,
+      "n_effective": 13,
+      "n_nonzero": 13
+    },
+    "fallback": false,
+    "n_feasible": 3,
+    "test": {
+      "AUC": 0.9615795423403674,
+      "AP": 0.8537311981097478,
+      "F1_macro": 0.8166398035152352,
+      "G_mean": 0.9132786155069768,
+      "precision": 0.5350553505535055,
+      "recall": 0.8841463414634146,
+      "n_alerts": 542,
+      "alert_share": 0.11343658434491419
+    },
+    "candidates": [
+      {
+        "C": 0.003,
+        "val": {
+          "AUC": 0.972060838585914,
+          "AP": 0.84167050133039,
+          "F1_macro": 0.8841078108293279,
+          "G_mean": 0.8920018531994558
+        },
+        "material_median": 3.0,
+        "n_effective": 3,
+        "n_nonzero": 3
+      },
+      {
+        "C": 0.01,
+        "val": {
+          "AUC": 0.9734420389147711,
+          "AP": 0.8456438891401783,
+          "F1_macro": 0.8542835732459656,
+          "G_mean": 0.8868794848277786
+        },
+        "material_median": 3.0,
+        "n_effective": 3,
+        "n_nonzero": 3
+      },
+      {
+        "C": 0.03,
+        "val": {
+          "AUC": 0.9810879693066593,
+          "AP": 0.8750948213834885,
+          "F1_macro": 0.8450942976768313,
+          "G_mean": 0.9084964797171955
+        },
+        "material_median": 7.0,
+        "n_effective": 7,
+        "n_nonzero": 7
+      },
+      {
+        "C": 0.1,
+        "val": {
+          "AUC": 0.9807262263633872,
+          "AP": 0.873296615875073,
+          "F1_macro": 0.8308352589829867,
+          "G_mean": 0.9221803253594882
+        },
+        "material_median": 12.0,
+        "n_effective": 13,
+        "n_nonzero": 13
+      },
+      {
+        "C": 0.3,
+        "val": {
+          "AUC": 0.9807974787613044,
+          "AP": 0.8758224435851639,
+          "F1_macro": 0.83719921037869,
+          "G_mean": 0.9264068501254948
+        },
+        "material_median": 14.0,
+        "n_effective": 14,
+        "n_nonzero": 14
+      },
+      {
+        "C": 1.0,
+        "val": {
+          "AUC": 0.9805946834749246,
+          "AP": 0.875980774254987,
+          "F1_macro": 0.839804023012631,
+          "G_mean": 0.9297509516041216
+        },
+        "material_median": 15.0,
+        "n_effective": 15,
+        "n_nonzero": 15
+      }
+    ]
+  }
+}

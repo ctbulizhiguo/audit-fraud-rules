@@ -1,0 +1,20 @@
+{
+  "dataset": "FraudAmazon",
+  "seed": 555,
+  "split": "random",
+  "variant": "strict product at base width; log-sum-exp normalized firing strengths",
+  "selected_C": 10.0,
+  "val_AUC": 0.9461578514661552,
+  "test": {
+    "AUC": 0.9445827624006577,
+    "AP": 0.7386478767108692,
+    "F1_macro": 0.7994624579169369,
+    "G_mean": 0.8578646525685798,
+    "precision": 0.5347368421052632,
+    "recall": 0.774390243902439,
+    "n_alerts": 475,
+    "alert_share": 0.09941398074508162
+  },
+  "n_rules": 914,
+  "note": "sensitivity only; rule base learned at base width (not the 4x effective width)"
+}

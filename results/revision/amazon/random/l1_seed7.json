@@ -1,0 +1,193 @@
+{
+  "dataset": "FraudAmazon",
+  "seed": 7,
+  "split": "random",
+  "protocol": {
+    "C_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "selection": "same feasibility/order as sparse FIS, feature terms"
+  },
+  "split_audit": {
+    "n_train": 4777,
+    "n_val": 2389,
+    "n_test": 4778,
+    "prevalence_train": 0.068872,
+    "prevalence_val": 0.068648,
+    "prevalence_test": 0.068648
+  },
+  "features": {
+    "top8": [
+      19,
+      18,
+      15,
+      16,
+      12,
+      7,
+      13,
+      17
+    ],
+    "top4": [
+      19,
+      18,
+      15,
+      16
+    ],
+    "keep": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      20,
+      21,
+      22,
+      7,
+      18,
+      19,
+      14,
+      17,
+      16
+    ],
+    "names": [
+      "raw_x20",
+      "raw_x19",
+      "raw_x16",
+      "raw_x17",
+      "raw_x13",
+      "raw_x8",
+      "raw_x14",
+      "UVU_nb_x19",
+      "UVU_nb_x16",
+      "UVU_nb_x17",
+      "raw_x18",
+      "deg_UVU",
+      "UVU_nb_x20",
+      "USU_nb_x20",
+      "USU_nb_x17",
+      "USU_nb_x16"
+    ]
+  },
+  "dense": {
+    "val": {
+      "AUC": 0.9686544258701013,
+      "AP": 0.8560749327208996,
+      "F1_macro": 0.830533555269978,
+      "G_mean": 0.9138020879602635
+    },
+    "test": {
+      "AUC": 0.9713089202521239,
+      "AP": 0.8649318767180364,
+      "F1_macro": 0.8202833364896998,
+      "G_mean": 0.9210083450266127
+    },
+    "n_effective": 15
+  },
+  "sparse": {
+    "selected": {
+      "C": 0.03,
+      "val": {
+        "AUC": 0.9650095916689504,
+        "AP": 0.8508849941011243,
+        "F1_macro": 0.841595940701862,
+        "G_mean": 0.9020302304165675
+      },
+      "material_median": 8.0,
+      "n_effective": 8,
+      "n_nonzero": 8
+    },
+    "fallback": false,
+    "n_feasible": 4,
+    "test": {
+      "AUC": 0.9705439846533297,
+      "AP": 0.8660540700206422,
+      "F1_macro": 0.8288166369462019,
+      "G_mean": 0.9175719057638976,
+      "precision": 0.5617760617760618,
+      "recall": 0.8871951219512195,
+      "n_alerts": 518,
+      "alert_share": 0.10841356215989954
+    },
+    "candidates": [
+      {
+        "C": 0.003,
+        "val": {
+          "AUC": 0.9551959440942723,
+          "AP": 0.8116696896152282,
+          "F1_macro": 0.8794955863808323,
+          "G_mean": 0.8696017364571719
+        },
+        "material_median": 2.0,
+        "n_effective": 2,
+        "n_nonzero": 2
+      },
+      {
+        "C": 0.01,
+        "val": {
+          "AUC": 0.9546341463414635,
+          "AP": 0.8172814450657802,
+          "F1_macro": 0.8516457803172164,
+          "G_mean": 0.8712578043771738
+        },
+        "material_median": 3.0,
+        "n_effective": 3,
+        "n_nonzero": 3
+      },
+      {
+        "C": 0.03,
+        "val": {
+          "AUC": 0.9650095916689504,
+          "AP": 0.8508849941011243,
+          "F1_macro": 0.841595940701862,
+          "G_mean": 0.9020302304165675
+        },
+        "material_median": 8.0,
+        "n_effective": 8,
+        "n_nonzero": 8
+      },
+      {
+        "C": 0.1,
+        "val": {
+          "AUC": 0.9675198684571115,
+          "AP": 0.8568408443932554,
+          "F1_macro": 0.8365313860097814,
+          "G_mean": 0.9123434180554872
+        },
+        "material_median": 9.0,
+        "n_effective": 9,
+        "n_nonzero": 9
+      },
+      {
+        "C": 0.3,
+        "val": {
+          "AUC": 0.9686873115922171,
+          "AP": 0.8591049529608722,
+          "F1_macro": 0.8326576947195674,
+          "G_mean": 0.9114839327793938
+        },
+        "material_median": 12.0,
+        "n_effective": 12,
+        "n_nonzero": 12
+      },
+      {
+        "C": 1.0,
+        "val": {
+          "AUC": 0.9685557687037545,
+          "AP": 0.8575230523589769,
+          "F1_macro": 0.8295893507747685,
+          "G_mean": 0.91358613567367
+        },
+        "material_median": 15.0,
+        "n_effective": 15,
+        "n_nonzero": 16
+      }
+    ]
+  }
+}

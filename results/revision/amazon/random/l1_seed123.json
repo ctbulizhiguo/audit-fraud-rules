@@ -1,0 +1,193 @@
+{
+  "dataset": "FraudAmazon",
+  "seed": 123,
+  "split": "random",
+  "protocol": {
+    "C_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "selection": "same feasibility/order as sparse FIS, feature terms"
+  },
+  "split_audit": {
+    "n_train": 4777,
+    "n_val": 2389,
+    "n_test": 4778,
+    "prevalence_train": 0.068872,
+    "prevalence_val": 0.068648,
+    "prevalence_test": 0.068648
+  },
+  "features": {
+    "top8": [
+      19,
+      15,
+      18,
+      12,
+      16,
+      7,
+      13,
+      17
+    ],
+    "top4": [
+      19,
+      15,
+      18,
+      12
+    ],
+    "keep": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      21,
+      22,
+      5,
+      20,
+      6,
+      7,
+      19,
+      18,
+      14,
+      17,
+      15
+    ],
+    "names": [
+      "raw_x20",
+      "raw_x16",
+      "raw_x19",
+      "raw_x13",
+      "raw_x17",
+      "UVU_nb_x19",
+      "UVU_nb_x13",
+      "raw_x8",
+      "UVU_nb_x16",
+      "raw_x14",
+      "raw_x18",
+      "UVU_nb_x20",
+      "deg_UVU",
+      "USU_nb_x20",
+      "USU_nb_x13",
+      "USU_nb_x16"
+    ]
+  },
+  "dense": {
+    "val": {
+      "AUC": 0.9827432173198136,
+      "AP": 0.8918761067995107,
+      "F1_macro": 0.841606229423619,
+      "G_mean": 0.921863781104659
+    },
+    "test": {
+      "AUC": 0.9803857221156481,
+      "AP": 0.8775946231790228,
+      "F1_macro": 0.8407652025013125,
+      "G_mean": 0.9202838934292743
+    },
+    "n_effective": 15
+  },
+  "sparse": {
+    "selected": {
+      "C": 0.03,
+      "val": {
+        "AUC": 0.982521238695533,
+        "AP": 0.8919696999664745,
+        "F1_macro": 0.861673164177198,
+        "G_mean": 0.9146953482766531
+      },
+      "material_median": 7.0,
+      "n_effective": 7,
+      "n_nonzero": 7
+    },
+    "fallback": false,
+    "n_feasible": 4,
+    "test": {
+      "AUC": 0.976493559879419,
+      "AP": 0.8691015715953877,
+      "F1_macro": 0.847447976562477,
+      "G_mean": 0.9017753720272901,
+      "precision": 0.6266968325791855,
+      "recall": 0.8445121951219512,
+      "n_alerts": 442,
+      "alert_share": 0.09250732524068649
+    },
+    "candidates": [
+      {
+        "C": 0.003,
+        "val": {
+          "AUC": 0.9752069060016443,
+          "AP": 0.8634839951319141,
+          "F1_macro": 0.882845065173256,
+          "G_mean": 0.8978598835633927
+        },
+        "material_median": 3.0,
+        "n_effective": 3,
+        "n_nonzero": 3
+      },
+      {
+        "C": 0.01,
+        "val": {
+          "AUC": 0.9798629761578515,
+          "AP": 0.8787838870873926,
+          "F1_macro": 0.8737158196750023,
+          "G_mean": 0.8993161434654146
+        },
+        "material_median": 3.0,
+        "n_effective": 3,
+        "n_nonzero": 3
+      },
+      {
+        "C": 0.03,
+        "val": {
+          "AUC": 0.982521238695533,
+          "AP": 0.8919696999664745,
+          "F1_macro": 0.861673164177198,
+          "G_mean": 0.9146953482766531
+        },
+        "material_median": 7.0,
+        "n_effective": 7,
+        "n_nonzero": 7
+      },
+      {
+        "C": 0.1,
+        "val": {
+          "AUC": 0.9827021101671691,
+          "AP": 0.8936012617201382,
+          "F1_macro": 0.8492519676005599,
+          "G_mean": 0.9178955281527985
+        },
+        "material_median": 12.0,
+        "n_effective": 12,
+        "n_nonzero": 12
+      },
+      {
+        "C": 0.3,
+        "val": {
+          "AUC": 0.9828144697177308,
+          "AP": 0.8939149903622724,
+          "F1_macro": 0.8465683998936357,
+          "G_mean": 0.9229481995258171
+        },
+        "material_median": 13.0,
+        "n_effective": 13,
+        "n_nonzero": 13
+      },
+      {
+        "C": 1.0,
+        "val": {
+          "AUC": 0.982718553028227,
+          "AP": 0.8922350766197972,
+          "F1_macro": 0.841606229423619,
+          "G_mean": 0.921863781104659
+        },
+        "material_median": 14.0,
+        "n_effective": 14,
+        "n_nonzero": 15
+      }
+    ]
+  }
+}

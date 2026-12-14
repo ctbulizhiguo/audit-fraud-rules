@@ -1,0 +1,196 @@
+{
+  "dataset": "YelpChi",
+  "seed": 123,
+  "split": "user_disjoint",
+  "protocol": {
+    "C_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "selection": "same feasibility/order as sparse FIS, feature terms"
+  },
+  "split_audit": {
+    "n_train": 18229,
+    "n_val": 9287,
+    "n_test": 18438,
+    "prevalence_train": 0.146141,
+    "prevalence_val": 0.143534,
+    "prevalence_test": 0.145352,
+    "share_test_reviews_with_train_user": 0.0,
+    "share_val_reviews_with_train_user": 0.0,
+    "n_shared_users_train_test": 0
+  },
+  "features": {
+    "top8": [
+      5,
+      22,
+      20,
+      15,
+      21,
+      2,
+      8,
+      3
+    ],
+    "top4": [
+      5,
+      22,
+      20,
+      15
+    ],
+    "keep": [
+      9,
+      10,
+      12,
+      11,
+      8,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      19,
+      18,
+      22
+    ],
+    "names": [
+      "RUR_nb_x6",
+      "RUR_nb_x23",
+      "RUR_nb_x16",
+      "RUR_nb_x21",
+      "deg_RUR",
+      "raw_x6",
+      "raw_x23",
+      "raw_x21",
+      "raw_x16",
+      "raw_x22",
+      "raw_x3",
+      "raw_x9",
+      "raw_x4",
+      "RSR_nb_x6",
+      "deg_RSR",
+      "RSR_nb_x16"
+    ]
+  },
+  "dense": {
+    "val": {
+      "AUC": 0.8459000279363278,
+      "AP": 0.4834415986277624,
+      "F1_macro": 0.6476920320797018,
+      "G_mean": 0.7633406117006685
+    },
+    "test": {
+      "AUC": 0.8418014161960853,
+      "AP": 0.4728758989917561,
+      "F1_macro": 0.6472441206597135,
+      "G_mean": 0.7593275644661408
+    },
+    "n_effective": 16
+  },
+  "sparse": {
+    "selected": {
+      "C": 0.01,
+      "val": {
+        "AUC": 0.8431073854709592,
+        "AP": 0.4830467064552305,
+        "F1_macro": 0.6517269511323984,
+        "G_mean": 0.7628298432308628
+      },
+      "material_median": 12.0,
+      "n_effective": 13,
+      "n_nonzero": 14
+    },
+    "fallback": false,
+    "n_feasible": 5,
+    "test": {
+      "AUC": 0.8390230359182638,
+      "AP": 0.4763258509926661,
+      "F1_macro": 0.6504161247623588,
+      "G_mean": 0.7592216866433482,
+      "precision": 0.33589743589743587,
+      "recall": 0.7820895522388059,
+      "n_alerts": 6240,
+      "alert_share": 0.33843150016270745
+    },
+    "candidates": [
+      {
+        "C": 0.003,
+        "val": {
+          "AUC": 0.8397184787773508,
+          "AP": 0.4758704642488266,
+          "F1_macro": 0.6521602013757536,
+          "G_mean": 0.7608663968456864
+        },
+        "material_median": 10.0,
+        "n_effective": 10,
+        "n_nonzero": 10
+      },
+      {
+        "C": 0.01,
+        "val": {
+          "AUC": 0.8431073854709592,
+          "AP": 0.4830467064552305,
+          "F1_macro": 0.6517269511323984,
+          "G_mean": 0.7628298432308628
+        },
+        "material_median": 12.0,
+        "n_effective": 13,
+        "n_nonzero": 14
+      },
+      {
+        "C": 0.03,
+        "val": {
+          "AUC": 0.8454016163080247,
+          "AP": 0.4852165618083393,
+          "F1_macro": 0.6499674730191898,
+          "G_mean": 0.7656000214051238
+        },
+        "material_median": 13.0,
+        "n_effective": 14,
+        "n_nonzero": 14
+      },
+      {
+        "C": 0.1,
+        "val": {
+          "AUC": 0.8457177627321087,
+          "AP": 0.483889788046843,
+          "F1_macro": 0.6466327304562594,
+          "G_mean": 0.7619361493182698
+        },
+        "material_median": 14.0,
+        "n_effective": 15,
+        "n_nonzero": 15
+      },
+      {
+        "C": 0.3,
+        "val": {
+          "AUC": 0.8457598275606115,
+          "AP": 0.48336741062509025,
+          "F1_macro": 0.6469120126878256,
+          "G_mean": 0.7621333122532088
+        },
+        "material_median": 15.0,
+        "n_effective": 16,
+        "n_nonzero": 16
+      },
+      {
+        "C": 1.0,
+        "val": {
+          "AUC": 0.8458878612034201,
+          "AP": 0.48345500190306445,
+          "F1_macro": 0.6476920320797018,
+          "G_mean": 0.7633406117006685
+        },
+        "material_median": 16.0,
+        "n_effective": 16,
+        "n_nonzero": 16
+      }
+    ]
+  }
+}

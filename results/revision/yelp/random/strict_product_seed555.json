@@ -1,0 +1,20 @@
+{
+  "dataset": "YelpChi",
+  "seed": 555,
+  "split": "random",
+  "variant": "strict product at base width; log-sum-exp normalized firing strengths",
+  "selected_C": 1.0,
+  "val_AUC": 0.827297869135068,
+  "test": {
+    "AUC": 0.8236198119053292,
+    "AP": 0.44239368177236693,
+    "F1_macro": 0.656955332377928,
+    "G_mean": 0.7441904780725009,
+    "precision": 0.34603631134280066,
+    "recall": 0.7207038562336203,
+    "n_alerts": 5563,
+    "alert_share": 0.30263301055380265
+  },
+  "n_rules": 2000,
+  "note": "sensitivity only; rule base learned at base width (not the 4x effective width)"
+}

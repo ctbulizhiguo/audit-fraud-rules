@@ -10,13 +10,13 @@
   ],
   "totals": {
     "recovered": 27,
-    "fallback": 0,
+    "fallback": 3,
     "n": 45
   },
   "per_seed": {
     "42": {
       "recovered": 6,
-      "fallback": 0,
+      "fallback": 3,
       "rows": [
         {
           "auc_tol": 0.0,
@@ -26,7 +26,7 @@
             "gamma": 0.0
           },
           "baseline_recovered": false,
-          "fallback": false
+          "fallback": true
         },
         {
           "auc_tol": 0.0,
@@ -36,7 +36,7 @@
             "gamma": 0.0
           },
           "baseline_recovered": false,
-          "fallback": false
+          "fallback": true
         },
         {
           "auc_tol": 0.0,
@@ -46,7 +46,7 @@
             "gamma": 0.0
           },
           "baseline_recovered": false,
-          "fallback": false
+          "fallback": true
         },
         {
           "auc_tol": 0.005,

@@ -4,10 +4,10 @@
   "split": "random",
   "variant": "strict product at base width; log-sum-exp normalized firing strengths",
   "selected_C": 1.0,
-  "val_AUC": 0.8331630395813787,
+  "val_AUC": 0.8331631349306239,
   "test": {
-    "AUC": 0.8173773899635738,
-    "AP": 0.4400621022629202,
+    "AUC": 0.8173773661336704,
+    "AP": 0.44006197764567523,
     "F1_macro": 0.6506112021655224,
     "G_mean": 0.7398812796291343,
     "precision": 0.3380801687763713,

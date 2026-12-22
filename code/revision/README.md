@@ -6,6 +6,12 @@ It uses the public data in `replication/data/` and writes to
 
 ## Protocol (frozen)
 
+- Numeric threads are pinned to 1 (`OMP/MKL/OPENBLAS/NUMEXPR`), with
+  `OMP_DYNAMIC=FALSE`, before NumPy/SciPy/scikit-learn import. This is required:
+  scikit-learn 1.6.1 KMeans can return different membership centres for the
+  same random_state under the default thread count. The pinned rerun is the
+  source of all numbers in the current revision.
+
 - Effective membership width: `sigma_eff = sqrt(F) * sigma` (F=16), product t-norm.
 - Primary audit reference: coordinate-wise median of the training input
   (typical profile). Raw zero-activation and mean training activation are also
@@ -54,7 +60,7 @@ precheck from the first assessment is kept separately under
 directory contains per-seed JSON/NPZ outputs and aggregate summaries. The
 environment used for the revision results is recorded in
 `results/revision/manifest.json` (Python 3.13.3, numpy 2.2.4, scipy 1.15.2,
-scikit-learn 1.6.1). Baseline AUC rows that were not rerun in this revision
+scikit-learn 1.6.1). The manifest also records the pinned thread settings. Baseline AUC rows that were not rerun in this revision
 remain submitted-run context values and are documented as such.
 
 The first-round memo is in

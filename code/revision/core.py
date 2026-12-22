@@ -21,6 +21,17 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
+# Pin numeric thread pools before NumPy/SciPy/scikit-learn import.  Without
+# this, KMeans (scikit-learn 1.6.1) can return different centres for the same
+# random_state under the default OpenMP thread count, which breaks
+# reproducibility of the FIS results.
+import os as _os
+for _var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+             "NUMEXPR_NUM_THREADS"):
+    _os.environ[_var] = "1"
+_os.environ["OMP_DYNAMIC"] = "FALSE"
+del _os, _var
+
 import numpy as np
 import scipy.io as sio
 import scipy.sparse as sp
@@ -352,9 +363,8 @@ def alpha_shrunk_stats(n0: np.ndarray, n1: np.ndarray, base_rate: float,
     raw_kappa = np.divide(np.abs(n1 - n0), n, out=np.zeros_like(n),
                           where=n > 0)
     shrunk_c = (n1 + alpha * base_rate) / (n + alpha)
-    # shrink raw confidence toward the base-rate cell confidence |2*pi-1|
-    base_kappa = abs(2 * base_rate - 1)
-    shrunk_kappa = (n * raw_kappa + alpha * base_kappa) / (n + alpha)
+    # confidence implied by the Beta-shrunk posterior consequent
+    shrunk_kappa = np.abs(2 * shrunk_c - 1)
     return shrunk_c, shrunk_kappa, raw_c
 
 

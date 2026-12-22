@@ -20,6 +20,17 @@ import sys
 import time
 import warnings
 
+# Pin numeric thread pools before NumPy/SciPy/scikit-learn import.  Without
+# this, KMeans (scikit-learn 1.6.1) can return different centres for the same
+# random_state under the default OpenMP thread count, which breaks
+# reproducibility of the FIS results.
+import os as _os
+for _var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+             "NUMEXPR_NUM_THREADS"):
+    _os.environ[_var] = "1"
+_os.environ["OMP_DYNAMIC"] = "FALSE"
+del _os, _var
+
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

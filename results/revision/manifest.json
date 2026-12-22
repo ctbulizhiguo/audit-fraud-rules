@@ -23,7 +23,14 @@
   ],
   "selection": "validation-governed burden-first with AUC/G-mean tolerances; all 18 C/gamma candidates",
   "folds": "40/20/40; YelpChi user-disjoint by R-U-R connected components (StratifiedGroupKFold 5 folds)",
-  "notes": "Baseline rows not rerun in this revision remain submitted-run context values.",
+  "notes": "All revision results were rerun after pinning numeric threads to one. Baseline rows not rerun remain submitted-run context values. KMeans membership fitting is thread-sensitive in scikit-learn 1.6.1; the earlier unpinned run was not exactly reproducible.",
   "code": "code/revision/",
-  "results": "results/revision/"
+  "results": "results/revision/",
+  "thread_pinning": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_DYNAMIC": "FALSE"
+  }
 }

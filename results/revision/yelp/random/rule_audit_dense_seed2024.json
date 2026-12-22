@@ -170,21 +170,21 @@
   },
   "profile_shrunk_alpha1": {
     "n_rules": 2000,
-    "n_confident_fraud": 110,
+    "n_confident_fraud": 96,
     "n_confident_nonfraud": 1635,
-    "share_graph_high_confident_fraud": 0.9091,
+    "share_graph_high_confident_fraud": 0.9167,
     "share_graph_high_confident_nonfraud": 0.956,
     "share_graph_high_all_rules": 0.943,
-    "graph_term_low_share_confident_fraud": 0.6341,
-    "graph_term_mid_share_confident_fraud": 0.1625,
-    "graph_term_high_share_confident_fraud": 0.2034
+    "graph_term_low_share_confident_fraud": 0.6289,
+    "graph_term_mid_share_confident_fraud": 0.168,
+    "graph_term_high_share_confident_fraud": 0.2031
   },
   "profile_shrunk_alpha5": {
     "n_rules": 2000,
     "n_confident_fraud": 0,
-    "n_confident_nonfraud": 1930,
+    "n_confident_nonfraud": 1852,
     "share_graph_high_confident_fraud": 0.0,
-    "share_graph_high_confident_nonfraud": 0.9477,
+    "share_graph_high_confident_nonfraud": 0.9476,
     "share_graph_high_all_rules": 0.943
   },
   "support": {

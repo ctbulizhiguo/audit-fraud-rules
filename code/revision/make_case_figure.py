@@ -6,6 +6,17 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+# Pin numeric thread pools before NumPy/SciPy/scikit-learn import.  Without
+# this, KMeans (scikit-learn 1.6.1) can return different centres for the same
+# random_state under the default OpenMP thread count, which breaks
+# reproducibility of the FIS results.
+import os as _os
+for _var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+             "NUMEXPR_NUM_THREADS"):
+    _os.environ[_var] = "1"
+_os.environ["OMP_DYNAMIC"] = "FALSE"
+del _os, _var
+
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -52,13 +63,14 @@ def main(dataset="yelp", seed=42):
             ax.set_yticklabels(labels)
             ax.invert_yaxis()
             ax.axvline(0, color="black", lw=0.6)
-            ax.set_title(("typical" if row_i == 0 else "borderline") +
-                         (f" (p={p[ii]:.3f})" if head == "sparse" else
-                          f" (p={p[ii]:.3f})"), fontsize=10)
+            row_label = "typical" if row_i == 0 else "borderline"
+            head_label = "Dense" if head == "dense" else "Sparse"
+            ax.set_title(f"{head_label} head — {row_label} (p={p[ii]:.3f})",
+                         fontsize=10)
             if row_i == 1:
                 ax.set_xlabel("logit contribution")
             if col == 0:
-                ax.set_ylabel(f"{head}\n" if row_i == 0 else "")
+                ax.set_ylabel(row_label.capitalize(), fontsize=10)
     fig.suptitle("Typical-profile decomposition (YelpChi, seed 42)", fontsize=12)
     fig.tight_layout(rect=[0, 0, 1, 0.97])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

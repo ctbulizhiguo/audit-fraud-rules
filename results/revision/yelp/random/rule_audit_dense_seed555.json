@@ -7,8 +7,8 @@
     "C": 1.0,
     "R_cap": 2000,
     "val": {
-      "AUC": 0.8394128488828883,
-      "AP": 0.47501168576300856,
+      "AUC": 0.8394180454167526,
+      "AP": 0.47501968875581263,
       "F1_macro": 0.6415608266765287,
       "G_mean": 0.7580331239160059
     }
@@ -63,7 +63,7 @@
       "c_raw": 1.0,
       "c_shrunk": 0.715,
       "kappa_raw": 1.0,
-      "kappa_shrunk": 0.903,
+      "kappa_shrunk": 0.43,
       "support": 2,
       "coverage_percent": 0.0109,
       "mean_firing": 0.0609,
@@ -170,21 +170,21 @@
   },
   "profile_shrunk_alpha1": {
     "n_rules": 2000,
-    "n_confident_fraud": 106,
+    "n_confident_fraud": 92,
     "n_confident_nonfraud": 1640,
-    "share_graph_high_confident_fraud": 0.8962,
+    "share_graph_high_confident_fraud": 0.9022,
     "share_graph_high_confident_nonfraud": 0.9067,
     "share_graph_high_all_rules": 0.89,
-    "graph_term_low_share_confident_fraud": 0.645,
-    "graph_term_mid_share_confident_fraud": 0.1368,
-    "graph_term_high_share_confident_fraud": 0.2182
+    "graph_term_low_share_confident_fraud": 0.6427,
+    "graph_term_mid_share_confident_fraud": 0.1359,
+    "graph_term_high_share_confident_fraud": 0.2215
   },
   "profile_shrunk_alpha5": {
     "n_rules": 2000,
     "n_confident_fraud": 0,
-    "n_confident_nonfraud": 1927,
+    "n_confident_nonfraud": 1861,
     "share_graph_high_confident_fraud": 0.0,
-    "share_graph_high_confident_nonfraud": 0.8905,
+    "share_graph_high_confident_nonfraud": 0.8909,
     "share_graph_high_all_rules": 0.89
   },
   "support": {

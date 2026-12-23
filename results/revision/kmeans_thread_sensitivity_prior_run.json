@@ -1,0 +1,15 @@
+{
+  "seed": 123,
+  "split": "user_disjoint",
+  "in_process_max_abs_centers": 0.5713035091623975,
+  "in_process_max_abs_sigmas": 0.07062467057701549,
+  "default_threads_two_subprocess_runs": [
+    "42.17528663395579 3.783247624159308",
+    "42.74659014311819 3.7832476241593085"
+  ],
+  "thread_pinned_two_subprocess_runs": [
+    "43.348118446404996 3.783247624159308",
+    "43.348118446404996 3.783247624159308"
+  ],
+  "interpretation": "Repeated KMeans fits with the same random_state differ unless the numeric thread count is pinned; the revision results therefore are not reproducible from the recorded seed and package versions alone."
+}

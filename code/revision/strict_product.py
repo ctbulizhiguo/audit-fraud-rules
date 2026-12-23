@@ -61,7 +61,7 @@ def main(dataset, seed, split):
     Atr = normalized_product(pr.Vtr, rb)
     Ava = normalized_product(pr.Vva, rb)
     Ate = normalized_product(pr.Vte, rb)
-    # validation-select C over the same grid as the dense head
+    # extended C grid for this sensitivity only (wider than the main dense grid)
     best = None
     for C in [0.1, 0.3, 1.0, 3.0, 10.0, 30.0]:
         clf = core.fit_dense_head(Atr, pr.ytr, C=C, seed=seed)

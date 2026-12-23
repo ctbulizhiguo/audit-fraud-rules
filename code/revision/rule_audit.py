@@ -69,12 +69,16 @@ def main(dataset, split, seed, head):
             if rb.antes[r, f] != modal_term[f])
     importance = np.abs(w) * mean_fire
     order = np.argsort(-importance)[:10]
+    prob_te = core.predict(Ate, w, w0)
+    alert_mask = prob_te > 0.5
     top = []
     for idx in order:
-        # terms satisfied on every test alert (membership >= .5)
+        # terms satisfied (membership >= .5) on all test rows vs. on test alerts
+        # of this head (probability > 0.5); Table 7 uses the *_alerts fields.
         sat = 0
         for f in range(len(names)):
             sat = sat + (mem_te[:, f, rb.antes[idx, f]] >= 0.5)
+        sat_al = sat[alert_mask]
         top.append({
             "rule_index": int(idx),
             "atypical_antecedent": display_ante(int(idx)),
@@ -89,6 +93,8 @@ def main(dataset, split, seed, head):
             "head_weight": round(float(w[idx]), 3),
             "median_terms_satisfied_test": float(np.median(sat)),
             "mean_terms_satisfied_test": round(float(sat.mean()), 3),
+            "median_terms_satisfied_alerts": float(np.median(sat_al)),
+            "mean_terms_satisfied_alerts": round(float(sat_al.mean()), 4),
         })
     # global rule-base profile: confident fraud/non-fraud (raw and shrunk)
     def profile(c, k):
@@ -117,6 +123,8 @@ def main(dataset, split, seed, head):
     profile_shrunk5 = profile(shrunk5_c, shrunk5_k)
     out = {
         "dataset": dataset, "split": split, "seed": seed, "head": head,
+        "alert_definition": f"{head} head test probability > 0.5",
+        "n_test_alerts": int(alert_mask.sum()),
         "selected": j[head]["selected"],
         "base_rate": round(base_rate, 4),
         "top10_by_importance": top,

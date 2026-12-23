@@ -66,6 +66,21 @@ Git blob SHA-1 `cefd1e52...` and `9f5cbfdec...`.)
   8,639 labeled nodes (7,818 negative, 821 positive; positive rate 9.50% among
   labeled nodes). Labels derive from helpfulness-vote thresholds (users with
   >80% helpful votes benign, <20% fraudulent), not platform adjudication.
+  All revised FraudAmazon experiments in this package (FIS, L1, ablations
+  and all baselines) exclude indices 0--3304 and use only the 8,639
+  labeled nodes for splits and evaluation.
+- Official source-code evidence (DGL repository,
+  `https://github.com/dmlc/dgl/blob/master/python/dgl/data/fraud.py`):
+  - In `FraudDataset._random_split`:
+    `if self.name == "amazon": # 0-3304 are unlabeled nodes` followed by
+    `index = np.arange(3305, N)` (the pool used to draw train/val/test masks).
+  - In `FraudAmazonDataset` docstring ("Statistics"): `Positive (fraudulent): 821`,
+    `Negative (benign): 7,818`, `Unlabeled: 3,305`. Label construction stated in
+    the same docstring: users with more than 80% helpful votes are benign and users
+    with less than 20% helpful votes are fraudulent. Because unlabeled rows are
+    encoded as `label = 0` in `Amazon.mat`, `unique(label) = {0, 1}` alone cannot
+    distinguish proxy negatives from unlabeled placeholders; the official index
+    convention above is what excludes them.
 - Reference: Dou et al., CIKM 2020; Liu et al., WWW 2021.
 
 ## Offline validation without downloading data

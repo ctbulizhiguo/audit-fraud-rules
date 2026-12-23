@@ -1,5 +1,5 @@
 {
-  "audit_type": "independent_clean_environment_refit_verification",
+  "audit_type": "independent_clean_directory_rerun_verification",
   "date": "2026-12-23",
   "environment": {
     "python": "3.13.3",
@@ -17,19 +17,20 @@
       "OMP_DYNAMIC": "FALSE"
     }
   },
-  "method": "Two independent runs in the pinned environment (Python 3.13.3, numpy 2.2.4, scipy 1.15.2, scikit-learn 1.6.1, threads pinned to 1 before Python start): (1) the released native frozen run produced by the final instrumented code in a clean sandbox, and (2) an independent clean refit in a separate sandbox using the pre-instrumentation selection/weight code (identical solver parameters and math, without solver_fit recording). Arrays were compared after aligning candidates by (C, gamma).",
+  "method": "A completely fresh results directory was created containing only a copy of the released code/ tree and symlinks to the unmodified MAT files. The released code/revision/run_fis.py was rerun from scratch for all 15 setting-seed combinations (shell-level OMP/MKL/OPENBLAS/NUMEXPR threads = 1 and OMP_DYNAMIC=FALSE before Python start) in the pinned manifest environment (Python 3.13.3, numpy 2.2.4, scipy 1.15.2, scikit-learn 1.6.1, joblib 1.5.3, threadpoolctl 3.6.0). Outputs were compared against the released results/revision files with candidate rows aligned by (C, gamma).",
   "summary": {
     "n_seed_settings_checked": 15,
+    "n_sparse_candidates_converged_in_verification": 270,
     "max_typical_A_diff_overall": 0.0,
     "max_sparse_w_diff_overall": 0.0,
     "max_candidate_W_diff_overall": 0.0,
-    "max_p_sparse_test_diff_overall": 0.0,
-    "max_dense_w_diff_overall": 0.0,
-    "max_p_dense_test_diff_overall": 0.0,
+    "max_p_sparse_test_diff_overall": 3.3306690738754696e-16,
+    "max_dense_w_diff_overall": 2.034886148472026e-12,
+    "max_p_dense_test_diff_overall": 1.7713608357894373e-12,
     "max_dense_AUC_diff_overall": 0.0,
     "max_sparse_AUC_diff_overall": 0.0,
     "all_selected_sparse_configs_match": true,
-    "note": "Across 15 setting-seed runs: typical_A max abs diff = 0.000e+00; selected sparse_w max abs diff = 0.000e+00; candidate_W max abs diff = 0.000e+00; sparse AUC max abs diff = 0.000e+00; dense_w max abs diff = 0.000e+00; dense AUC max abs diff = 0.000e+00."
+    "note": "Across 15 setting-seed runs rerun in a fresh clean directory: typical_A max abs diff = 0.000e+00; selected sparse_w max abs diff = 0.000e+00; all candidate_W max abs diff = 0.000e+00; sparse AUC max abs diff = 0.000e+00; dense_w max abs diff = 2.035e-12; dense AUC max abs diff = 0.000e+00."
   },
   "per_seed": [
     {
@@ -179,9 +180,9 @@
       "typical_A_max_abs_diff": 0.0,
       "sparse_w_max_abs_diff": 0.0,
       "candidate_W_max_abs_diff": 0.0,
-      "p_sparse_test_max_abs_diff": 0.0,
-      "dense_w_max_abs_diff": 0.0,
-      "p_dense_test_max_abs_diff": 0.0,
+      "p_sparse_test_max_abs_diff": 2.7755575615628914e-16,
+      "dense_w_max_abs_diff": 2.8144153674247718e-14,
+      "p_dense_test_max_abs_diff": 2.19824158875781e-14,
       "dense_AUC_abs_diff": 0.0,
       "sparse_AUC_abs_diff": 0.0,
       "selected_sparse_config_match": true
@@ -193,9 +194,9 @@
       "typical_A_max_abs_diff": 0.0,
       "sparse_w_max_abs_diff": 0.0,
       "candidate_W_max_abs_diff": 0.0,
-      "p_sparse_test_max_abs_diff": 0.0,
-      "dense_w_max_abs_diff": 0.0,
-      "p_dense_test_max_abs_diff": 0.0,
+      "p_sparse_test_max_abs_diff": 2.7755575615628914e-16,
+      "dense_w_max_abs_diff": 2.034886148472026e-12,
+      "p_dense_test_max_abs_diff": 1.7713608357894373e-12,
       "dense_AUC_abs_diff": 0.0,
       "sparse_AUC_abs_diff": 0.0,
       "selected_sparse_config_match": true
@@ -207,9 +208,9 @@
       "typical_A_max_abs_diff": 0.0,
       "sparse_w_max_abs_diff": 0.0,
       "candidate_W_max_abs_diff": 0.0,
-      "p_sparse_test_max_abs_diff": 0.0,
-      "dense_w_max_abs_diff": 0.0,
-      "p_dense_test_max_abs_diff": 0.0,
+      "p_sparse_test_max_abs_diff": 3.3306690738754696e-16,
+      "dense_w_max_abs_diff": 6.106226635438361e-16,
+      "p_dense_test_max_abs_diff": 3.3306690738754696e-16,
       "dense_AUC_abs_diff": 0.0,
       "sparse_AUC_abs_diff": 0.0,
       "selected_sparse_config_match": true
@@ -221,9 +222,9 @@
       "typical_A_max_abs_diff": 0.0,
       "sparse_w_max_abs_diff": 0.0,
       "candidate_W_max_abs_diff": 0.0,
-      "p_sparse_test_max_abs_diff": 0.0,
-      "dense_w_max_abs_diff": 0.0,
-      "p_dense_test_max_abs_diff": 0.0,
+      "p_sparse_test_max_abs_diff": 3.3306690738754696e-16,
+      "dense_w_max_abs_diff": 2.0117241206207837e-13,
+      "p_dense_test_max_abs_diff": 9.159339953157541e-14,
       "dense_AUC_abs_diff": 0.0,
       "sparse_AUC_abs_diff": 0.0,
       "selected_sparse_config_match": true
@@ -235,9 +236,9 @@
       "typical_A_max_abs_diff": 0.0,
       "sparse_w_max_abs_diff": 0.0,
       "candidate_W_max_abs_diff": 0.0,
-      "p_sparse_test_max_abs_diff": 0.0,
-      "dense_w_max_abs_diff": 0.0,
-      "p_dense_test_max_abs_diff": 0.0,
+      "p_sparse_test_max_abs_diff": 3.3306690738754696e-16,
+      "dense_w_max_abs_diff": 9.079959006896843e-13,
+      "p_dense_test_max_abs_diff": 7.12430114901963e-13,
       "dense_AUC_abs_diff": 0.0,
       "sparse_AUC_abs_diff": 0.0,
       "selected_sparse_config_match": true

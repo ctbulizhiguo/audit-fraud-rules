@@ -16,10 +16,12 @@ numbers or the same numerical environment:
   `requirements.txt`, protocol manifest `results/revision/manifest.json`.
 - **Initial submission v1 (context baselines only)**: scripts directly under
   `code/`, v1 outputs directly under `results/` (plus `rules/fis_rules.csv`),
-  lock file `requirements-v1.txt`. Several non-FIS baseline rows in
-  Tables 2 and 12 and Supplementary Tables S2–S3 are carried over from v1;
+  lock file `requirements-v1.txt`. Non-FIS baseline rows in
+  Table 2 and Supplementary Table S2 (YelpChi only) are carried over from v1;
   they are not produced by `code/revision/` and not part of `requirements.txt`'s
-  numerical target.
+  numerical target. All FraudAmazon baseline rows in Table 12 and Supplementary
+  Table S3 were rerun on the official labeled-node split by
+  `code/revision/run_amazon_baselines.py`.
 
 ```
 code/revision/   revised FIS, L1 control, splits, audit, and ablation scripts
@@ -73,6 +75,43 @@ reproducing non-rerun v1 baseline context values. Do not mix that environment
 with `results/revision/` FIS refits. PyTorch and `interpret` are only needed for
 v1 GNN and EBM scripts.
 
+### FraudAmazon official labeled-node split and matched baselines
+
+`Amazon.mat` stores 0/1 labels for all 11,944 rows, but by the official DGL
+`FraudDataset` convention (`dgl/data/fraud.py`, `_random_split` using
+`np.arange(3305, N)`) and CARE-GNN/GADBench evaluation convention, indices
+`0..3304` (3,305 nodes, stored label 0) are unlabeled placeholders and are
+excluded from every train/validation/test split in the revision. All revised
+FraudAmazon experiments (FIS, L1, ablations, and all 14 baselines) split only the
+remaining **8,639 labeled nodes** (7,818 label-0, 821 label-1, 9.50% positive)
+with stratified 40/20/40 (seed 42: 3,455 / 1,728 / 3,456). Graph neighbor-mean
+features and GNN/LabelProp propagation still use full-graph adjacency and node
+features without propagating test labels.
+
+All 14 FraudAmazon baselines are rerun with the exact `core.prepare` indices and
+k16 columns by `code/revision/run_amazon_baselines.py`. Only that script needs
+extra packages (`torch`, `interpret-core`); to avoid the heavy dashboard/SHAP
+extras of the `interpret` meta-package, install the lean add-on lock into a clean
+Python 3.13.3 environment:
+
+```bash
+python3.13 -m venv .venv-amz-base
+source .venv-amz-base/bin/activate
+pip install -r requirements-amazon-baselines.txt
+# then export the five thread variables above and run:
+for s in 42 7 123 2024 555; do
+  python code/revision/run_amazon_baselines.py $s
+done
+python code/revision/run_amazon_baselines.py merge
+```
+
+Outputs are `results/revision/amazon/random/baselines_labeled_seed*.{json,npz}`
+and `baselines_labeled_summary.json`. When a zero-inflated feature has fewer than
+three distinct values, KMeans membership initialization (`fit_mfs`) may print a
+benign sklearn `ConvergenceWarning` about distinct clusters; this is unrelated to
+the sparse-head `solver_fit` convergence flag, is handled by the spread floor in
+`fit_mfs`, and is deterministic under the pinned environment.
+
 ## Data
 
 `python code/revision/validate_revision.py` (offline default) needs **no data
@@ -104,7 +143,10 @@ pins, all 18 candidates per seed, selected weights vs. candidate matrix, frozen
 NPZ predictions against reported AUC/AP/alerts, L1 scores, cross-file
 consistency across `summary.json`, `operating_point.json`,
 `selection_ablation.json`, `margin_abstention.json`,
-`selection_sensitivity.json`, `stability.json`, and convergence-flag fields):
+`selection_sensitivity.json`, `stability.json`, and convergence-flag fields,
+plus the FraudAmazon 8,639-labeled-node split totals, the R=1000 vs. R=2000
+validation-tie identities on Amazon, rule-audit alert masks, and Amazon baseline
+NPZ score vs. JSON metric consistency):
 
 ```bash
 python code/revision/validate_revision.py
@@ -136,9 +178,13 @@ validator of `results/revision/`.
   run in the pinned manifest environment (converged counts, observed `n_iter`
   range, and per-candidate records).
 - `results/revision/reproducibility_verification.json` records an independent
-  verification: a clean-sandbox refit with pre-instrumentation code in the
-  pinned environment compared against the released run (selected `(C, gamma)`
-  configurations, activation and weight differences, and AUC differences).
+  verification: a fresh clean-directory rerun of the released `run_fis.py` for
+  all 15 setting-seed combinations in the pinned environment compared against
+  the released frozen run. Selected `(C, gamma)` configurations, `typical_A`,
+  all sparse weights, all 270 candidate weight matrices, and all test AUCs matched
+  with max abs diff `0.0` (270/270 candidates converged in both runs); only the
+  dense LBFGS weights showed floating-point last-bit differences up to `2.04e-12`
+  (dense test probability diff `1.78e-12`, dense AUC diff `0.0`).
 - The sparse-head feasibility G-mean is computed at **decision threshold 0.5**
   (`protocol.threshold_gmean = 0.5` in per-seed JSON and in `manifest.json`),
   with tolerances `0.005` AUC and `0.02` G-mean relative to the dense head.
@@ -189,6 +235,12 @@ done
 python code/revision/case_audit.py yelp 42
 python code/revision/case_audit.py amazon 42
 python code/revision/make_case_figure.py
+
+# FraudAmazon matched baselines (use the add-on lock environment above):
+for s in 42 7 123 2024 555; do
+  python code/revision/run_amazon_baselines.py $s
+done
+python code/revision/run_amazon_baselines.py merge
 ```
 
 Rule audits (`rule_audit.py`) matching the released file set:

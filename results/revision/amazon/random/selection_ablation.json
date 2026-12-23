@@ -4,37 +4,37 @@
   "per_seed": {
     "42": {
       "protocol": {
-        "C": 0.1,
-        "gamma": 0.5,
-        "AUC": 0.9557440394628665,
-        "AP": 0.8402205662954698,
-        "material_typical": 17.0,
-        "top8_typical": 0.9115248281808905,
-        "n_effective": 44
-      },
-      "val_auc": {
         "C": 0.3,
         "gamma": 0.0,
-        "AUC": 0.9590559057275966,
-        "AP": 0.865391162657308,
-        "material_typical": 17.0,
-        "top8_typical": 0.8129516154210505,
-        "n_effective": 48
+        "AUC": 0.9606709266421308,
+        "AP": 0.876160158161083,
+        "material_typical": 15.0,
+        "top8_typical": 0.8842721719244895,
+        "n_effective": 35
+      },
+      "val_auc": {
+        "C": 1.0,
+        "gamma": 0.0,
+        "AUC": 0.9634234062129625,
+        "AP": 0.895264578537741,
+        "material_typical": 31.0,
+        "top8_typical": 0.6594616845587298,
+        "n_effective": 74
       },
       "val_ap": {
         "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.9586126335982459,
-        "AP": 0.8682046312088137,
-        "material_typical": 38.0,
-        "top8_typical": 0.6160872709627162,
-        "n_effective": 94
+        "AUC": 0.9634234062129625,
+        "AP": 0.895264578537741,
+        "material_typical": 31.0,
+        "top8_typical": 0.6594616845587298,
+        "n_effective": 74
       },
       "burden_only": {
         "C": 0.003,
         "gamma": 0.0,
         "AUC": 0.5,
-        "AP": 0.06864796986186689,
+        "AP": 0.09490740740740741,
         "material_typical": 0.0,
         "top8_typical": 0.0,
         "n_effective": 0
@@ -42,55 +42,55 @@
       "fixed_C1_g0": {
         "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.9586126335982459,
-        "AP": 0.8682046312088137,
-        "material_typical": 38.0,
-        "top8_typical": 0.6160872709627162,
-        "n_effective": 94
+        "AUC": 0.9634234062129625,
+        "AP": 0.895264578537741,
+        "material_typical": 31.0,
+        "top8_typical": 0.6594616845587298,
+        "n_effective": 74
       },
       "fixed_C01_g0": {
         "C": 0.1,
         "gamma": 0.0,
-        "AUC": 0.953419772540422,
-        "AP": 0.8193860959103174,
-        "material_typical": 14.0,
-        "top8_typical": 0.92590476837047,
-        "n_effective": 28
+        "AUC": 0.9528608633273032,
+        "AP": 0.823944473043253,
+        "material_typical": 10.0,
+        "top8_typical": 0.9453191597718287,
+        "n_effective": 22
       }
     },
     "7": {
       "protocol": {
         "C": 0.3,
-        "gamma": 0.5,
-        "AUC": 0.9659009317621265,
-        "AP": 0.8737735795893082,
-        "material_typical": 24.0,
-        "top8_typical": 0.7132482781512022,
-        "n_effective": 60
+        "gamma": 0.0,
+        "AUC": 0.9691301228869067,
+        "AP": 0.8906224683856286,
+        "material_typical": 19.0,
+        "top8_typical": 0.8018650339949811,
+        "n_effective": 41
       },
       "val_auc": {
-        "C": 0.3,
-        "gamma": 0.5,
-        "AUC": 0.9659009317621265,
-        "AP": 0.8737735795893082,
-        "material_typical": 24.0,
-        "top8_typical": 0.7132482781512022,
-        "n_effective": 60
+        "C": 1.0,
+        "gamma": 0.0,
+        "AUC": 0.9707071455305345,
+        "AP": 0.8994908918523411,
+        "material_typical": 36.0,
+        "top8_typical": 0.6689201421768437,
+        "n_effective": 82
       },
       "val_ap": {
         "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.970556316799123,
-        "AP": 0.8804043652696345,
-        "material_typical": 30.0,
-        "top8_typical": 0.6437359181089776,
-        "n_effective": 86
+        "AUC": 0.9707071455305345,
+        "AP": 0.8994908918523411,
+        "material_typical": 36.0,
+        "top8_typical": 0.6689201421768437,
+        "n_effective": 82
       },
       "burden_only": {
         "C": 0.003,
         "gamma": 0.0,
         "AUC": 0.5,
-        "AP": 0.06864796986186689,
+        "AP": 0.09490740740740741,
         "material_typical": 0.0,
         "top8_typical": 0.0,
         "n_effective": 0
@@ -98,55 +98,55 @@
       "fixed_C1_g0": {
         "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.970556316799123,
-        "AP": 0.8804043652696345,
-        "material_typical": 30.0,
-        "top8_typical": 0.6437359181089776,
-        "n_effective": 86
+        "AUC": 0.9707071455305345,
+        "AP": 0.8994908918523411,
+        "material_typical": 36.0,
+        "top8_typical": 0.6689201421768437,
+        "n_effective": 82
       },
       "fixed_C01_g0": {
         "C": 0.1,
         "gamma": 0.0,
-        "AUC": 0.9607522608933954,
-        "AP": 0.8390435218535318,
+        "AUC": 0.9634282795833073,
+        "AP": 0.857811848240313,
         "material_typical": 15.0,
-        "top8_typical": 0.8978685711380631,
-        "n_effective": 33
+        "top8_typical": 0.8608120908352207,
+        "n_effective": 27
       }
     },
     "123": {
       "protocol": {
         "C": 0.1,
-        "gamma": 0.0,
-        "AUC": 0.9663883940805699,
-        "AP": 0.8240270415269186,
-        "material_typical": 14.0,
-        "top8_typical": 0.9005063850199525,
-        "n_effective": 34
+        "gamma": 0.5,
+        "AUC": 0.962667059135425,
+        "AP": 0.8620210831218457,
+        "material_typical": 12.0,
+        "top8_typical": 0.9717996636403716,
+        "n_effective": 26
       },
       "val_auc": {
         "C": 0.3,
         "gamma": 0.0,
-        "AUC": 0.9743772266374348,
-        "AP": 0.8780923333593793,
-        "material_typical": 21.0,
-        "top8_typical": 0.7012976423102474,
-        "n_effective": 57
+        "AUC": 0.9655384489426736,
+        "AP": 0.8878524768232197,
+        "material_typical": 19.0,
+        "top8_typical": 0.8789100557546413,
+        "n_effective": 41
       },
       "val_ap": {
         "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.9747006029049055,
-        "AP": 0.8897811320162675,
-        "material_typical": 41.0,
-        "top8_typical": 0.5930708792894136,
-        "n_effective": 102
+        "AUC": 0.9676115806874181,
+        "AP": 0.8949867679461273,
+        "material_typical": 25.0,
+        "top8_typical": 0.8095836399471338,
+        "n_effective": 67
       },
       "burden_only": {
         "C": 0.003,
         "gamma": 0.0,
         "AUC": 0.5,
-        "AP": 0.06864796986186689,
+        "AP": 0.09490740740740741,
         "material_typical": 0.0,
         "top8_typical": 0.0,
         "n_effective": 0
@@ -154,55 +154,55 @@
       "fixed_C1_g0": {
         "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.9747006029049055,
-        "AP": 0.8897811320162675,
-        "material_typical": 41.0,
-        "top8_typical": 0.5930708792894136,
-        "n_effective": 102
+        "AUC": 0.9676115806874181,
+        "AP": 0.8949867679461273,
+        "material_typical": 25.0,
+        "top8_typical": 0.8095836399471338,
+        "n_effective": 67
       },
       "fixed_C01_g0": {
         "C": 0.1,
         "gamma": 0.0,
-        "AUC": 0.9663883940805699,
-        "AP": 0.8240270415269186,
-        "material_typical": 14.0,
-        "top8_typical": 0.9005063850199525,
-        "n_effective": 34
+        "AUC": 0.9533871873245586,
+        "AP": 0.8122679461744767,
+        "material_typical": 12.0,
+        "top8_typical": 0.931174530265743,
+        "n_effective": 22
       }
     },
     "2024": {
       "protocol": {
         "C": 0.3,
         "gamma": 0.0,
-        "AUC": 0.9648616059194299,
-        "AP": 0.8690410730839657,
-        "material_typical": 22.0,
-        "top8_typical": 0.7956838440148275,
-        "n_effective": 59
+        "AUC": 0.9682480428544694,
+        "AP": 0.8924087081347852,
+        "material_typical": 23.0,
+        "top8_typical": 0.805081698990307,
+        "n_effective": 39
       },
       "val_auc": {
-        "C": 0.3,
+        "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.9648616059194299,
-        "AP": 0.8690410730839657,
-        "material_typical": 22.0,
-        "top8_typical": 0.7956838440148275,
-        "n_effective": 59
+        "AUC": 0.9703601615619737,
+        "AP": 0.9025080104826199,
+        "material_typical": 35.0,
+        "top8_typical": 0.678776226046228,
+        "n_effective": 66
       },
       "val_ap": {
         "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.9662222526719649,
-        "AP": 0.877322403008458,
-        "material_typical": 34.0,
-        "top8_typical": 0.6330052796885268,
-        "n_effective": 82
+        "AUC": 0.9703601615619737,
+        "AP": 0.9025080104826199,
+        "material_typical": 35.0,
+        "top8_typical": 0.678776226046228,
+        "n_effective": 66
       },
       "burden_only": {
         "C": 0.003,
         "gamma": 0.0,
         "AUC": 0.5,
-        "AP": 0.06864796986186689,
+        "AP": 0.09490740740740741,
         "material_typical": 0.0,
         "top8_typical": 0.0,
         "n_effective": 0
@@ -210,55 +210,55 @@
       "fixed_C1_g0": {
         "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.9662222526719649,
-        "AP": 0.877322403008458,
-        "material_typical": 34.0,
-        "top8_typical": 0.6330052796885268,
-        "n_effective": 82
+        "AUC": 0.9703601615619737,
+        "AP": 0.9025080104826199,
+        "material_typical": 35.0,
+        "top8_typical": 0.678776226046228,
+        "n_effective": 66
       },
       "fixed_C01_g0": {
         "C": 0.1,
         "gamma": 0.0,
-        "AUC": 0.9569923266648397,
-        "AP": 0.8180609482900615,
-        "material_typical": 13.0,
-        "top8_typical": 0.9385408584751463,
-        "n_effective": 29
+        "AUC": 0.9584398976982098,
+        "AP": 0.8295586041489686,
+        "material_typical": 11.0,
+        "top8_typical": 0.9435690816141922,
+        "n_effective": 20
       }
     },
     "555": {
       "protocol": {
-        "C": 0.1,
-        "gamma": 1.0,
-        "AUC": 0.9673314606741573,
-        "AP": 0.8456050061979865,
-        "material_typical": 26.0,
-        "top8_typical": 0.8831842076820797,
-        "n_effective": 54
+        "C": 1.0,
+        "gamma": 0.0,
+        "AUC": 0.9774694342211964,
+        "AP": 0.9053560911828487,
+        "material_typical": 29.0,
+        "top8_typical": 0.7441698343639546,
+        "n_effective": 64
       },
       "val_auc": {
-        "C": 0.3,
-        "gamma": 1.0,
-        "AUC": 0.9660530282269115,
-        "AP": 0.8581959729195315,
-        "material_typical": 44.0,
-        "top8_typical": 0.809961834206824,
-        "n_effective": 81
+        "C": 1.0,
+        "gamma": 0.0,
+        "AUC": 0.9774694342211964,
+        "AP": 0.9053560911828487,
+        "material_typical": 29.0,
+        "top8_typical": 0.7441698343639546,
+        "n_effective": 64
       },
       "val_ap": {
         "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.9695156207180049,
-        "AP": 0.8810740194079912,
-        "material_typical": 33.0,
-        "top8_typical": 0.5924448016708492,
-        "n_effective": 95
+        "AUC": 0.9774694342211964,
+        "AP": 0.9053560911828487,
+        "material_typical": 29.0,
+        "top8_typical": 0.7441698343639546,
+        "n_effective": 64
       },
       "burden_only": {
         "C": 0.003,
         "gamma": 0.0,
         "AUC": 0.5,
-        "AP": 0.06864796986186689,
+        "AP": 0.09490740740740741,
         "material_typical": 0.0,
         "top8_typical": 0.0,
         "n_effective": 0
@@ -266,88 +266,88 @@
       "fixed_C1_g0": {
         "C": 1.0,
         "gamma": 0.0,
-        "AUC": 0.9695156207180049,
-        "AP": 0.8810740194079912,
-        "material_typical": 33.0,
-        "top8_typical": 0.5924448016708492,
-        "n_effective": 95
+        "AUC": 0.9774694342211964,
+        "AP": 0.9053560911828487,
+        "material_typical": 29.0,
+        "top8_typical": 0.7441698343639546,
+        "n_effective": 64
       },
       "fixed_C01_g0": {
         "C": 0.1,
         "gamma": 0.0,
-        "AUC": 0.9642867909016168,
-        "AP": 0.819259627381352,
-        "material_typical": 14.0,
-        "top8_typical": 0.9103102806196818,
-        "n_effective": 31
+        "AUC": 0.9638303326367663,
+        "AP": 0.8342081218767011,
+        "material_typical": 10.0,
+        "top8_typical": 0.9860099449002576,
+        "n_effective": 21
       }
     }
   },
   "summary": {
     "protocol": {
       "AUC": [
-        0.964,
-        0.0042
+        0.9676,
+        0.0059
       ],
       "AP": [
-        0.8505,
-        0.0185
+        0.8853,
+        0.0149
       ],
       "material_typical": [
-        20.6,
-        4.4542
+        19.6,
+        5.9867
       ],
       "top8_typical": [
-        0.8408,
-        0.0757
+        0.8414,
+        0.079
       ],
       "n_effective": [
-        50.2,
-        9.8874
+        41.0,
+        12.6016
       ]
     },
     "val_auc": {
       "AUC": [
-        0.966,
+        0.9695,
         0.0049
       ],
       "AP": [
-        0.8689,
-        0.0069
+        0.8981,
+        0.0061
       ],
       "material_typical": [
-        25.6,
-        9.4784
+        30.0,
+        6.0663
       ],
       "top8_typical": [
-        0.7666,
-        0.049
+        0.726,
+        0.082
       ],
       "n_effective": [
-        61.0,
-        10.8628
+        65.4,
+        13.7637
       ]
     },
     "val_ap": {
       "AUC": [
-        0.9679,
-        0.0054
+        0.9699,
+        0.0046
       ],
       "AP": [
-        0.8794,
-        0.0069
+        0.8995,
+        0.004
       ],
       "material_typical": [
-        35.2,
-        3.8678
+        31.2,
+        4.02
       ],
       "top8_typical": [
-        0.6157,
-        0.0207
+        0.7122,
+        0.0571
       ],
       "n_effective": [
-        91.8,
-        7.0541
+        70.6,
+        6.6212
       ]
     },
     "burden_only": {
@@ -356,7 +356,7 @@
         0.0
       ],
       "AP": [
-        0.0686,
+        0.0949,
         0.0
       ],
       "material_typical": [
@@ -374,46 +374,46 @@
     },
     "fixed_C1_g0": {
       "AUC": [
-        0.9679,
-        0.0054
+        0.9699,
+        0.0046
       ],
       "AP": [
-        0.8794,
-        0.0069
+        0.8995,
+        0.004
       ],
       "material_typical": [
-        35.2,
-        3.8678
+        31.2,
+        4.02
       ],
       "top8_typical": [
-        0.6157,
-        0.0207
+        0.7122,
+        0.0571
       ],
       "n_effective": [
-        91.8,
-        7.0541
+        70.6,
+        6.6212
       ]
     },
     "fixed_C01_g0": {
       "AUC": [
-        0.9604,
+        0.9584,
         0.0047
       ],
       "AP": [
-        0.824,
-        0.0078
+        0.8316,
+        0.015
       ],
       "material_typical": [
-        14.0,
-        0.6325
+        11.6,
+        1.8547
       ],
       "top8_typical": [
-        0.9146,
-        0.0155
+        0.9334,
+        0.0407
       ],
       "n_effective": [
-        31.0,
-        2.2804
+        22.4,
+        2.4166
       ]
     }
   }

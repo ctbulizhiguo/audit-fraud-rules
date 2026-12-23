@@ -22,8 +22,8 @@
     "AP"
   ],
   "selection": "validation-governed burden-first with AUC/G-mean tolerances; all 18 C/gamma candidates",
-  "folds": "40/20/40; YelpChi user-disjoint by R-U-R connected components (StratifiedGroupKFold 5 folds)",
-  "notes": "All revision results were rerun after pinning numeric threads to one. Baseline rows not rerun remain submitted-run context values. KMeans membership fitting is thread-sensitive in scikit-learn 1.6.1; the earlier unpinned run was not exactly reproducible.",
+  "folds": "40/20/40; YelpChi user-disjoint by R-U-R connected components (StratifiedGroupKFold 5 folds); FraudAmazon restricted to the official 8,639 labeled nodes (indices 3305..11943)",
+  "notes": "All revised FIS/L1/ablation results were rerun with numeric threads pinned to one. On FraudAmazon all models (FIS, L1 and all 14 baselines) were rerun on the official 8,639 labeled-node split. On YelpChi, non-FIS baseline rows remain submitted-run context values. KMeans membership fitting is thread-sensitive in scikit-learn 1.6.1; thread-dependent KMeans variation is consistent with the small discrepancies between the two submitted runs.",
   "code": "code/revision/",
   "results": "results/revision/",
   "thread_pinning": {
@@ -99,5 +99,27 @@
     "six": "1.17.0",
     "threadpoolctl": "3.6.0"
   },
-  "reproducibility_verification_file": "results/revision/reproducibility_verification.json"
+  "reproducibility_verification_file": "results/revision/reproducibility_verification.json",
+  "amazon_split_protocol": "FraudAmazon official labeled subset per DGL FraudDataset (dgl/data/fraud.py: labeled pool index >= 3305) and CARE-GNN/GADBench evaluation convention: indices 0..3304 in Amazon.mat are unlabeled placeholder nodes stored with label 0 and are excluded from train/validation/test splits. Labeled pool: 8,639 nodes (7,818 label-0, 821 label-1, 9.50% positive). Stratified 40/20/40 split: seed 42 gives n_train=3455, n_val=1728, n_test=3456. Graph neighbor-mean features and LabelProp/GNN message passing still use full-graph adjacency and node features without propagating test labels.",
+  "gmean_threshold_policy": "G-mean for all models and feasibility checks is computed at probability threshold 0.5 except the FURIA-inspired learner, whose threshold maximizes validation G-mean.",
+  "amazon_baselines": {
+    "script": "code/revision/run_amazon_baselines.py",
+    "summary_file": "results/revision/amazon/random/baselines_labeled_summary.json",
+    "environment": {
+      "python": "3.13.3",
+      "numpy": "2.2.4",
+      "scipy": "1.15.2",
+      "sklearn": "1.6.1",
+      "torch": "2.6.0",
+      "interpret": "0.7.8",
+      "gmean_threshold": 0.5,
+      "furia_threshold_rule": "validation max G-mean"
+    },
+    "note": "All 14 Amazon baseline models and FIS/L1/ablations are evaluated on the exact same labeled-node splits and k16 feature columns. The extra packages torch==2.6.0 and interpret==0.7.8 (with interpret-core==0.7.8) are only needed to rerun the baseline script and are listed in README; they do not affect FIS results.",
+    "clean_env_seed42_verification": {
+      "method": "Fresh python3.13 venv installed with pip install -r requirements-amazon-baselines.txt (torch==2.6.0, interpret-core==0.7.8, pandas==3.1.2 plus core lock), then run_amazon_baselines.py 42",
+      "max_abs_auc_diff_vs_saved_seed42_all_14_models": 0.0,
+      "note": "All 14 baseline AUCs (LabelProp, LR, RF, HGB, MLP, HGB_raw25, DT, GAM, EBM0, EBM, FURIA-inspired, GCN, R-GCN, GraphSAGE) matched with exact difference 0.0."
+    }
+  }
 }

@@ -60,6 +60,7 @@ def check_offline() -> dict:
         "top20_stability.py", "strict_product.py", "selection_sensitivity.py",
         "threshold_sensitivity.py", "selection_ablation.py",
         "margin_abstention.py", "case_audit.py", "make_case_figure.py",
+        "run_amazon_baselines.py", "check_kmeans_thread_sensitivity.py",
     ]
     for s in required_scripts:
         assert (ROOT / "code" / "revision" / s).is_file(), f"missing script {s}"
@@ -80,6 +81,10 @@ def check_offline() -> dict:
     assert rv_path.is_file(), "missing results/revision/reproducibility_verification.json"
     rv = load_json(rv_path)["summary"]
     assert rv["n_seed_settings_checked"] == 15
+    assert rv.get("all_selected_sparse_configs_match", True) is True
+    # Clean-environment baseline lock check (informational file presence + pin consistency)
+    breq = ROOT / "requirements-amazon-baselines.txt"
+    assert breq.is_file() and "interpret-core==0.7.8" in breq.read_text()
 
     n_checks = 0
     for ds, sp in SETTINGS:
@@ -100,6 +105,17 @@ def check_offline() -> dict:
             j = load_json(d / f"seed{sd}.json")
             z = np.load(d / f"seed{sd}.npz")
             y = z["yte"]
+            sa_meta = j.get("split_audit", {})
+            assert len(y) == int(sa_meta["n_test"]), "split_audit n_test vs yte length"
+            if ds == "amazon":
+                assert int(sa_meta["n_train"]) + int(sa_meta["n_val"]) + int(sa_meta["n_test"]) == 8639, \
+                    "Amazon split must cover only the 8,639 official labeled nodes"
+                # On Amazon the labeled pool (indices >= 3305) has 648-705 non-empty cells (<1000),
+                # so R_cap=1000 and R_cap=2000 build the identical rule base and tie on val AUC.
+                vc = {(int(c["R_cap"]), float(c["C"])): float(c["val"]["AUC"])
+                      for c in j["dense"]["candidates"]}
+                for cc in (0.1, 0.3, 1.0):
+                    approx(vc[(1000, cc)], vc[(2000, cc)], 1e-15, "Amazon R=1000 vs R=2000 tie")
             r_cap = int(j["dense"]["selected"]["R_cap"])
             actual_cols = int(j["rule_base"]["n_rules"])
             expected_len = min(r_cap, actual_cols)
@@ -189,6 +205,33 @@ def check_offline() -> dict:
             approx(ab["full"]["AUC"], load_json(d / f"seed{sd}.json")["dense"]["test"]["AUC"], 1e-12)
             if sp == "random":
                 load_json(d / f"strict_product_seed{sd}.json")
+
+        # Rule audit alert-mask consistency (rule_audit.py stores both test-all and test-alert fields).
+        ra42 = load_json(d / "rule_audit_dense_seed42.json") if (d / "rule_audit_dense_seed42.json").is_file() else None
+        if ra42 and "n_test_alerts" in ra42:
+            z42 = np.load(d / "seed42.npz")
+            assert ra42["n_test_alerts"] == int((z42["p_dense_test"] > 0.5).sum()), "rule_audit n_test_alerts"
+            for r in ra42["top10_by_importance"]:
+                assert "median_terms_satisfied_alerts" in r
+                assert 0.0 <= r["median_terms_satisfied_alerts"] <= 16.0
+                assert 0.0 <= r["mean_terms_satisfied_alerts"] <= 16.0
+
+        # Amazon matched labeled-split baselines: JSON metrics must equal metrics from saved NPZ scores.
+        if ds == "amazon" and sp == "random":
+            bsum = load_json(d / "baselines_labeled_summary.json")
+            b_means = {m: [] for m in bsum["models"]}
+            for sd in SEEDS:
+                bj = load_json(d / f"baselines_labeled_seed{sd}.json")
+                bz = np.load(d / f"baselines_labeled_seed{sd}.npz")
+                approx(len(bz["yte"]), 3456, 0, "amazon baseline test size")
+                assert np.array_equal(bz["yte"], np.load(d / f"seed{sd}.npz")["yte"]), "baseline yte differs from FIS yte"
+                for mname, mv in bj["models"].items():
+                    p = bz[f"p_{mname}"]
+                    approx(roc_auc_score(bz["yte"], p), mv["AUC"], 1e-12, f"baseline AUC {mname}")
+                    approx(average_precision_score(bz["yte"], p), mv["AP"], 1e-12, f"baseline AP {mname}")
+                    b_means[mname].append(mv["AUC"])
+            for mname in b_means:
+                approx(np.mean(b_means[mname]), bsum["models"][mname]["AUC"][0], 2e-6, "baseline summary AUC")
 
     return {"status": "ok", "seed_files_checked": n_checks, "settings_checked": len(SETTINGS),
             "offline_checks": "all passed"}

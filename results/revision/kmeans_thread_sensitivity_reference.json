@@ -1,0 +1,25 @@
+{
+  "seed": 123,
+  "split": "user_disjoint",
+  "packages": {
+    "numpy": "2.2.4"
+  },
+  "openblas_num_threads_unpinned_parent": 12,
+  "n_unpinned_in_process_fits": 20,
+  "n_unpinned_in_process_diffs_from_first": 0,
+  "max_abs_centers_diff_unpinned_in_process": 0.0,
+  "unpinned_subprocess_center_sigma_sums": [
+    "43.348118446404996 3.783247624159308",
+    "43.348118446404996 3.783247624159308",
+    "43.348118446404996 3.783247624159308",
+    "43.348118446404996 3.783247624159308"
+  ],
+  "pinned_subprocess_center_sigma_sums": [
+    "43.348118446404996 3.783247624159308",
+    "43.348118446404996 3.783247624159308",
+    "43.348118446404996 3.783247624159308",
+    "43.348118446404996 3.783247624159308"
+  ],
+  "pinned_subprocesses_all_identical": true,
+  "interpretation": "In this particular run all 20 unpinned in-process fits and all 4 unpinned subprocesses happened to agree (12-thread OpenBLAS reductions can coincide on some runs and diverge on others), while all 4 thread-pinned subprocesses were bit-identical (True). Thread pinning removes the scheduling variable by construction. This experiment demonstrates thread-dependent KMeans fitting as a concrete mechanism consistent with historical ~0.001-level FIS differences; it does not reconstruct the exact historical run environments and is not claimed to prove a sole historical cause."
+}

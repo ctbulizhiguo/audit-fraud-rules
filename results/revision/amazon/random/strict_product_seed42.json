@@ -3,18 +3,18 @@
   "seed": 42,
   "split": "random",
   "variant": "strict product at base width; log-sum-exp normalized firing strengths",
-  "selected_C": 1.0,
-  "val_AUC": 0.9637270485064401,
+  "selected_C": 3.0,
+  "val_AUC": 0.9579018776121265,
   "test": {
-    "AUC": 0.9450342559605371,
-    "AP": 0.7531713964048731,
-    "F1_macro": 0.8083683756082962,
-    "G_mean": 0.8960037338919185,
-    "precision": 0.5274102079395085,
-    "recall": 0.850609756097561,
-    "n_alerts": 529,
-    "alert_share": 0.11071578066136459
+    "AUC": 0.9507204790717984,
+    "AP": 0.8078473420035479,
+    "F1_macro": 0.8333910683901072,
+    "G_mean": 0.9013488910888129,
+    "precision": 0.5953878406708596,
+    "recall": 0.8658536585365854,
+    "n_alerts": 477,
+    "alert_share": 0.13802083333333334
   },
-  "n_rules": 943,
+  "n_rules": 686,
   "note": "sensitivity only; rule base learned at base width (not the 4x effective width)"
 }

@@ -123,7 +123,9 @@ def split_indices(ds: Dataset, seed: int, disjoint: bool = False) -> Dict[str, n
     constraint allows.  FraudAmazon nodes are users, so the ordinary node
     split is already user-disjoint.
     """
-    idx = np.arange(len(ds.y))
+    # Official CARE-GNN / DGL FraudDataset / GADBench convention: Amazon.mat nodes
+    # 0..3304 are unlabeled placeholders (stored label value 0) and never enter splits.
+    idx = np.arange(3305, len(ds.y)) if ds.name == "FraudAmazon" else np.arange(len(ds.y))
     if ds.name == "YelpChi" and disjoint:
         sgkf = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=seed)
         folds = list(sgkf.split(idx, ds.y, groups=ds.groups))
@@ -131,7 +133,7 @@ def split_indices(ds: Dataset, seed: int, disjoint: bool = False) -> Dict[str, n
         va = folds[2][1]
         te = np.concatenate([folds[0][1], folds[1][1]])
     else:
-        trv, te = train_test_split(idx, test_size=0.4, stratify=ds.y,
+        trv, te = train_test_split(idx, test_size=0.4, stratify=ds.y[idx],
                                    random_state=seed)
         tr, va = train_test_split(trv, test_size=1 / 3, stratify=ds.y[trv],
                                   random_state=seed)

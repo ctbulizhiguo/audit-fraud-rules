@@ -1,0 +1,8 @@
+# Optional add-on lock for reproducing the FraudAmazon labeled-split baseline
+# table (code/revision/run_amazon_baselines.py). Core FIS/L1 results need ONLY
+# requirements.txt; this file adds the two libraries used by GNN and EBM baselines.
+# Install into a clean Python 3.13.3 virtual environment.
+-r requirements.txt
+torch==2.6.0
+interpret-core==0.7.8
+pandas==3.1.2

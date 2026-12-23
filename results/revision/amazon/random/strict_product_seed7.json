@@ -4,17 +4,17 @@
   "split": "random",
   "variant": "strict product at base width; log-sum-exp normalized firing strengths",
   "selected_C": 1.0,
-  "val_AUC": 0.94916963551658,
+  "val_AUC": 0.9469114528101802,
   "test": {
-    "AUC": 0.9467066319539601,
-    "AP": 0.7764545742219523,
-    "F1_macro": 0.7872989137001696,
-    "G_mean": 0.8822982830909851,
-    "precision": 0.48663101604278075,
-    "recall": 0.8323170731707317,
-    "n_alerts": 561,
-    "alert_share": 0.11741314357471745
+    "AUC": 0.9587781096001496,
+    "AP": 0.8127910854882607,
+    "F1_macro": 0.8281207001163766,
+    "G_mean": 0.8863930078731794,
+    "precision": 0.5956521739130435,
+    "recall": 0.8353658536585366,
+    "n_alerts": 460,
+    "alert_share": 0.13310185185185186
   },
-  "n_rules": 950,
+  "n_rules": 705,
   "note": "sensitivity only; rule base learned at base width (not the 4x effective width)"
 }

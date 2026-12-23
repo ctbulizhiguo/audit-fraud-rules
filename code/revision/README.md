@@ -39,11 +39,15 @@ export OMP_DYNAMIC=FALSE
   Feasible candidates ordered by typical-profile median material rules among
   alerts, effective base `|w|>0.01`, validation AUC, validation G-mean, `gamma`,
   `C`; fallback orders lexicographically by validation AUC then G-mean.
+- FraudAmazon split: official labeled subset only — indices `3305..11943` of
+  `Amazon.mat` (8,639 labeled nodes; indices `0..3304` are unlabeled placeholders
+  per DGL `FraudDataset._random_split` and GADBench convention). Stratified
+  40/20/40 split on that pool; full graph adjacency is used for neighbor features.
 - Convergence accounting: `core.fit_sparse_head` captures `ConvergenceWarning`
   per fit and records `n_iter`, `max_iter`, warnings, and `converged`. Only
   converged candidates are eligible for selection. `results/revision/convergence_audit.json`
   aggregates the native `solver_fit` records of all 270 fits in the frozen run.
-  Independent clean-sandbox refit agreement with pre-instrumentation code is
+  Independent clean-directory rerun agreement for all 15 setting-seed runs is
   recorded in `results/revision/reproducibility_verification.json`.
 - Burden metrics `m`, Top-8 mass, and residual in Table 8 are computed on alerts
   (`p > 0.5`), whereas `dir@8` and `k_0.1` are computed on all test cases.
@@ -81,4 +85,8 @@ python code/revision/selection_ablation.py yelp random
 python code/revision/margin_abstention.py yelp random
 python code/revision/case_audit.py yelp 42
 python code/revision/make_case_figure.py
+
+# FraudAmazon labeled-split baselines (requires requirements-amazon-baselines.txt):
+python code/revision/run_amazon_baselines.py 42
+python code/revision/run_amazon_baselines.py merge
 ```

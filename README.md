@@ -188,6 +188,15 @@ validator of `results/revision/`.
 - The sparse-head feasibility G-mean is computed at **decision threshold 0.5**
   (`protocol.threshold_gmean = 0.5` in per-seed JSON and in `manifest.json`),
   with tolerances `0.005` AUC and `0.02` G-mean relative to the dense head.
+- KMeans thread-sensitivity evidence: `code/revision/check_kmeans_thread_sensitivity.py`
+  tests unpinned vs. thread-pinned KMeans fits (unpinned runs may coincide on a quiet
+  machine or diverge under different scheduling). Two recorded runs on the reference
+  machine are preserved as `results/revision/kmeans_thread_sensitivity_prior_run.json`
+  (unpinned runs differed; pinned runs identical) and
+  `results/revision/kmeans_thread_sensitivity_reference.json` (20 unpinned repeats
+  coincided on that sample; pinned runs identical). We cite thread sensitivity as a
+  demonstrated source consistent with the historical ~0.001 differences, not their
+  sole proven cause.
 
 ### Regenerating revised per-seed results and analyses
 

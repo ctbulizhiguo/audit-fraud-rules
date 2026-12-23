@@ -3,27 +3,22 @@ import json
 import os
 import sys
 
+# Pin numeric thread pools before NumPy/SciPy/scikit-learn/matplotlib import.
+for _var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+             "NUMEXPR_NUM_THREADS"):
+    os.environ[_var] = "1"
+os.environ["OMP_DYNAMIC"] = "FALSE"
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-# Pin numeric thread pools before NumPy/SciPy/scikit-learn import.  Without
-# this, KMeans (scikit-learn 1.6.1) can return different centres for the same
-# random_state under the default OpenMP thread count, which breaks
-# reproducibility of the FIS results.
-import os as _os
-for _var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
-             "NUMEXPR_NUM_THREADS"):
-    _os.environ[_var] = "1"
-_os.environ["OMP_DYNAMIC"] = "FALSE"
-del _os, _var
-
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from revision import core  # noqa: E402
 
-OUT = os.path.join(core.ROOT, "..", "submission_asoc_v2", "manuscript_revision",
-                   "results", "fig_decomp_revision.pdf")
+OUT = (sys.argv[1] if len(sys.argv) > 1 else
+       os.path.join(core.ROOT, "results", "revision", "fig_decomp_revision.pdf"))
 
 
 def main(dataset="yelp", seed=42):
@@ -80,3 +75,4 @@ def main(dataset="yelp", seed=42):
 
 if __name__ == "__main__":
     main()
+

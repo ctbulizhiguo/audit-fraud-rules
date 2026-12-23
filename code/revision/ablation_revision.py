@@ -108,10 +108,14 @@ def main(dataset, seed, split):
     m = core.metrics_basic(pr.yte, p)
     out["centroid"] = {"AUC": m["AUC"], "AP": m["AP"]}
 
-    # strict product sensitivity (if available)
+    # strict product sensitivity (random split; requires strict_product.py to run first)
     spath = os.path.join(core.ROOT, "results", "revision", dataset, split,
                          f"strict_product_seed{seed}.json")
-    if os.path.exists(spath):
+    if split == "random":
+        if not os.path.exists(spath):
+            raise FileNotFoundError(
+                f"Missing {spath}; run strict_product.py {dataset} {seed} random before ablation_revision.py"
+            )
         s = json.load(open(spath))
         out["strict_product"] = {"AUC": s["test"]["AUC"], "AP": s["test"]["AP"],
                                  "C": s["selected_C"]}

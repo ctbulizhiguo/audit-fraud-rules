@@ -1,12 +1,19 @@
-# Core environment used to regenerate the released numerical results
-numpy==2.4.4
-scipy==1.18.1
-scikit-learn==1.9.0
+# Exact lock file for revision-p0 frozen results (matches results/revision/manifest.json).
+# Reference interpreter: Python 3.13.3 on arm64 macOS. Install: pip install -r requirements.txt
+contourpy==1.3.2
+cycler==0.12.1
+fonttools==4.58.4
 joblib==1.5.3
+kiwisolver==1.4.8
 matplotlib==3.10.9
+numpy==2.2.4
+packaging==25.0
+pillow==11.3.0
+pyparsing==3.2.3
+python-dateutil==2.9.0.post0
+scikit-learn==1.6.1
+scipy==1.15.2
+six==1.17.0
+threadpoolctl==3.6.0
 
-# Required only by gnn_baselines.py and gnn_amazon.py
-torch>=2.0
-
-# Optional: required only for the EBM baselines
-interpret>=0.6
+# Legacy initial-submission (v1) baseline dependencies: see requirements-v1.txt (Python 3.12).

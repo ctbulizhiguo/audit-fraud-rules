@@ -7,10 +7,10 @@
     "C": 1.0,
     "R_cap": 2000,
     "val": {
-      "AUC": 0.8394180454167526,
-      "AP": 0.47501968875581263,
-      "F1_macro": 0.6415608266765287,
-      "G_mean": 0.7580331239160059
+      "AUC": 0.839264390108088,
+      "AP": 0.47511546903799473,
+      "F1_macro": 0.6425125057807243,
+      "G_mean": 0.7591461335517838
     }
   },
   "base_rate": 0.1453,
@@ -25,7 +25,7 @@
       "support": 16,
       "coverage_percent": 0.087,
       "mean_firing": 0.05,
-      "head_weight": -0.85,
+      "head_weight": -0.843,
       "median_terms_satisfied_test": 11.0,
       "mean_terms_satisfied_test": 11.475
     },
@@ -39,7 +39,7 @@
       "support": 15,
       "coverage_percent": 0.0816,
       "mean_firing": 0.0487,
-      "head_weight": -0.833,
+      "head_weight": -0.828,
       "median_terms_satisfied_test": 11.0,
       "mean_terms_satisfied_test": 11.382
     },
@@ -53,7 +53,7 @@
       "support": 113,
       "coverage_percent": 0.6148,
       "mean_firing": 0.0542,
-      "head_weight": -0.733,
+      "head_weight": -0.74,
       "median_terms_satisfied_test": 11.0,
       "mean_terms_satisfied_test": 11.359
     },
@@ -67,7 +67,7 @@
       "support": 2,
       "coverage_percent": 0.0109,
       "mean_firing": 0.0609,
-      "head_weight": 0.64,
+      "head_weight": 0.639,
       "median_terms_satisfied_test": 11.0,
       "mean_terms_satisfied_test": 11.612
     },
@@ -81,7 +81,7 @@
       "support": 67,
       "coverage_percent": 0.3645,
       "mean_firing": 0.0557,
-      "head_weight": -0.694,
+      "head_weight": -0.693,
       "median_terms_satisfied_test": 11.0,
       "mean_terms_satisfied_test": 11.242
     },
@@ -109,7 +109,7 @@
       "support": 298,
       "coverage_percent": 1.6212,
       "mean_firing": 0.0577,
-      "head_weight": -0.65,
+      "head_weight": -0.655,
       "median_terms_satisfied_test": 11.0,
       "mean_terms_satisfied_test": 11.196
     },
@@ -123,7 +123,7 @@
       "support": 19,
       "coverage_percent": 0.1034,
       "mean_firing": 0.0302,
-      "head_weight": -1.198,
+      "head_weight": -1.19,
       "median_terms_satisfied_test": 11.0,
       "mean_terms_satisfied_test": 11.351
     },
@@ -137,7 +137,7 @@
       "support": 16,
       "coverage_percent": 0.087,
       "mean_firing": 0.047,
-      "head_weight": 0.727,
+      "head_weight": 0.723,
       "median_terms_satisfied_test": 12.0,
       "mean_terms_satisfied_test": 12.411
     },
@@ -151,7 +151,7 @@
       "support": 15,
       "coverage_percent": 0.0816,
       "mean_firing": 0.0469,
-      "head_weight": 0.717,
+      "head_weight": 0.709,
       "median_terms_satisfied_test": 11.0,
       "mean_terms_satisfied_test": 11.458
     }

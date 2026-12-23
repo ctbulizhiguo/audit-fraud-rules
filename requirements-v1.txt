@@ -1,0 +1,12 @@
+# Core environment used to regenerate the released numerical results
+numpy==2.4.4
+scipy==1.18.1
+scikit-learn==1.9.0
+joblib==1.5.3
+matplotlib==3.10.9
+
+# Required only by gnn_baselines.py and gnn_amazon.py
+torch>=2.0
+
+# Optional: required only for the EBM baselines
+interpret>=0.6

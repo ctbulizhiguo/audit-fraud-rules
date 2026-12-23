@@ -1,61 +1,227 @@
 # Replication package — From alerts to audits
 
-Code, trained rule base, and result files for the manuscript
+Code, trained rule bases, and result files for the manuscript
 **“From alerts to audits: sparse fuzzy-rule explanations for
-review-fraud detection.”**
+review-fraud detection”** (Applied Soft Computing, ASOC-D-26-19881).
 
-## What is included
+## Two versions in this repository
+
+**The default `main` branch (and `revision-p0`) contains the revised package.**
+This repository contains **both** the revised package (`code/revision/`,
+`results/revision/`) and the initial-submission (v1) pipeline. They do **not** share the same fitted FIS
+numbers or the same numerical environment:
+
+- **Revised package (use this for the revised manuscript)**: scripts in
+  `code/revision/`, frozen outputs in `results/revision/`, lock file
+  `requirements.txt`, protocol manifest `results/revision/manifest.json`.
+- **Initial submission v1 (context baselines only)**: scripts directly under
+  `code/`, v1 outputs directly under `results/` (plus `rules/fis_rules.csv`),
+  lock file `requirements-v1.txt`. Several non-FIS baseline rows in
+  Tables 2 and 12 and Supplementary Tables S2–S3 are carried over from v1;
+  they are not produced by `code/revision/` and not part of `requirements.txt`'s
+  numerical target.
 
 ```
-code/       experiment, audit, baseline, and figure scripts
-rules/      complete YelpChi rule base for the reported seed-42 model
-results/    aggregate and per-seed results, including five-seed scores
+code/revision/   revised FIS, L1 control, splits, audit, and ablation scripts
+code/            initial-submission (v1) scripts (kept for baseline provenance)
+results/revision/ frozen five-seed revised JSON/NPZ results and manifest
+results/         initial-submission (v1) result files
+rules/           initial-submission (v1) seed-42 rule table (strength-based)
 ```
 
-The raw benchmarks and processed model inputs are **not redistributed**.
-Download the original MAT files as described in `DATA.md`; the scripts
-construct the processed inputs from them. Saved result files are included
-so that the released tables and rule base can be audited without rerunning
-the full experiments.
+The raw MAT benchmarks are **not** redistributed in git (see `DATA.md`).
 
 ## License
 
-Code is released under MIT; results/rule base under CC BY 4.0.
+Code is released under MIT; results/rule base under CC BY 4.0. The original
+benchmark datasets remain under their distributors' terms.
 
-See `LICENSE` and `LICENSE-CC-BY-4.0` for the full license texts. These
-licenses apply only to the authors' original materials in `code/`, `results/`,
-and `rules/`. The original benchmark datasets and processed model inputs are
-not redistributed and remain under their respective terms; third-party
-dependencies also retain their own licenses.
+## Environments and thread pinning
 
-## Environment
-
-The core numerical results were regenerated with Python 3.12 and the
-versions pinned in `requirements.txt`. Install with:
+**Revised package (`code/revision/`)**: the frozen revision results were produced
+with **Python 3.13.3, NumPy 2.2.4, SciPy 1.15.2, scikit-learn 1.6.1**
+(`joblib 1.5.3`, `threadpoolctl 3.6.0`); see `results/revision/manifest.json`.
+Install from the replication root:
 
 ```bash
+python3.13 -m venv .venv-revision   # or use an existing Python 3.13.3 environment
+source .venv-revision/bin/activate
 pip install -r requirements.txt
 ```
 
-PyTorch is required only by the GNN scripts. The `interpret` package is
-required only by the EBM baselines; the remaining scripts do not import it.
+**Thread pinning is mandatory for bit-level KMeans reproducibility.** In
+scikit-learn 1.6.1, KMeans membership fitting can return different centres for
+the same `random_state` when numeric thread counts differ. Export these variables
+in the shell **before** starting Python (entry scripts also set them at the top,
+but shell-level export protects BLAS initialization as well):
+
+```bash
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export OMP_DYNAMIC=FALSE
+```
+
+`core.py` also enforces these variables before importing NumPy when it is the
+first numerical module imported; if another library already imported NumPy in
+the same interpreter, start a fresh process with the shell exports above.
+
+**Legacy v1 baselines**: use Python 3.12 and `requirements-v1.txt`
+(`numpy 2.4.4`, `scipy 1.18.1`, `scikit-learn 1.9.0`) only when intentionally
+reproducing non-rerun v1 baseline context values. Do not mix that environment
+with `results/revision/` FIS refits. PyTorch and `interpret` are only needed for
+v1 GNN and EBM scripts.
 
 ## Data
 
-Place the files below under `data/` in the project root:
+`python code/revision/validate_revision.py` (offline default) needs **no data
+download** and can be run immediately after `git clone`.
 
+To refit models or recompute activations (`--refit` or training scripts), place
+`data/YelpChi.mat` and `data/Amazon.mat` under `data/` in the repository root.
+Exact permanent download URLs (from the original CARE-GNN repository, verified
+identical byte-for-byte to our inputs) and SHA-256 checksums are in `DATA.md`:
+
+```bash
+mkdir -p data
+curl -L https://raw.githubusercontent.com/YingtongDou/CARE-GNN/master/data/YelpChi.zip -o /tmp/YelpChi.zip
+curl -L https://raw.githubusercontent.com/YingtongDou/CARE-GNN/master/data/Amazon.zip -o /tmp/Amazon.zip
+unzip -j /tmp/YelpChi.zip YelpChi.mat -d data/
+unzip -j /tmp/Amazon.zip Amazon.mat -d data/
 ```
-data/YelpChi.mat
-data/Amazon.mat
+
+All commands below run from the **repository root**. The revision scripts read
+`data/` and write `results/revision/` (`make_case_figure.py` writes
+`results/revision/fig_decomp_revision.pdf` by default).
+
+## Revision-p0 quick start, validation, and convergence audit
+
+### Offline and refit validation
+
+Fast offline check (verifies file presence, manifest thread settings, lock-file
+pins, all 18 candidates per seed, selected weights vs. candidate matrix, frozen
+NPZ predictions against reported AUC/AP/alerts, L1 scores, cross-file
+consistency across `summary.json`, `operating_point.json`,
+`selection_ablation.json`, `margin_abstention.json`,
+`selection_sensitivity.json`, `stability.json`, and convergence-flag fields):
+
+```bash
+python code/revision/validate_revision.py
 ```
 
-YelpChi contains 32 behavioral features and the relations
-`net_rur`, `net_rtr`, `net_rsr`, and `homo`. FraudAmazon contains 25
-behavioral features and `net_upu`, `net_usu`, `net_uvu`, and `homo`.
-Both benchmarks provide proxy labels rather than adjudicated fraud.
+Strict environment and membership-refit check (no files written; rebuilds
+activations in memory and compares `typical_A` with frozen NPZ to `<1e-10`):
 
-All commands below are run from the project root. The scripts read `data/`
-and write `results/`; the rule-audit command also writes `rules/`.
+```bash
+python code/revision/validate_revision.py --check-env --refit --refit-seeds 42
+```
+
+Legacy `code/validate_package.py` checks **only v1** assets; it is not a
+validator of `results/revision/`.
+
+### Selection and convergence conventions
+
+- All 18 `(C, gamma)` candidates in `C={0.003,0.01,0.03,0.1,0.3,1.0}` and
+  `gamma={0,0.5,1}` — including `gamma=1, C=1` — are attempted for each of the
+  three settings and five seeds (270 sparse-head fits in total).
+- `liblinear` non-convergence is signalled by `ConvergenceWarning`, not an
+  exception. `core.fit_sparse_head` captures `ConvergenceWarning` per fit and
+  records `n_iter`, `max_iter`, warning messages, and a `converged` flag
+  (`n_iter < max_iter` and no `ConvergenceWarning`). `run_fis.py` stores
+  `solver_fit` in every candidate record, writes `all_candidates_converged`,
+  and excludes any non-converged candidate from the selection pool.
+- `results/revision/convergence_audit.json` aggregates the native `solver_fit`
+  records of all 270 sparse-head fits written during the frozen deterministic
+  run in the pinned manifest environment (converged counts, observed `n_iter`
+  range, and per-candidate records).
+- `results/revision/reproducibility_verification.json` records an independent
+  verification: a clean-sandbox refit with pre-instrumentation code in the
+  pinned environment compared against the released run (selected `(C, gamma)`
+  configurations, activation and weight differences, and AUC differences).
+- The sparse-head feasibility G-mean is computed at **decision threshold 0.5**
+  (`protocol.threshold_gmean = 0.5` in per-seed JSON and in `manifest.json`),
+  with tolerances `0.005` AUC and `0.02` G-mean relative to the dense head.
+
+### Regenerating revised per-seed results and analyses
+
+Run with the pinned environment and the shell thread exports above (outputs go
+to `results/revision/`; to avoid overwriting the released frozen files, run in a
+separate checkout or back up `results/revision/` first):
+
+```bash
+for s in 42 7 123 2024 555; do
+  python code/revision/run_fis.py yelp $s random
+  python code/revision/run_fis.py yelp $s user_disjoint
+  python code/revision/run_fis.py amazon $s random
+  python code/revision/run_l1.py yelp $s random
+  python code/revision/run_l1.py yelp $s user_disjoint
+  python code/revision/run_l1.py amazon $s random
+done
+
+for ds in yelp amazon; do
+  for sp in random user_disjoint; do
+    [ "$ds" = "amazon" ] && [ "$sp" = "user_disjoint" ] && continue
+    python code/revision/aggregate.py $ds $sp
+    python code/revision/operating_point.py $ds $sp
+    python code/revision/stability.py $ds $sp
+    python code/revision/top20_stability.py $ds $sp
+    python code/revision/selection_sensitivity.py $ds $sp
+    python code/revision/threshold_sensitivity.py $ds $sp
+    python code/revision/selection_ablation.py $ds $sp
+    python code/revision/margin_abstention.py $ds $sp
+  done
+done
+
+# Strict product (random split) must run BEFORE ablation_revision.py, which embeds its results
+for s in 42 7 123 2024 555; do
+  python code/revision/strict_product.py yelp $s random
+  python code/revision/strict_product.py amazon $s random
+done
+
+# Ablations; per-graph ablations also run on user-disjoint
+for s in 42 7 123 2024 555; do
+  python code/revision/ablation_revision.py yelp $s random
+  python code/revision/ablation_revision.py yelp $s user_disjoint
+  python code/revision/ablation_revision.py amazon $s random
+done
+
+python code/revision/case_audit.py yelp 42
+python code/revision/case_audit.py amazon 42
+python code/revision/make_case_figure.py
+```
+
+Rule audits (`rule_audit.py`) matching the released file set:
+
+```bash
+for s in 42 7 123 2024 555; do
+  python code/revision/rule_audit.py yelp random $s dense
+  python code/revision/rule_audit.py yelp user_disjoint $s dense
+done
+python code/revision/rule_audit.py yelp random 42 sparse
+```
+
+(The seed-42 dense top-10 rule audit is
+`results/revision/yelp/random/rule_audit_dense_seed42.json`; the other dense
+seed files are used for the cross-seed top-10 support and RUR-share summaries.)
+
+See `code/revision/README.md` and `results/revision/manifest.json` for details.
+
+---
+
+## Legacy initial-submission (v1) pipeline and results (context baselines only)
+
+> **Read this before using the sections below.** Everything from here down to
+> `## Notes` describes the **initial submission (v1)** and its original numbers
+> and rules (for example, v1 uniform-L1 selection counts, v1 exclusion of
+> `gamma=1,C=1`, v1 zero full-signature overlap, v1 material-count curves, and
+> the removed ensemble envelope). Those v1 values are **not** the revised
+> manuscript's numbers and are **not** reproduced by `requirements.txt` on this
+> branch. Use the Revision-p0 sections above and `results/revision/` for the
+> revised work. To rerun legacy v1 scripts, use `requirements-v1.txt`.
+
+All v1 commands run from the project root and write to legacy `results/` paths
+and `rules/`.
 
 ## Experimental protocol
 
@@ -406,18 +572,3 @@ per-seed scores.
   spread floor.
 - Recent SciPy versions may emit a sparse-matrix deprecation warning while
   loading the MAT files; it does not affect the saved numerical results.
-
-## Revision branch (ASOC-D-26-19881, revision-p0)
-
-The revision experiments live under `code/revision/` and write to
-`results/revision/`. They use effective Gaussian width
-`sigma_eff = sqrt(F)*sigma` (F=16), a reachable typical-profile (median)
-audit reference, support-based rule quality, a user-disjoint YelpChi split,
-and AUC/AP as primary metrics. The source code also reports zero-activation
-and mean-activation sensitivities. See `code/revision/README.md` and
-`results/revision/manifest.json` for the protocol, environment and commands.
-
-Revision outputs include the main dense/sparse results, L1 controls,
-operating-point/total-display metrics, rule audits, per-graph ablations,
-selection and threshold sensitivity, user-disjoint analyses, strict-product
-sensitivity, and corrected rule-identity stability.

@@ -26,10 +26,14 @@ G_TOL = [0.01, 0.02, 0.05]
 
 
 def choose(cands, dense_auc, dense_g, auc_tol, g_tol):
-    feasible = [c for c in cands if "val" in c
-                and c["val"]["AUC"] >= dense_auc - auc_tol
+    eligible = [c for c in cands if "val" in c
+                and c.get("solver_fit", {}).get("converged", True)]
+    if not eligible:
+        raise RuntimeError("No converged candidates available")
+    feasible = [c for c in eligible
+                if c["val"]["AUC"] >= dense_auc - auc_tol
                 and c["val"]["G_mean"] >= dense_g - g_tol]
-    pool = feasible if feasible else [c for c in cands if "val" in c]
+    pool = feasible if feasible else eligible
     if feasible:
         chosen = min(pool, key=lambda c: (
             c["val_alert"]["material_median_typical"], c["n_effective"],

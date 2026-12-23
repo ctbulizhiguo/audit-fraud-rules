@@ -36,7 +36,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from revision import core  # noqa: E402
 
-warnings.filterwarnings("ignore")
+# Do not suppress warnings globally: ConvergenceWarning is recorded per candidate below.
 
 DENSE_C = [0.1, 0.3, 1.0]
 DENSE_R = [1000, 2000]
@@ -138,6 +138,7 @@ def main(dataset, seed, split):
             pva = core.predict(AvaR, w, w0)
             m = _candidate_metrics(pr.yva, pva, AvaR, w, w0,
                                    typical_A=typical_A)
+            m["solver_fit"] = dict(core.fit_sparse_head.last_info)
             m.update({"C": C, "gamma": gamma, "val": {
                 "AUC": m["AUC"], "AP": m["AP"],
                 "F1_macro": m["F1_macro"], "G_mean": m["G_mean"]},
@@ -150,7 +151,11 @@ def main(dataset, seed, split):
             w0_list.append(w0)
             C_list.append(C)
             G_list.append(gamma)
-    valid = [c for c in candidates if "val" in c]
+    # Only converged candidates with validation metrics are eligible for selection.
+    valid = [c for c in candidates
+             if "val" in c and c.get("solver_fit", {}).get("converged", True)]
+    if not valid:
+        raise RuntimeError("No converged sparse-head candidates available for selection")
     feasible = [c for c in valid
                 if c["val"]["AUC"] >= dense_val_AUC - 0.005
                 and c["val"]["G_mean"] >= dense_val_G - 0.02]
@@ -248,9 +253,14 @@ def main(dataset, seed, split):
                          "val": chosen["val"],
                          "val_alert": chosen["val_alert"],
                          "n_effective": chosen["n_effective"],
-                         "n_nonzero": chosen["n_nonzero"]},
+                         "n_nonzero": chosen["n_nonzero"],
+                         "solver_fit": chosen.get("solver_fit")},
             "fallback": not bool(feasible),
             "n_feasible": len(feasible),
+            "n_candidates_converged": int(sum(
+                1 for c in valid if c.get("solver_fit", {}).get("converged", True))),
+            "all_candidates_converged": bool(all(
+                c.get("solver_fit", {}).get("converged", True) for c in valid)),
             "candidates": candidates,
             "test": sparse_test,
             "ranking": sparse_rank,
@@ -288,6 +298,7 @@ def main(dataset, seed, split):
                    "test_AUC": sparse_test["AUC"],
                    "test_AP": sparse_test["AP"],
                    "material_median_typical": sparse_burden["material_median_typical"],
+                   "all_candidates_converged": out["sparse"]["all_candidates_converged"],
                    "material_median_raw": sparse_burden["material_median"],
                    "material_median_mean_centered":
                        sparse_burden.get("material_median_centered"),

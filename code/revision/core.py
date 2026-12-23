@@ -17,6 +17,7 @@ Run scripts from the replication root.
 from __future__ import annotations
 
 import os
+import warnings
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
@@ -42,6 +43,7 @@ from sklearn.cluster import KMeans
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (average_precision_score, f1_score, precision_score,
                              recall_score, roc_auc_score)
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.model_selection import StratifiedGroupKFold, train_test_split
 
 SEEDS = [42, 7, 123, 2024, 555]
@@ -315,7 +317,19 @@ def fit_sparse_head(Atr: np.ndarray, ytr: np.ndarray, coverage: np.ndarray,
     clf = LogisticRegression(penalty="l1", solver="liblinear",
                              class_weight="balanced", max_iter=3000, C=C,
                              intercept_scaling=100, random_state=seed)
-    clf.fit(Z, ytr)
+    # Capture ConvergenceWarning explicitly instead of suppressing it globally.
+    # liblinear signals non-convergence via warning (not exception) and still
+    # returns finite weights; record n_iter and warning status for audit.
+    with warnings.catch_warnings(record=True) as ws:
+        warnings.simplefilter("always", ConvergenceWarning)
+        clf.fit(Z, ytr)
+    cws = [str(w.message) for w in ws if issubclass(w.category, ConvergenceWarning)]
+    fit_sparse_head.last_info = {
+        "n_iter": int(clf.n_iter_[0]),
+        "max_iter": int(clf.max_iter),
+        "convergence_warnings": cws,
+        "converged": bool(len(cws) == 0 and int(clf.n_iter_[0]) < int(clf.max_iter)),
+    }
     w = clf.coef_[0] / rho
     w0 = float(clf.intercept_[0])
     return w, w0

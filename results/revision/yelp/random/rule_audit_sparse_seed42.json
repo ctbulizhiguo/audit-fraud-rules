@@ -18,7 +18,13 @@
       "material_median_typical": 14.0
     },
     "n_effective": 456,
-    "n_nonzero": 458
+    "n_nonzero": 458,
+    "solver_fit": {
+      "n_iter": 45,
+      "max_iter": 3000,
+      "convergence_warnings": [],
+      "converged": true
+    }
   },
   "base_rate": 0.1453,
   "top10_by_importance": [
